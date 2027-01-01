@@ -684,6 +684,8 @@ LB.combo={
     if(sac){const neufs=L=>L.filter(id=>sac.includes(id)).length,max=Math.max(...Q.map(neufs));Q=Q.filter(L=>neufs(L)===max)}
     const L=Q[Math.random()*Q.length|0]||[];if(sac)for(const id of L){const i=sac.indexOf(id);if(i>=0)sac.splice(i,1)}
     return L},
+  apres:(fin,signe)=>Math.max(0,fin-signe),
+  SOUFFLE:.3,
   suite:(mem,ids,dk,rages,_seconde,o)=>{const L=LB.combo.tire(ids,mem.der?LB.combo.taille(dk,rages):1,Object.assign({der:mem.der,sac:mem.sac||(mem.sac=[])},o));mem.der=L[L.length-1];return L}
 };
 LB.libre=()=>false;
@@ -6857,13 +6859,15 @@ function camA(t){const F=S.f;let x=F.cam,d=t-gt;if(d<=0)return x;const m=F.m;
   for(const q of F.q)if(q.k==='mur'&&!q.res&&!q.saute&&q.th<t)x+=P1T.mur.bond[0]*es((t-q.th)/P1T.mur.bond[1]);
   return x}
 const frere=u=>{const F=S.f,i=F.n++;return{i,v:i%3,s:[1,.96,1.03][i%3],dy:[0,-6,3][i%3],u,uT:u,vit:0,y:BY,c:[],passe:false,tc:null,bl:F.bl||0,tB:-99,jets:[],yaw:0,relit:0}};
-function combo(mots,derriere){const E=P1T.ecart,L=[];let th=0,av=null;
-  for(const m of mots.replace('|','')){const q=Object.assign({dir:1,hold:0},MOTS[m]);if(q.dir<0&&!derriere)continue;if(q.long)q.long=q.long[S.dk];
+function combo(mots,derriere){const E=P1T.ecart,L=[];let th=0,av=null,neuf=false;
+  for(const m of mots.replace('|','')){if(m===' '){neuf=true;continue}const q=Object.assign({dir:1,hold:0},MOTS[m]);if(q.dir<0&&!derriere)continue;if(q.long)q.long=q.long[S.dk];
     if(av)th+=(av.long||0)+(q.echo?P1T.echo:q.dir<0||av.dir<0?E.rappel:q.g==='tenir'||q.g==='lacher'?E.tenir:E.def);
-    q.r=th;q.a=q.echo?P1T.echo:P1T.annonce[q.k]+q.hold;L.push(q);av=q}
+    q.a=q.echo?P1T.echo:P1T.annonce[q.k]+q.hold;
+    if(neuf&&av)th=Math.max(th,av.r+(av.long||0)+LB.combo.SOUFFLE+q.a);neuf=false;   
+    q.r=th;L.push(q);av=q}
   const d=Math.max(...L.map(q=>q.a-q.r));L.forEach(q=>{q.r+=d});return{L,fin:av.r+(av.long||0),murs:L.filter(q=>q.k==='mur').length}}
 const lourdP1=o=>o.r==='seul'&&LOURD1.test(rangDe(o.n))?LB.repitLourd():0;
-const rangDe=r=>{const m=tirage(S.f.tire,RANGS[S.dk],r,COMBO1).join('');return S.dk!=='easy'&&r%2?'|'+m:m};
+const rangDe=r=>{const m=tirage(S.f.tire,RANGS[S.dk],r,COMBO1).join(' ');return S.dk!=='easy'&&r%2?'|'+m:m};
 function roles(n){const thr=seuils(),L=[];let pv=S.bossHp-(S.f.frappe?S.f.frappe.n:0),r=S.f.rang;if(S.f.etat==='solo'&&S.f.cur&&!S.f.frappe&&pv>1){pv--;r++}
   while(L.length<n){if(pv<=LB.BOSS_RULES.finalHp){L.push({r:'ult'});break}
     const k=thr.indexOf(pv);if(k>=0){for(let i=0;i<3;i++)L.push({r:k?'devant':'barre',i})}else L.push({r:'seul',n:r++});pv--}
@@ -7871,8 +7875,9 @@ const scene=()=>S.g.sc[S.g.sc.length-1],heureP2=s=>gt-s.t0,finiP2=b=>b.res&&b.re
 const poseP2=vif=>{const s=scene();return SE4.pose(s,s?heureP2(s):0,vif)};   
 function ouvre(k,b,o){const G=S.g,s=Object.assign({t0:gt,k,part:G.part,b,c:null,th:null,ok:0,parf:0,rate:false,de:G.sc.length?poseP2():null,d0:0},o);s.t0=gt-s.d0;s.K=SE4.cles(s,s.de);G.sc.push(s);return s}
 function coupP2(k,t,o){const G=S.g,b=Object.assign({k,g:P2S[k].g,t,res:null,n:G.pied++,son:0},P2S[k].long?{long:P2S[k].long}:null,o);if(k==='leurre'){if(G.part===1)b.v=P2D.vitreA(P2G.vitres[G.vitre++%3])}else if(k==='renvoi'&&G.part===1)b.v=P2D.vitreA(P2G.voisine);return b}
+const suiteP2=(p,k)=>{const Q=P2S[k];return Math.max(p.t+Q.suit,p.t+LB.combo.SOUFFLE+(Q.long||0)+Math.max(Q.a,Q.arme))};
 function suite(){const G=S.g,b=[];let c='lance',der='';
-  for(const f of tirage(G.tire,P2R[S.dk][G.part],G.rang++,{suit:x=>x==='r',va:P2SUIT})){const F=P2F[f],k=F.b[0][0],t=b.length?b[b.length-1].t+P2S[k].suit:P2S[k].tete;F.b.forEach(([k,d])=>b.push(coupP2(k,t+d)));c=F.c;der=f}
+  for(const f of tirage(G.tire,P2R[S.dk][G.part],G.rang++,{suit:x=>x==='r',va:P2SUIT})){const F=P2F[f],k=F.b[0][0],t=b.length?suiteP2(b[b.length-1],k):P2S[k].tete;F.b.forEach(([k,d])=>b.push(coupP2(k,t+d)));c=F.c;der=f}
   ouvre('serie',b,{fc:c==='couronne'&&G.part===2?'eclats':c,lourd:LOURD2.includes(der)?LB.repitLourd():0});G.etat='serie'}
 function rage1P2(){const G=S.g,R=P2T.r1,a=scene(),re=a&&a.k==='rage1';crie(1);let o={fc:'foudre',r0:R.terre,p0:0};
   if(re){const t=heureP2(a);o={fc:'foudre',d0:R.reprise,repris:true,r0:rondeR(a,t),p0:RON.rot(a,t)-RON.rot({p0:0},R.reprise)}}
@@ -10211,7 +10216,7 @@ const LEAD={fouet:.95,plume:.9,feuillet:2.2,dard:.95,fauche:.95,aileron:2.25,sur
 const TAIL={fouet:.6,plume:.5,feuillet:.95,dard:.5,fauche:.6,aileron:1.3,surgit:.95,croc:.5,flanc:.5,larme:.75,gicle:.5,livre:.5,rase:.55,mirF:.55,mirB:.6,retour:1.3,mach:.42,queue:.7,tempete:.8,etoile:.75,souv:1.35,souvTap:2.2,arrache:1.35,lune:1,copie:.5,chute:.8,vague:.8};
 const tail=(k,n)=>k==='aileron'&&n==='surgit'?.55:TAIL[k];
 const SEUL=/souv|arrache|lune|copie/;
-function pose(beats){let e=.7;beats.forEach((b,i)=>{const av=beats[i-1],T=+Math.max(e+(LEAD[b.k][S.dk]||LEAD[b.k])-(av&&!SEUL.test(av.k+b.k)?P3T.serre:0),av?av.t+LB.ECART:0).toFixed(2);if(b.from!=null)b.from+=T-b.t;if(b.k==='arrache')b.hit=beats[i-1].t;b.t=T;e=T+tail(b.k,(beats[i+1]||{}).k)});return e}
+function pose(beats){let e=.7;beats.forEach((b,i)=>{const av=beats[i-1],l=LEAD[b.k][S.dk]||LEAD[b.k],T=+Math.max(b.neuf&&av?av.t+LB.combo.SOUFFLE+l:e+l-(av&&!SEUL.test(av.k+b.k)?P3T.serre:0),av?av.t+LB.ECART:0).toFixed(2);if(b.from!=null)b.from+=T-b.t;if(b.k==='arrache')b.hit=beats[i-1].t;b.t=T;e=T+tail(b.k,(beats[i+1]||{}).k)});return e}
 const HOV=()=>({X:W_.adv>0?722:702,Y:W_.adv>0?226:186,a:0,jaw:.32,bite:0,gash:-1,tear:0,fl:1,eyesK:1});
 const nx=x=>x+.45*SL*SC();
 const vth=sg=>sg.contre.k==='fin'?sg.contre.t+CF4.finU(sg.th-sg.contre.t):sg.th;
@@ -10843,7 +10848,7 @@ const {GEST}=P3;
 const neufP3=dk=>({part:1,bd:LB.bossDiff(dk,'ch4',PARTIES[1].boss),dk,pret:false,sg:null,t0:0,n:0,tire:neufTir(),act:[],charge:null,touche:-9,soin:null,bl:[],lecon:false,recu:0,cf:null,qN:0,souvN:0,passage:null,plein:null,fin:0,frappe:-9});
 const temps3=()=>gt-S.g3.t0;
 function partie3(n){const G=S.g3,P=PARTIES[n];G.part=n;G.n=0;G.tire=neufTir();G.bd=LB.bossDiff(S.dk,'ch4',P.boss);S.bossHp=S.bossMax=G.bd.hp3;Object.assign(S,LB.rageState.fresh())}
-function coups3(mots){const G=S.g3,n={};return mots.split(' ').map((k,i,A)=>{const b={k};n[k]=(n[k]||0)+1;if(['dard','livre','lune'].includes(k))b.i=n[k]-1;if(k==='fauche')b.i=2;if(k==='surgit'&&i===A.length-1)b.keep=2.8;
+function coups3(mots){const G=S.g3,n={},M=mots.split(' ').filter((k,i,L)=>k!=='|'),neufs=mots.split(' ').reduce((L,k,i,A)=>{if(k!=='|')L.push(A[i-1]==='|');return L},[]);return M.map((k,i,A)=>{const b={k};if(neufs[i])b.neuf=1;   n[k]=(n[k]||0)+1;if(['dard','livre','lune'].includes(k))b.i=n[k]-1;if(k==='fauche')b.i=2;if(k==='surgit'&&i===A.length-1)b.keep=2.8;
   if(P3T.de[k]){b.t=0;b.from=-(P3T.de[k][S.dk]||P3T.de[k])}if(k==='souv'||k==='arrache')b.im=DESSINS[G.souvN++%DESSINS.length];return b})}
 const mots3=o=>S.dk==='easy'&&o.f||o.b;
 const PLUS3={2:'nag',3:'queue'};
@@ -10857,7 +10862,7 @@ function tour3(){const G=S.g3,P=PARTIES[G.part];if(G.part===1&&S.bossHp<=2&&leco
   const n=LB.rageState.check(S,seuils(),true);
   if(LB.rageState.isFinal(S,true)){S.finalDone=true;S.rageNext=0;colere3(2);return lance3(P.ult,3)}
   const r=n||S.rageNext;S.rageNext=0;if(r){colere3(r);return lance3(P.rages[r-1],r)}
-  const N=tirage(G.tire,P.sorts,G.n),L=N.map(k=>SORTS3[k]),o=L[L.length-1];let m=L.map(mots3).join(' ');   
+  const N=tirage(G.tire,P.sorts,G.n),L=N.map(k=>SORTS3[k]),o=L[L.length-1];let m=L.map(mots3).join(' | ');   
   if((SOUV3[S.dk][G.part]||[]).includes(G.n)&&G.vuSouv!==G.part+'-'+G.n){G.vuSouv=G.part+'-'+G.n;m='souv '+m}
   if(S.dk==='hard'&&G.part>1&&GEST[m.split(' ').pop()]==='tap'&&(G.part===3||G.n%3===2))m+=' arrache';
   lance3(o,0,m,POIDS3[N[N.length-1]])}

@@ -195,3 +195,5 @@ Annonce de la nuit (`NUIT_T`, `43`), eau des cloches (`NV.remous`, `NV.bave`, `4
 - Lanterne du Phare (« les deux tubes gris moche », Kevin) : `cageAvant` peint toute la face (bord du verre, montants de cuivre, cercles, `bagues` rivetées) ; les `griffes` n'existent que quand la cloche est posée dessus, jamais un bout de tube seul. Le jas de l'ancre est un fer plat de cuivre, sans boules.
 - Harpon (« Sir le harpon ») : `annH`, l'anneau, à part du manche ; `brasH` (48-p3-meduse.js) passe le bras dedans, `NV.harponDevant` redessine le côté de l'anneau qui passe devant ; il lâche si le corps s'éloigne. `NV.harponPlante` : la pointe dans le plancher, forme II seulement.
 - Bras cassés du Phare : `RPR.brasP` choisit `brasLHc` ou `brasRHc` (os courts de cuivre rompus, `osCasse`) dès que le haut du bras est séparé de son avant-bras ; remonté sur la tour, il est entier.
+
+- 1er janvier 2027 : combos un sort à la fois (unParUn), docs/decisions/2027-01-01-combos-un-sort-a-la-fois.md.

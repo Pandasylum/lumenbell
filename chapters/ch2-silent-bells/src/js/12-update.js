@@ -61,6 +61,8 @@ function learnHold(dt){
    ferme = the series closes this long after its last blow. The pause itself is common to every chapter: LB.RECUP (shared/js/18-boss-diff.js), from the hit of the riposte (ok) or from the last blow of a failed series (rate) */
 /* POIDS : vif, moyen (par défaut) ou lourd, d'après le dernier sort de la série (T.der quand deux sorts partagent un nom) ; une rage reste moyenne ; la Rouille ratée a déjà sa propre attente (SP.rust.pause) */
 const POIDS={rain:'vif',wail:'lourd',harpoon:'vif',sweep:'lourd',rust:'lourd',bolt:'vif',whip:'vif',beam:'lourd',kwave:'lourd',tide:'lourd',ring:'vif',anchor:'lourd',cross:'lourd',tempete:'lourd'};
+/* FINI2 : ce qu'un sort garde à l'image après son dernier coup (s) ; dans un combo, le suivant attend (unParUn, 38-spells.js) */
+const FINI2={coup:.3,sweep:.5};
 const R_CNT={harpoon:{dur:1.7,hitAt:.7},1:{dur:1.3,hitAt:.55},2:{dur:1.3,hitAt:.55},3:{dur:1.3,hitAt:.55},rage:{dur:2.2,hitAt:1.25},next:1.45,ferme:.25};
 /* the ripostes given time and weight (decision of 1 Dec 2026, docs/decisions/2026-12-01-c2-phare-rages.md): before, the light hit at .32-.42 s and the rage counters
    (1,25 s of charge in the maquettes) were squeezed into that; now an ordinary riposte hits at .55 s (the maquettes'), a rage counter (and the final counter of the

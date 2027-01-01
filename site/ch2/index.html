@@ -684,6 +684,8 @@ LB.combo={
     if(sac){const neufs=L=>L.filter(id=>sac.includes(id)).length,max=Math.max(...Q.map(neufs));Q=Q.filter(L=>neufs(L)===max)}
     const L=Q[Math.random()*Q.length|0]||[];if(sac)for(const id of L){const i=sac.indexOf(id);if(i>=0)sac.splice(i,1)}
     return L},
+  apres:(fin,signe)=>Math.max(0,fin-signe),
+  SOUFFLE:.3,
   suite:(mem,ids,dk,rages,_seconde,o)=>{const L=LB.combo.tire(ids,mem.der?LB.combo.taille(dk,rages):1,Object.assign({der:mem.der,sac:mem.sac||(mem.sac=[])},o));mem.der=L[L.length-1];return L}
 };
 LB.libre=()=>false;
@@ -6651,6 +6653,7 @@ function learnHold(dt){
   for(const o of S.threats)if(!o.done)for(const k of LEARN_KEYS)if(o[k]!=null)o[k]+=dt;   // time stands still
 }
 const POIDS={rain:'vif',wail:'lourd',harpoon:'vif',sweep:'lourd',rust:'lourd',bolt:'vif',whip:'vif',beam:'lourd',kwave:'lourd',tide:'lourd',ring:'vif',anchor:'lourd',cross:'lourd',tempete:'lourd'};
+const FINI2={coup:.3,sweep:.5};
 const R_CNT={harpoon:{dur:1.7,hitAt:.7},1:{dur:1.3,hitAt:.55},2:{dur:1.3,hitAt:.55},3:{dur:1.3,hitAt:.55},rage:{dur:2.2,hitAt:1.25},next:1.45,ferme:.25};
 const RIPOSTE_FX={slow:{lead:.3,k:.35},punch:{z:.04,d:.25},arm:{rest:-1.42,up:-1.95,hit:-1.15,thrust:.35},flare:.3,tail:{1:'tollLast',2:'glints',3:'foamBurst'}};
 function aimedAt(f){if(S.tenir)return false;const a=S.pl.at,d=Math.abs(a-f.ti);return!S.threats.some(o=>!o.done&&o!==f&&o.real!==false&&!o.hold&&o.ti!=null&&Math.abs(a-o.ti)<d)}
@@ -9715,7 +9718,8 @@ function P2(stage,f,b,final,rage){
   }
   if(K==='hard')spacePE(T,casts,f,gap);
   if(!rage&&!final)spaceReplies(T,casts,f,gap,stage,K);
-  spaceImpacts(T,gap);vaguesTenues(T,K);
+  if(!rage&&!final){casts.forEach((c,i)=>c.ths.forEach(x=>x.gs=i));unParUn(T)}
+  spaceImpacts(T,gap);vaguesTenues(T,K);unParUn(T);
   {const dn=T.filter(x=>x.k==='orb'&&x.vsi!=null);if(dn.length){const d0=Math.min(...dn.map(x=>x.tl))-1.6;dn.forEach(x=>x.d0=d0)}}   // mirror dance: its gesture (24-p1-boss.js) is laid on the first release
   if(casts.length)T.der=casts[casts.length-1].kind;
   T.spell=rage===1?'cri':rage?'echo':T.some(x=>x.k==='wail')?'wail':T.some(x=>x.k==='shard'&&x.fly&&!x.dn)?'rain':T.some(x=>x.vsi!=null)?'dance':'volley';
@@ -9723,6 +9727,12 @@ function P2(stage,f,b,final,rage){
 }
 const isRealImpact=x=>x.k==='shard'||x.k==='wail'||x.k==='cri'||x.k==='cwave'||x.k==='back'||(x.k==='orb'&&x.real);
 const isImpact=x=>x.k==='shard'||x.k==='wail'||x.k==='cri'||x.k==='cwave'||x.k==='back'||x.k==='orb';
+const TEMPS2=['t0','tl','ti','tb','rc','p1','p2','ret','ts','ta','tr'];
+const finAt2=x=>Math.max(x.ti==null?x.t0:x.ti,x.tb||0,x.ts!=null&&x.D?x.ts+x.D:0)+(FINI2[x.k]||FINI2.coup);
+function unParUn(T){const vus=new Set();let fin=-99;
+  for(const g of[...new Set(T.filter(x=>x.gs!=null).map(x=>x.gs))].sort((a,b)=>a-b)){const L=T.filter(x=>x.gs===g),e=LB.combo.apres(fin,Math.min(...L.map(x=>x.t0)));
+    if(e)for(const x of L){for(const k of TEMPS2)if(typeof x[k]==='number')x[k]+=e;if(x.k==='toll')x.tw+=e;if(x.cb&&!vus.has(x.cb)){vus.add(x.cb);x.cb.t0+=e;x.cb.end+=e;x.cb.tis=x.cb.tis.map(v=>v+e)}}
+    vus.clear();fin=Math.max(...L.map(finAt2))}}
 function spaceImpacts(T,gap){
   T.sort((a,b)=>a.ti-b.ti);
   const win=voiceWin();   // illusions and returns: the same rule, with the dodge window (VOICE_FX.margin)
@@ -9741,21 +9751,21 @@ function noteImpact(ti){
   if(i>0)G.push(ti-L[i-1]);
   if(i<L.length-1)G.push(L[i+1]-ti)}
 function spacePE(T,casts,f,gap){
-  const reals=()=>T.filter(isRealImpact),P=VX.pe,O2=SP.orb;
-  for(const c of casts){
+  const P=VX.pe,O2=SP.orb;
+  for(const c of casts){const reals=()=>c.ths.filter(isRealImpact);   // placed against its own spell only: the next one waits for it (unParUn)
     if(!c.ths.length)continue;   // every spell
-    const wl=c.ths.some(x=>x.k==='wail'),Wl=SP.wail,voice=()=>T.filter(x=>x.k==='wail'&&!x.pe);
+    const wl=c.ths.some(x=>x.k==='wail'),Wl=SP.wail,voice=()=>c.ths.filter(x=>x.k==='wail'&&!x.pe);
     const lastO=c.ths.filter(x=>x.k==='orb'&&x.real&&x.ty).sort((a,b)=>a.t0-b.t0).pop(),pty=lastO&&lastO.ty==='normal'?'slow':'normal';
     let t0=Math.max(...c.ths.map(x=>x.tl))+P.lag,th;
     for(let i=0;i<300;i++,t0+=.1){   // too close to a real impact or inside a wail of the Voice: shifted later, never dropped
       th=wl?{k:'wail',pe:1,t0,tl:t0+Wl.tl*f,ti:t0+(Wl.tl+Wl.r1*Wl.run)*f,real:true}:{k:'orb',t0,tl:t0+O2.charge*f,ti:t0+O2.charge*f+O2.type[pty].fly*f,real:true,src:3,pe:1,ty:pty};
       if(!reals().some(r=>Math.abs(r.ti-th.ti)<(wl?ECHO_REPLY.wail.gap:gap))&&!voice().some(w=>th.tl<w.ti+P.wail&&th.ti>w.tl-P.wail))break}
-    T.push(th);c.pe=th}}
+    T.push(th);c.ths.push(th);c.pe=th}}
 function spaceReplies(T,casts,f,gap,stage,K){
-  const R=ECHO_REPLY,P=VX.pe,O=SP.orb,reals=()=>T.filter(isRealImpact),voice=()=>T.filter(x=>x.k==='wail'&&!x.pe&&!x.rp);
-  for(const c of casts){
+  const R=ECHO_REPLY,P=VX.pe,O=SP.orb;
+  for(const c of casts){const reals=()=>c.ths.filter(isRealImpact),voice=()=>c.ths.filter(x=>x.k==='wail'&&!x.pe&&!x.rp);
     const gp=Math.max(gap,R[c.kind]&&R[c.kind].gap||0),cf=R[c.kind]&&R[c.kind][K];if(!cf||stage<cf.rage||!c.ths.length)continue;
-    const dl=cf.delay[0]+Math.random()*(cf.delay[1]-cf.delay[0]),endTl=Math.max(...c.ths.map(x=>x.tl));let mk;
+    const dl=cf.delay[0]+Math.random()*(cf.delay[1]-cf.delay[0]),endTl=Math.max(...c.ths.filter(x=>!x.pe).map(x=>x.tl));let mk;
     if(c.kind==='volley'){const last=c.ths.filter(x=>x.k==='orb'&&x.real).sort((a,b)=>a.t0-b.t0).pop();if(!last)continue;
       mk=sh=>{const t0=endTl+dl+sh,tl=t0+O.charge*f;return{k:'orb',t0,tl,ti:tl+O.type[last.ty||'normal'].fly*f,real:true,src:4,rp:1,ty:last.ty}}}
     else if(c.kind==='wail')mk=sh=>{const t0=endTl+dl+sh;return{k:'wail',rp:1,t0,tl:t0+R.wail.tl*f,ti:t0+(R.wail.tl+R.wail.run)*f,real:true}};
@@ -9765,7 +9775,7 @@ function spaceReplies(T,casts,f,gap,stage,K){
     let th;
     for(let i=0;i<300;i++){th=mk(i*.1);
       if(!reals().some(r=>Math.abs(r.ti-th.ti)<gp)&&!voice().some(w=>th.t0<w.ti+P.wail&&th.ti>w.t0-P.wail)&&(!c.pe||th.ti>=c.pe.ti+gp))break}
-    T.push(th)}}
+    T.push(th);c.ths.push(th)}}
 function fooled(th){LB.feats.spoil('fooled');th.done=true;th.res='fooled';th.okT=gt;S.foolT=gt;play('fool');say(_('You dodged a reflection.','Tu as esquivé un reflet.'));
   S.pl.fr=1;   // the recovery after this action is halved (plStep)
   S.dodgeFlash=gt;const c=PT(),nt={k:'back',t0:gt,tl:gt+VOICE_FX.ring.t,ti:gt+c.act+c.rec*DG.foolRec+DG.backWin,real:true,pat:th.pat};th.pat.ths.push(nt);S.threats.push(nt);
@@ -9850,11 +9860,11 @@ function P1(stage,f,b,final,rage){
       if(e>0){for(const x of it){for(const k of['t0','tl','ti','tw','tb','rc','p1','p2','ret'])if(typeof x[k]==='number')x[k]+=e;
         if(x.cb&&!seen.has(x.cb)){seen.add(x.cb);x.cb.t0+=e;x.cb.end+=e;x.cb.tis=x.cb.tis.map(v=>v+e)}}}
       prev=Math.max(prev,...re.map(x=>x.ti))}
-    S.lastCombo=gi>1&&!final&&!rage;T.spell=sp;return vaguesTenues(T,K)};
+    S.lastCombo=gi>1&&!final&&!rage;T.spell=sp;vaguesTenues(T,K);if(suite){T.forEach(x=>x.gs=x.g);unParUn(T)}return T};let suite=0;
   if(rage){(rage>1?dwave:lame)();return fin()}
   if(!final&&S.rageN>=1&&!(S.rust&&S.rust.won)){rust();return fin()}   // the Rust (decision of 1 Dec 2026): first spell once the first rage is over, relaunched until its counter passes, never in the rotation
   if(final){const left=Math.max(1,SP.glas.need[K]-(S.glasN||0));for(let i=0;i<left;i++){if((S.glasN||0)+i>0&&(K==='easy'?i===1:i===1||i===2))decor();   glas()}sp='glas';return fin()}
-  const M={harpoon,sweep,surge};LB.combo.suite(S.tir,Object.keys(M),K,S.rageN,false).forEach(id=>M[id]());return fin();
+  suite=1;const M={harpoon,sweep,surge};LB.combo.suite(S.tir,Object.keys(M),K,S.rageN,false).forEach(id=>M[id]());return fin();
 }
 const PLANK={q:{x:HX-126,y:GY-4},a:{x:HX-88,y:HY-3},b:{x:HX-84,y:HY+13},len:150,rest:.02,ang1:1.85,ang2:1.29};
 function plankAng(hp,at){const P=PLANK;
@@ -10057,7 +10067,8 @@ function P3(stage,f,b,final,rage){
   const dazzle=()=>{const Z=BF.dazzle,G_=Z.giant,tn=G_.hold[vdk()];for(let i=0;i<Z.n;i++)beamAt(i%2?1:-1,Z);const ta=t+G_.rise*TL*f;T.push({k:'giant',t0:t,ta,tb:ta+tn,real:true,hold:true});t=ta+tn+G_.after*f;sp='dazzle'};
   if(final)dazzle();
   else if(rage){(rage>1?morse:night)()}
-  else LB.combo.suite(S.tir,Object.keys(M),vdk(),S.rageN,false).forEach(id=>M[id]());
+  else LB.combo.suite(S.tir,Object.keys(M),vdk(),S.rageN,false).forEach((id,i)=>{const n=T.length;M[id]();T.slice(n).forEach(x=>x.gs=i)});
+  unParUn(T);
   T.spell=sp;T.side=side;T.ri=cri;T.rage=rage||0;return T;
 }
 
@@ -10065,7 +10076,7 @@ const TENIR={vague:{easy:.42,normal:.6,hard:.6},fond:{easy:.7,normal:1,hard:1},e
   lecon:{on:{easy:true,normal:true,hard:false},lead:.26},cles:['t0','tl','ti','tw','tb','rc','p1','p2','ret']};
 const DOME_R=LB.DOME_FX.r;   // un sort qui balaie se tient jusqu'à ce qu'il ait quitté le bord du dôme
 function vaguesTenues(T,K){
-  const Z=TENIR,vus=new Set(),bouge=(x,e)=>{for(const k of Z.cles)if(typeof x[k]==='number')x[k]+=e};let d=0,fin=-99;
+  const Z=TENIR,vus=new Set(),bouge=(x,e)=>{for(const k of Z.cles)if(typeof x[k]==='number'&&(k!=='tw'||x.k==='toll'))x[k]+=e}   ;let d=0,fin=-99;
   for(const x of T.slice().sort((a,b)=>(a.ti==null?a.t0:a.ti)-(b.ti==null?b.t0:b.ti))){
     if(d)bouge(x,d);
     if(x.ti==null||x.done)continue;
@@ -11211,7 +11222,7 @@ function P3b(stage,f,b,final,rage){
   const M={ring:()=>ring(Q.ring[stage]),moon,trap,cross:()=>cross(),burstOut,reform};if(stage)M.storm=storm;
   if(stage&&Q.sig)M.crossSig=()=>cross(true);   // Hard signature, in the normal rotation (not in the rages)
   const deux=x=>x==='cross'||x==='crossSig';   // le même sort sous deux formes : jamais les deux à la suite
-  LB.combo.suite(S.tir,Object.keys(M),vdk(),S.rageN,true,{va:(L,x)=>!(deux(x)&&L.some(deux))}).forEach(id=>{T.der=null;M[id]()});
+  LB.combo.suite(S.tir,Object.keys(M),vdk(),S.rageN,true,{va:(L,x)=>!(deux(x)&&L.some(deux))}).forEach((id,i)=>{const n=T.length;T.der=null;M[id]();T.slice(n).forEach(x=>x.gs=i)});unParUn(T);
   T.spell=sp;return T;
 }
 

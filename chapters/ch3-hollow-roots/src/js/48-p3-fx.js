@@ -341,7 +341,7 @@ function vortex(c,lt,key,o){const st=vstOf(o.b);if(!st&&!o.nat)return null;if(LE
     for(let i=0;i<N;i++){const p=vposA(o,V,st,i,lt);if(p&&!(p[5]<0))vchip(c,M,i,p[0],p[1],p[3],p[2],p[4])}
     if(on&&k>0)noyauDessus(c,o.mat,B.C[0],B.C[1],rk,B.full?B.cr:0,o.seed);
     return st}
-  if(res==='ok'&&!o.small&&RVT.kind(o)){const z=GS().cfx;if(!z||gt<z.t0-.25)RVT.sort(c,RVT.kind(o),d,gt);return st}
+  if(res==='ok'&&!o.small&&RVT.kind(o)){const g=GS(),z=g.cfx,k=RVT.kind(o);if(!z||z.t0<gt-d-.01||gt<z.t0-.25){RVT.sort(c,k,d,gt);g.rv={k,t0:gt-d,im:gt}}return st}   /* z : un contre parti après ce relâcher, pas celui d'une série d'avant ; rv : la boule en vol, que draw() finit si sa scène s'arrête */
   if(d>1)return st;
   const t0=st.rt,k0=vk(o,st,t0),B0=vballC(o,t0),r0=RB()*VK*B0.sc*(!o.small?.22+.78*k0:.3+.7*k0),q=rnd((o.seed|0)+7),dm=[VX+40,GYW-DOME+14];
   for(let i=0;i<N;i++){const p=vposA(o,V,st,i,t0),rv=q(),ra=q();if(!p)continue;
@@ -1159,7 +1159,7 @@ A.boule=(c,k,x,H,T)=>{const o=D[k],M=mat(o.mat),N=o.N,F=cible(k),V=vset('rv'+k,{
   else if(d<1.7)for(let i=0;i<N;i++){const R=V.rr[i],a=-.5+(R[0]-.5)*3.6,vv=(kB(k)==='ronce'?230:190)+R[1]*330,f=1-Math.exp(-d*3.4),lo=kB(k)==='ronce'?560:150,p=[F[0]+Math.cos(a)*vv*f*.62+(kB(k)==='ronce'?0:Math.sin(d*5+i)*16*d),Math.min(GYW+6+R[2]*22,F[1]+Math.sin(a)*vv*f*.55+lo*d*d*(.35+.5*R[3]))],al=1-w(d,.9+R[2]*.4,1.25+R[2]*.4);if(al>0)brin(c,M,i,p,sz(i),i+d*(4+R[3]*7)*(i%2?1:-1),al,1-w(d,.2,.8))}
   shards(c,F[0],F[1],d,16,BARKC,290,60);pop3(c,F[0],F[1],d,72)};
 /* avant le départ du contre : la scène du sort tient encore la boule */
-A.sort=(c,k,d,T)=>A.boule(c,k,d,(CTA[k]?SP.p3a:SP.p3b).lag.n+Z(k).hit-.25,T);
+A.vol=k=>(CTA[k]?SP.p3a:SP.p3b).lag.n+Z(k).hit-.25;A.sort=(c,k,d,T)=>A.boule(c,k,d,A.vol(k),T);
 A.contre=(cf,u,T)=>{const k=cf.kind,t=A.der(cf.ser),h=Z(k).hit,F={over:c=>{const d=T-t.okT,H=h-u+d;if(!dos(d,H))A.boule(c,k,d,H,T)}},dos=(d,H)=>{const s=H-TF,q=d/s;return d>.42&&q<1&&Math.sin((H>1.6?5:3)*Math.PI*(.42*q+.58*q*q))<0},B=c=>{const d=T-t.okT,H=h-u+d;if(dos(d,H))A.boule(c,k,d,H,T)};GES.hT=h;
   if(CTA[k])sceneS(u,T,h,Object.assign({mid:c=>{if(kB(k)==='vesse')DF(T3.ves).X.forEach(x=>puffball(c,x,GYW+6,1,0,.2));B(c)}},F),'c_balle');else sceneC(T,{},Object.assign({mid:c=>{if(k==='vesseC')DF(T3.ves).X.forEach(x=>puffball(c,x,GYW+6,1,0,.2));B(c)}},F),k==='rafale'?k:'tete',u)};
 A.hits=k=>{const h=Z(k).hit,F=cible(k);return kB(k)==='vesse'?[[h,F,1],[Z(k).echo[0],echoV(F)[0],.4],[Z(k).echo[1],echoV(F)[1],.4]]:[[h,F,1]]};
@@ -1194,6 +1194,7 @@ function draw(c,t){BN.FC.choc.v=0;const g=GS(),F=Fs(t);
   const L=drawHero(t);
   if(F3&&CF3.k!=='cerf')CF3.dev(c,L);
   for(const f of F)if(f.over){VXS=f.vxs||[];f.over(c,L)}   /* chaque scène dessine avec ses propres tenues (vortex) */
+  {const r=g.rv,z=g.cfx;if(r&&r.im!==t&&g.mode==='play'&&!(z&&z.t0>=r.t0-.01&&t>=z.t0-.25)&&t-r.t0<RVT.vol(r.k)+1.7)RVT.sort(c,r.k,t-r.t0,t)}   /* sa scène est finie (combo, ou série ratée) : la boule renvoyée va quand même jusqu'au boss */
   for(const f of IM)f.imp.hits.forEach(([h,p,k],j)=>LB.impact.draw(c,f.imp.u-h,p,k,j));
   const rg=F.reduce((m,f)=>Math.max(m,f.rage||0),0);tint(c,rg);
   const fl=0;if(fl>0){c.fillStyle='rgba(255,240,205,'+Math.min(LB.impact.T.flashMax,fl)+')';c.fillRect(-60,-60,W+120,H+120)}
@@ -1203,4 +1204,4 @@ function over(c,t){const F=Fs(t);for(const f of F){if(f.post)f.post(c);if(f.bars
 const cam=t=>{const f=Fs(t).find(f=>f.cam);return f?f.cam:null};
 /* secousse du sol des contres et des coups : ajoutée à celle du jeu */
 const SN=SORTS3({LEAF,LEAFV,IVY,VX,GYW,DOME,MOUTH,STX,STY,CX,CY,RGp,RGe,bzAt}),{shards,spike,onde,etau,petals,leaf,blossom,sapling,acorn,puffball,spores,firefly,bramble,seveSol,ghost,hardeVient,leaf:leafA,vesseL,flowerA}=SN;
-return{armsRest,ENT3,NAI,GES,CER,LEC,finHero:t=>FIN_.hero(finU(t)),draw,over,cam,SC,ctrTime,ctrHits:(k,ser)=>{const K=CTR[k],rv=K&&ser&&RVT.der(ser),H=rv?RVT.hits(k):K&&K.hits();return K?{off:(K.Q===CTA[k]?CTA:CTB).off,hits:H,part:rv?H[0][0]-RVT.TF:null}:null},build:()=>BN.build(),*prepare(){GC3.cuire(3);yield;yield*BN.prepare();yield;SN.pieces();yield;FIN_.prepare()}}})();
+return{armsRest,ENT3,NAI,GES,CER,LEC,finHero:t=>FIN_.hero(finU(t)),draw,over,cam,SC,ctrTime,vol:k=>CTA[k]||CTB[k]?RVT.vol(k):0,ctrHits:(k,ser)=>{const K=CTR[k],rv=K&&ser&&RVT.der(ser),H=rv?RVT.hits(k):K&&K.hits();return K?{off:(K.Q===CTA[k]?CTA:CTB).off,hits:H,part:rv?H[0][0]-RVT.TF:null}:null},build:()=>BN.build(),*prepare(){GC3.cuire(3);yield;yield*BN.prepare();yield;SN.pieces();yield;FIN_.prepare()}}})();

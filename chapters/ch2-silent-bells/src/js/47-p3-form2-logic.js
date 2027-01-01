@@ -41,7 +41,7 @@ function P3b(stage,f,b,final,rage){
   const M={ring:()=>ring(Q.ring[stage]),moon,trap,cross:()=>cross(),burstOut,reform};if(stage)M.storm=storm;
   if(stage&&Q.sig)M.crossSig=()=>cross(true);   // Hard signature, in the normal rotation (not in the rages)
   const deux=x=>x==='cross'||x==='crossSig';   // le même sort sous deux formes : jamais les deux à la suite
-  LB.combo.suite(S.tir,Object.keys(M),vdk(),S.rageN,true,{va:(L,x)=>!(deux(x)&&L.some(deux))}).forEach(id=>{T.der=null;M[id]()});
+  LB.combo.suite(S.tir,Object.keys(M),vdk(),S.rageN,true,{va:(L,x)=>!(deux(x)&&L.some(deux))}).forEach((id,i)=>{const n=T.length;T.der=null;M[id]();T.slice(n).forEach(x=>x.gs=i)});unParUn(T);
   T.spell=sp;return T;
 }
 

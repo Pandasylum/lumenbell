@@ -11,7 +11,7 @@ const TENIR={vague:{easy:.42,normal:.6,hard:.6},fond:{easy:.7,normal:1,hard:1},e
 const DOME_R=LB.DOME_FX.r;   // un sort qui balaie se tient jusqu'à ce qu'il ait quitté le bord du dôme
 /* un sort produit par P1 ou P2 : ses vagues deviennent des tenirs ; ce qui les suit de trop près est poussé, et tout le reste avec */
 function vaguesTenues(T,K){
-  const Z=TENIR,vus=new Set(),bouge=(x,e)=>{for(const k of Z.cles)if(typeof x[k]==='number')x[k]+=e};let d=0,fin=-99;
+  const Z=TENIR,vus=new Set(),bouge=(x,e)=>{for(const k of Z.cles)if(typeof x[k]==='number'&&(k!=='tw'||x.k==='toll'))x[k]+=e}   /* tw : une heure pour le glas, une durée pour un éclat */;let d=0,fin=-99;
   for(const x of T.slice().sort((a,b)=>(a.ti==null?a.t0:a.ti)-(b.ti==null?b.t0:b.ti))){
     if(d)bouge(x,d);
     if(x.ti==null||x.done)continue;

@@ -271,7 +271,8 @@ function P2(stage,f,b,final,rage){
   // Hard: the permanent echo fires one orb after each spell, rages and final assault included
   if(K==='hard')spacePE(T,casts,f,gap);
   if(!rage&&!final)spaceReplies(T,casts,f,gap,stage,K);
-  spaceImpacts(T,gap);vaguesTenues(T,K);
+  if(!rage&&!final){casts.forEach((c,i)=>c.ths.forEach(x=>x.gs=i));unParUn(T)}
+  spaceImpacts(T,gap);vaguesTenues(T,K);unParUn(T);
   {const dn=T.filter(x=>x.k==='orb'&&x.vsi!=null);if(dn.length){const d0=Math.min(...dn.map(x=>x.tl))-1.6;dn.forEach(x=>x.d0=d0)}}   // mirror dance: its gesture (24-p1-boss.js) is laid on the first release
   // the spell the riposte shows: the echo rage (its own counter), a wail, a rain of fragments, otherwise a volley (dance included)
   if(casts.length)T.der=casts[casts.length-1].kind;
@@ -282,6 +283,13 @@ const isRealImpact=x=>x.k==='shard'||x.k==='wail'||x.k==='cri'||x.k==='cwave'||x
 const isImpact=x=>x.k==='shard'||x.k==='wail'||x.k==='cri'||x.k==='cwave'||x.k==='back'||x.k==='orb';
 /* pushes every impact back so that two real ones (and the first one after the previous pattern) are never closer than `gap` s;
    each real impact is noted by noteImpact (S.gapLog = gaps between consecutive real impacts, all sources, read by the ch2-bot run) */
+/* un sort à la fois (LB.combo.apres, commun) : dans un combo, le premier signe d'un sort vient quand le précédent est fini à l'image, réponses des clones comprises (x.gs : rang du sort). Tout le sort glisse, son rythme ne change pas */
+const TEMPS2=['t0','tl','ti','tb','rc','p1','p2','ret','ts','ta','tr'];
+const finAt2=x=>Math.max(x.ti==null?x.t0:x.ti,x.tb||0,x.ts!=null&&x.D?x.ts+x.D:0)+(FINI2[x.k]||FINI2.coup);
+function unParUn(T){const vus=new Set();let fin=-99;
+  for(const g of[...new Set(T.filter(x=>x.gs!=null).map(x=>x.gs))].sort((a,b)=>a-b)){const L=T.filter(x=>x.gs===g),e=LB.combo.apres(fin,Math.min(...L.map(x=>x.t0)));
+    if(e)for(const x of L){for(const k of TEMPS2)if(typeof x[k]==='number')x[k]+=e;if(x.k==='toll')x.tw+=e;if(x.cb&&!vus.has(x.cb)){vus.add(x.cb);x.cb.t0+=e;x.cb.end+=e;x.cb.tis=x.cb.tis.map(v=>v+e)}}
+    vus.clear();fin=Math.max(...L.map(finAt2))}}
 function spaceImpacts(T,gap){
   T.sort((a,b)=>a.ti-b.ti);
   const win=voiceWin();   // illusions and returns: the same rule, with the dodge window (VOICE_FX.margin)
@@ -301,10 +309,10 @@ function noteImpact(ti){
   if(i>0)G.push(ti-L[i-1]);
   if(i<L.length-1)G.push(L[i+1]-ti)}
 function spacePE(T,casts,f,gap){
-  const reals=()=>T.filter(isRealImpact),P=VX.pe,O2=SP.orb;
-  for(const c of casts){
+  const P=VX.pe,O2=SP.orb;
+  for(const c of casts){const reals=()=>c.ths.filter(isRealImpact);   // placed against its own spell only: the next one waits for it (unParUn)
     if(!c.ths.length)continue;   // every spell
-    const wl=c.ths.some(x=>x.k==='wail'),Wl=SP.wail,voice=()=>T.filter(x=>x.k==='wail'&&!x.pe);
+    const wl=c.ths.some(x=>x.k==='wail'),Wl=SP.wail,voice=()=>c.ths.filter(x=>x.k==='wail'&&!x.pe);
     // the orb of the echo and the clone's (which replays the last real orb of a volley) are of different types: normal, unless that is the clone's
     const lastO=c.ths.filter(x=>x.k==='orb'&&x.real&&x.ty).sort((a,b)=>a.t0-b.t0).pop(),pty=lastO&&lastO.ty==='normal'?'slow':'normal';
     let t0=Math.max(...c.ths.map(x=>x.tl))+P.lag,th;
@@ -312,16 +320,16 @@ function spacePE(T,casts,f,gap){
       // after a wail the echo throws its own wail instead of its orb (same wave, from its hand); otherwise its orb
       th=wl?{k:'wail',pe:1,t0,tl:t0+Wl.tl*f,ti:t0+(Wl.tl+Wl.r1*Wl.run)*f,real:true}:{k:'orb',t0,tl:t0+O2.charge*f,ti:t0+O2.charge*f+O2.type[pty].fly*f,real:true,src:3,pe:1,ty:pty};
       if(!reals().some(r=>Math.abs(r.ti-th.ti)<(wl?ECHO_REPLY.wail.gap:gap))&&!voice().some(w=>th.tl<w.ti+P.wail&&th.ti>w.tl-P.wail))break}
-    T.push(th);c.pe=th}}
+    T.push(th);c.ths.push(th);c.pe=th}}
 /* the responding clone (ECHO_REPLY): after a spell that receives an answer, in Normal (after rage 1) and Hard (always), the clone answers
    0.7 to 1.0 s later: volley -> replays the last real orb from the other side of the face; wail -> a farther wail (wailEcho); rain -> a mirror
    fragment answers late. Real impacts: VX.gap from every other (Hard: from the echo's answer first, then the clone's), never inside a wail of
    the Voice; too close = shifted later, never dropped. */
 function spaceReplies(T,casts,f,gap,stage,K){
-  const R=ECHO_REPLY,P=VX.pe,O=SP.orb,reals=()=>T.filter(isRealImpact),voice=()=>T.filter(x=>x.k==='wail'&&!x.pe&&!x.rp);
-  for(const c of casts){
+  const R=ECHO_REPLY,P=VX.pe,O=SP.orb;
+  for(const c of casts){const reals=()=>c.ths.filter(isRealImpact),voice=()=>c.ths.filter(x=>x.k==='wail'&&!x.pe&&!x.rp);
     const gp=Math.max(gap,R[c.kind]&&R[c.kind].gap||0),cf=R[c.kind]&&R[c.kind][K];if(!cf||stage<cf.rage||!c.ths.length)continue;
-    const dl=cf.delay[0]+Math.random()*(cf.delay[1]-cf.delay[0]),endTl=Math.max(...c.ths.map(x=>x.tl));let mk;
+    const dl=cf.delay[0]+Math.random()*(cf.delay[1]-cf.delay[0]),endTl=Math.max(...c.ths.filter(x=>!x.pe).map(x=>x.tl));let mk;
     if(c.kind==='volley'){const last=c.ths.filter(x=>x.k==='orb'&&x.real).sort((a,b)=>a.t0-b.t0).pop();if(!last)continue;
       mk=sh=>{const t0=endTl+dl+sh,tl=t0+O.charge*f;return{k:'orb',t0,tl,ti:tl+O.type[last.ty||'normal'].fly*f,real:true,src:4,rp:1,ty:last.ty}}}
     else if(c.kind==='wail')mk=sh=>{const t0=endTl+dl+sh;return{k:'wail',rp:1,t0,tl:t0+R.wail.tl*f,ti:t0+(R.wail.tl+R.wail.run)*f,real:true}};
@@ -331,7 +339,8 @@ function spaceReplies(T,casts,f,gap,stage,K){
     let th;
     for(let i=0;i<300;i++){th=mk(i*.1);
       if(!reals().some(r=>Math.abs(r.ti-th.ti)<gp)&&!voice().some(w=>th.t0<w.ti+P.wail&&th.ti>w.t0-P.wail)&&(!c.pe||th.ti>=c.pe.ti+gp))break}
-    T.push(th)}}/* a dodge aimed at a reflection: no extra recovery; the reflection turns round behind the Watcher, becomes solid and
+    T.push(th);c.ths.push(th)}}
+/* a dodge aimed at a reflection: no extra recovery; the reflection turns round behind the Watcher, becomes solid and
    comes back as a real attack once he can dodge again (action + recovery + DG.backWin). Dodging a reflection is not a fault:
    the series stays clean unless the Watcher takes the returning blow (the 'hit' branches of update() set pat.ok=false) */
 function fooled(th){LB.feats.spoil('fooled');th.done=true;th.res='fooled';th.okT=gt;S.foolT=gt;play('fool');say(_('You dodged a reflection.','Tu as esquivé un reflet.'));
@@ -445,12 +454,12 @@ function P1(stage,f,b,final,rage){
       if(e>0){for(const x of it){for(const k of['t0','tl','ti','tw','tb','rc','p1','p2','ret'])if(typeof x[k]==='number')x[k]+=e;
         if(x.cb&&!seen.has(x.cb)){seen.add(x.cb);x.cb.t0+=e;x.cb.end+=e;x.cb.tis=x.cb.tis.map(v=>v+e)}}}
       prev=Math.max(prev,...re.map(x=>x.ti))}
-    S.lastCombo=gi>1&&!final&&!rage;T.spell=sp;return vaguesTenues(T,K)};
+    S.lastCombo=gi>1&&!final&&!rage;T.spell=sp;vaguesTenues(T,K);if(suite){T.forEach(x=>x.gs=x.g);unParUn(T)}return T};let suite=0;
   if(rage){(rage>1?dwave:lame)();return fin()}
   if(!final&&S.rageN>=1&&!(S.rust&&S.rust.won)){rust();return fin()}   // the Rust (decision of 1 Dec 2026): first spell once the first rage is over, relaunched until its counter passes, never in the rotation
   if(final){const left=Math.max(1,SP.glas.need[K]-(S.glasN||0));for(let i=0;i<left;i++){if((S.glasN||0)+i>0&&(K==='easy'?i===1:i===1||i===2))decor();   /* un coup par décor tombé ; 4 / 8 / 10 coups au plus (Kevin, 28 déc. 2026) */glas()}sp='glas';return fin()}
   // one counter per series, sizes and order drawn by LB.combo
-  const M={harpoon,sweep,surge};LB.combo.suite(S.tir,Object.keys(M),K,S.rageN,false).forEach(id=>M[id]());return fin();
+  suite=1;const M={harpoon,sweep,surge};LB.combo.suite(S.tir,Object.keys(M),K,S.rageN,false).forEach(id=>M[id]());return fin();
 }
 /* the plank torn out by the harpoon (phase II): stuck in the wood behind the Watcher (q), then flown to his head (a: first block) and
    down his body (b: second block), tilted by `ang`; the harpoon is planted in it */
@@ -705,7 +714,8 @@ function P3(stage,f,b,final,rage){
   const dazzle=()=>{const Z=BF.dazzle,G_=Z.giant,tn=G_.hold[vdk()];for(let i=0;i<Z.n;i++)beamAt(i%2?1:-1,Z);const ta=t+G_.rise*TL*f;T.push({k:'giant',t0:t,ta,tb:ta+tn,real:true,hold:true});t=ta+tn+G_.after*f;sp='dazzle'};
   if(final)dazzle();
   else if(rage){(rage>1?morse:night)()}
-  else LB.combo.suite(S.tir,Object.keys(M),vdk(),S.rageN,false).forEach(id=>M[id]());
+  else LB.combo.suite(S.tir,Object.keys(M),vdk(),S.rageN,false).forEach((id,i)=>{const n=T.length;M[id]();T.slice(n).forEach(x=>x.gs=i)});
+  unParUn(T);
   T.spell=sp;T.side=side;T.ri=cri;T.rage=rage||0;return T;
 }
 

@@ -116,7 +116,7 @@ function robot({lien,ph,dk,T,CAS,lu,ici,graine,sans}){
     const pris=x&&t>=Math.min(x.s-T.avant,x.p?x.p[0]:1e9)-.02;
     if(pris){if(x.pv==null){plein();x.pv=9}
       if(main){ote();main=null}
-      if(x.p&&t>=x.p[0]&&t<x.p[1]&&!x.fin){if(x.ap==null||x.cas!=='tard'&&!S().held&&A.brise()===x.b0){if(x.ap==null)x.ap=t;A.bas()}if(x.cas==='fatigue'&&x.ap!=null&&!S().held&&A.brise()!==x.b0)x.fin=1}
+      if(x.p&&t>=x.p[0]&&t<x.p[1]&&!x.fin){if(x.ap==null||x.cas!=='tard'&&!S().held&&A.brise()===x.b0){if(x.ap==null)x.ap=t;A.bas();/* appui refusé (il se relève d'un coup reçu) : la fatigue ne part qu'à celui qui lève le dôme */if(x.cas==='fatigue'&&!S().held&&A.brise()===x.b0)x.ap=null}if(x.cas==='fatigue'&&x.ap!=null&&!S().held&&A.brise()!==x.b0)x.fin=1}
       else if(x.ap!=null&&x.re==null&&t>=x.p[1]){x.re=t;A.haut()}
     }else{   /* les autres coups, tous réussis */
       if(main){const c=L.find(o=>o.q===main.q);if(!c||c.fini&&c.g!=='tap'||t>=reussi(Object.assign(c,{lu:'dessus'}))[1]){ote();main=null}}
