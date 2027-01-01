@@ -209,6 +209,7 @@ function sfxStep2(){
   {const r=S.ser&&S.ser.rage&&S.ser.b0!=null?S.ser:null;if(r&&z.rv!==r){z.rv=r;z.rvT=r.b0+RGT.v2[r.fin?'fin':r.rage===1?'r1':'r2'][0]+.4}
    if(z.rvT!=null&&gt>=z.rvT){z.rvT=null;sfx('veil')}}
   ctrSfx2(z);gcSfx(z);
+  {const r=S.renvoi;if(r&&r!==z.rv&&gt>=r.t0+SP.p2.riposte.hit){z.rv=r;if(!(S.cnt&&S.cnt.cn==='boule'))sfx('cShards')}}   /* la boule renvoyée en plein combo : elle s'entend aussi quand elle arrive */
   if(S.cnt&&S.cnt.hit&&S.cnt!==z.cnt){z.cnt=S.cnt;const k=COUNTER2[S.cnt.cn];if(k)sfx(k);if(BIGCN[S.cnt.cn])sfx('chefCry');else sfx('chefHurt');sfx('bossHit');sfx('massHurt')}
   if(m==='ko')finSfx2(z)}
 /* fin de la phase II : les ronces, le cri, le bâton dans la souche, la chute, les pas, le dernier coup qui ne part pas, les genoux, le bâton au sol, les profondeurs (instants : SP.p2.fin) */

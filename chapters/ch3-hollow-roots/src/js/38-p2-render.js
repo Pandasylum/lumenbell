@@ -45,7 +45,7 @@ A.survol=(P,Z,al)=>{const c=[VX,VY],r=LB.DOME_FX.r+9,d=Math.hypot(P[0]-c[0],P[1]
   const zr=Math.hypot(Z[0]-c[0],Z[1]-c[1]);for(let i=1;i<=8;i++){const a=lerp(aT,z,i/8),q=lerp(r,Math.max(r,zr-BR*.7),Math.pow(i/8,2));Q.push([c[0]+Math.cos(a)*q,c[1]+Math.sin(a)*q])}return Q};
 /* elle est relancée : c'est ici qu'elle se dessine */
 A.la=g=>!!g&&g.sp==='boule'&&g.u>=T0();
-A.dessine=(g,t,top,dos)=>{const u=g.u,bt=g.list.find(x=>x.k==='ball');if(!bt)return;const c=C(),o=A.o(top),st=A.st(bt,g),rate=st&&st.res&&st.res!=='ok',f=rate?u-st.rt:-1,uu=rate?st.rt:u;if(st&&st.res==='ok'){if(S.cfx&&S.cfx.kind==='boule'&&t>=S.cfx.t0)return;st.res=st.rt=null}   /* relâchée à temps : elle garde tout ce qu'elle a pris jusqu'au contre, qui la renvoie */
+A.dessine=(g,t,top,dos)=>{const u=g.u,bt=g.list.find(x=>x.k==='ball');if(!bt)return;const c=C(),o=A.o(top),st=A.st(bt,g),rate=st&&st.res&&st.res!=='ok',f=rate?u-st.rt:-1,uu=rate?st.rt:u;if(st&&st.res==='ok'){if(S.renvoi&&S.renvoi.th===bt&&t>=S.renvoi.t0)return;st.res=st.rt=null}   /* relâchée à temps : elle garde tout ce qu'elle a pris jusqu'au contre, qui la renvoie */
   let B=A.balle(o,st,uu,top),p=B.p;
   /* la chaîne : du bâton au bord droit, puis derrière et devant lui, jusqu'à la boule ; tenue, sa boucle rentre avec elle */
   const deb=B.fin?B.fin*Math.pow(W3(B.a,0,B.fin),3):Math.max(0,B.a-Math.PI*2),al=rate?1-W3(f,0,.25):1;
@@ -92,11 +92,12 @@ function playPose(t){CTN.g=0;const g=groupAt(t),o={P:Object.assign({},IDLE),fx:{
   if(g){const u=g.u,H=g.hits,a=H[H.length-1];
     if(g.sp==='marcheur'||g.sp==='vfinal'){P=lp(lp(P,PO.lift,EIO(win(u,.05,.45))*(1-win(u,.5,.62))),PO.plant,bmp(u-.6,.12,.5)*.6);if(g.sp==='marcheur')P=CTN.marcheur(P,u,H,{lp,PO});if(u>.6&&u<1.2)o.fx.thud=u-.6;o.shake=bmp(u-.6,.02,.3)*3}
     else if(g.sp==='fouet'&&g.list[0].ser&&g.list[0].ser.fin){const L=P2.ultWhip.lash;let k=0;g.list.forEach(x=>k=Math.max(k,bump(t,x.ti-L[0],x.ti-L[1],x.ti+L[2])));P=lp(P,PO.lash,k)}   /* Double Ramure : il lance le bras, la ronce part de la masse (plus bas) */
-    else if(g.sp==='fouet'){const r=EIO(win(u,0,.6))*(1-EIO(win(u,a+.2,a+.65)));let k=0;H.forEach(s=>k=Math.max(k,bmp(u-s,.22,.3)));P=lp(lp(P,PO.raise,r),PO.lash,k);o.lash={k,r,d:H.map(s=>u-s)}}
+    else if(g.sp==='fouet'){const r=EIO(win(u,0,.6))*(1-EIO(win(u,a+.2,a+.65)));let k=0;H.forEach(s=>k=Math.max(k,bmp(u-s,.22,.3)));P=lp(lp(P,PO.raise,r),PO.lash,k);o.lash={k,r,d:H.map(s=>u-s),ser:g.list[0].ser,der:!g.list[0].ser.th.some(x=>x.ti>g.list[H.length-1].ti)}}
     else if(g.sp==='racine'){let pk=0;H.forEach(h=>pk=Math.max(pk,bmp(u-(h-.45),.25,.35)));P=lp(lp(P,PO.lift,EIO(win(u,.1,.5))*(1-win(u,a-.25,a+.05))),PO.plant,pk);o.shake=H.reduce((m,h)=>Math.max(m,bmp(u-(h-.45),.02,.25)*3),0)}
     else if(g.sp==='boule'){const [pa,pb]=P2.boule.pass[0],c=P2.boule.contact[0],F=P2.boule.fly;P=lp(P,PO.twirl,EIO(win(u,0,.4))*(1-win(u,pa-.7,pa-.55)));P=lp(P,PO.fling,bmp(u-(pa-.5),.15,.5));P=lp(P,PO.lift,bmp(u-(pb+.4),.3,.3)*.7);P=lp(P,PO.fling,bmp(u-(c-F+.1),.15,.6))}
     else if(g.sp==='etreinte'){CTN.g=1;const P0=P;P=CTN.arme(P,u,g.list.filter(x=>x.g==='tap').map(x=>x.ti-g.st),{lp,PO});const fd=EIO(win(u,a+.45,a+.8));P=lp(P,P0,fd);CTN.g=1-fd;}   /* raccord : il revient au repos avant que le groupe se coupe */
     else if(g.sp==='glands'){const J=GLD.jerk;let jk=0;g.list.forEach(x=>jk=Math.max(jk,bump(u,x.ti-g.st-J[0],x.ti-g.st-J[1],x.ti-g.st-J[2])));CTN.g=1;P=CTN.jette(P,u,g.list.map(x=>x.ti-g.st),J);}}   /* il secoue violemment la tête : un gland se détache de sa ramure */
+  if(!o.lash){const F=S.th.filter(x=>x.k==='fouet'&&!x.ser.fin&&x.st<=t),a=F.length?Math.max(...F.map(x=>x.ti)):-9;if(t>=a&&t<a+.65&&F[0].ser===S.ser)o.lash={k:0,r:1-EIO(win(t,a+.2,a+.65)),d:[t-a],ser:S.ser,der:false}}   /* le sort suivant commence : le fouet finit de rentrer */
   if(S.roar){const ru=t-S.roar.t0,dur=S.roar.t1-S.roar.t0,r=EIO(win(ru,0,.45))*(1-EIO(win(ru,dur-.35,dur)));P=lp(P,PO.roar,r);o.shake=Math.max(o.shake,r*(.6+.4*Math.sin(t*40))*2.6)}
   const c=S.cnt;if(c){if(c.cn==='rage'||c.cn==='ult'){const bd=t-c.t0;o.hurt=Math.max(...BIG.bind.map(b=>hurtK(bd,b)*.5),c.cn==='ult'?hurtK(bd,BIG.hit):0);   /* rage : le contre frappe la branche, pas lui ; il plie sous la branche (plus bas) */if(bd>0)o.shake=Math.max(o.shake,...BIG.bind.map(b=>bmp(bd-b,.02,.2)*2.5),bmp(bd-BIG.hit,.02,.8)*9)}
     else if(CTR2[c.cn]||c.cn==='boule')P=CTN.chef(P,c.cn,t-c.t0-c.hitAt,{lp,PO,IDLE});   /* contre d'un sort simple : il chancelle sous le coup porté (planche c3-contres) */
@@ -328,7 +329,7 @@ function draw(t){
     X.translate(cxh,feetY);X.scale(sc,sc);const o=Object.assign({t},P);
     if(!ko||ku<P2.fin.baton[0]){const h=CH.toG(o,o.hN),sn=Math.sin(o.sa);o.staff={a:o.sa,up:205,air:ko&&ku<P2.fin.sol,bas:ko?30:0,dn:ko||intro?P.dn:play?lerp(150,clp(h[1]/sn,60,260),o.pl==null?1:o.pl):lift>.5?150:lerp(150,clp(h[1]/sn,60,260),1-lift)}}
     if(play)tellRoots(tellNow(t),t);
-    if(lash)o.lash={k:lash.k,r:lash.r,d:lash.d,tgt:[(VX+92-cxh)/sc,(VY-70-feetY)/sc]};
+    if(lash)o.lash={k:lash.k,r:lash.r,d:lash.d,ser:lash.ser,der:lash.der,tgt:[(VX+92-cxh)/sc,(VY-70-feetY)/sc]};
     o.heap=lift;o.clipY=(lerp(GY+40,feetY-92,lift)-feetY)/sc;   /* heap : 0 debout, 1 pris dans la souche (jambes cachées sous clipY) */
     const R=CH.draw(X,o);
     if(ko)FIN2.baton(ku,t);
@@ -379,7 +380,8 @@ function draw(t){
   const L=drawHero(t);
   if(play&&TB.la(gr))TB.dessine(gr,t,CR.top,0);if(play){drawGesture(t)}
   if(ko)ctrDraw({kind:'ult',u:ku,top:CR.top},L,ch,feet,t);
-  else if(S.cfx&&S.mode==='play'&&!CTR2[S.cfx.kind]){const u=t-S.cfx.t0;if(u>=0&&(S.cfx.kind==='rage'||u<=S.cfx.len))ctrDraw({kind:S.cfx.kind,u,top:CR.top,rg:S.cfx.ser.rage,head:CR.head},L,ch,feet,t)}
+  else if(S.cfx&&S.mode==='play'&&!CTR2[S.cfx.kind]&&S.cfx.kind!=='boule'){const u=t-S.cfx.t0;if(u>=0&&(S.cfx.kind==='rage'||u<=S.cfx.len))ctrDraw({kind:S.cfx.kind,u,top:CR.top,rg:S.cfx.ser.rage,head:CR.head},L,ch,feet,t)}
+  if(S.renvoi&&S.mode==='play'){const u=t-S.renvoi.t0;if(u>=0&&u<=P2.fx.len.boule)ctrDraw({kind:'boule',u,top:CR.top,head:CR.head},L,ch,feet,t)}
   if(CN){const H_=CN.K.hits();CN.K.over(X,CN.u,L,CN.cf);H_.forEach(([h,p,k],j)=>LB.impact.draw(X,CN.u-h,p,k,j));
     }
   X.restore();return L}

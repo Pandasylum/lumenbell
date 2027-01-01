@@ -28,6 +28,7 @@ const SPELLS={
   procession(dk){const c=P1.rage2,o=[];for(let i=0;i<c.n;i++){const h=i===c.hid;o.push({k:h?'hid':'vill',g:h?'tap':'rel',dt:c.at*(i+1),lead:P1.walk,i})}return{th:o,kind:'vill',cn:'onde'}},
 };
 /* ---------- planification d'une série : sorts mis bout à bout sur la grille, plancher et garde-fou respectés (jamais d'impact supprimé) ---------- */
+const finiC3=sp=>{const d=sp.th.reduce((a,b)=>b.dt>a.dt?b:a);return sp.nm==='boule'?FINI.boule:S.ph===3&&d.g==='rel'&&d.vtx?D3.vol(sp.cn)+FINI.vol:FINI.coup};
 function plan(names,now,o){o=o||{};const dk=S.dk,fl=dgv().floor,gd=dk==='hard'?P1.guard.hard:P1.guard.normal,items=[];let prev=null,minSp=1e9;
   let fouets=0;
   for(const nm of names){const sp=SPELLS[nm](dk,o.fin&&(nm==='roses'||nm==='fouet'&&(dk!=='hard'||!fouets++)));sp.nm=nm;
@@ -36,8 +37,9 @@ function plan(names,now,o){o=o||{};const dk=S.dk,fl=dgv().floor,gd=dk==='hard'?P
       start=Math.max(prev.start,ceilG(prev.last+(vv?P1.gap:Math.max(fl,mixed?gd:0))-first))}
     /* phase III : une tenue (relâcher, Brame) a besoin du même délai qu'un villageois des phases I et II (garde-fou gd) après le coup précédent, sinon pas le temps de recharger */
     if(prev&&S.ph===3){const hr=Math.min(...sp.th.filter(x=>x.g==='rel').map(x=>x.vtx?x.from+gd-TENIR.ecart:x.dt));if(hr<1e9)start=Math.max(start,ceilG(prev.last+gd-hr))}
+    if(prev){const signe=Math.min(...sp.th.map(x=>Math.max(0,x.dt-(x.k==='vill'||x.k==='hid'?Math.min(x.lead,FINI.vu):x.lead))));start=ceilG(start+LB.combo.apres(prev.fini,start+signe))}   /* un sort à la fois */
     if(o.starts)start=o.starts[items.length];   /* dernier assaut de la phase II : départs fixes de la table (P2.finalAt) */
-    sp.start=start;sp.first=start+first;sp.last=start+last;items.push(sp);prev=sp;
+    sp.start=start;sp.first=start+first;sp.last=start+last;sp.fini=sp.last+finiC3(sp);items.push(sp);prev=sp;
     for(const x of sp.th)minSp=Math.min(minSp,start+x.dt-x.lead)}
   const base=S.g0+Math.ceil((now+.25-minSp-S.g0)/GRID-1e-6)*GRID;
   const ser={id:++S.sid,th:[],fail:false,perfect:true,cn:prev.cn,rage:o.rage||0,fin:!!o.fin,b0:base};   /* b0 : début de la série (voile et ramure des rages) */
@@ -73,6 +75,7 @@ function hurt(th){if(th.g==='pass'&&!th.vu)th.choc=1;if(!th.choc&&th.vtx&&th.vx!
   let nx=99;for(const o of S.th)if(o!==th&&!o.res&&o.g!=='rose'){const at=o.vtx===1&&o.hs!=null?o.hs:o.g==='pass'?o.ti-o.w:o.ti;if(at>gt)nx=Math.min(nx,at-gt)}
   LB.hero.hurt(S.pl,nx,{g:'block'});hud();if(S.hp<=0)die()}
 function okTh(th,perfect){th.res='ok';th.okT=gt;S.fat0=gt;if(th.g!=='rel')S.fb={t0:gt,perfect:!!perfect,dome:th.g==='rel'};   /* repère de réussite (28-p1-render.js) : l'arc de lumière devant le Veilleur */
+  if(th.k==='ball')S.renvoi={t0:Math.max(gt,th.ti),th};   /* la boule du chef repart toujours jusqu'à sa tête (38-p2-render.js), que la série soit finie, réussie ou non */
   th.ser.perfect=th.ser.perfect&&!!perfect;S.pl.used=true;LB.hero.stopped(S.pl,th.g==='rel'?'release':false);
   th.ser.ns=(th.ser.ns||0)+1;if(perfect){S.perfects++;th.ser.np=(th.ser.np||0)+1;LB.feats.perfect()}
   LB.parfait.arret(hx+16+GUARD_FX.r,HY-80,HY+4,!!perfect,(th.ser.np||0)===th.ser.ns);   /* parfait et critique lisibles (commun : LB.parfait), au point d'impact de la parade */   /* parfait : le contre de la série fait 2 (LB.hitDmg) */

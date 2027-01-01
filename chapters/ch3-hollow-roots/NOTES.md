@@ -119,3 +119,5 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 - 28 déc. 2026, lumière commune (docs/decisions/2026-12-28-lumiere-commune.md) : onde sur le dôme (`rideD`), taille dorée du relâcher (`relFx`).
 - 28 déc. 2026, salles refaites (docs/decisions/2026-12-28-c3-salles.md), image seule : `12-pieces.js` (`PIECES3`, `OUTILS.pi`, `DV.pieces(…).pi`) ; `rangsMur` = les pierres du muret, partagées avec la rage 2 du Cerf ; `paintPieds` redessine le pied des trois troncs proches devant le parvis (mêmes graines que `tronc`).
 - 29 déc. 2026 · Défauts de l'œil neuf : `EG.seve` (25) = sève dans de vraies fentes (racines, bras, ronces, écorce lancée) ; `fentes` (29-contres-rages) = bois fendu, charbon, braise ; écorce lancée = une seule plaque décollée de l'avant-bras, tenue jusqu'au lâcher, arc plus haut pour les égarés de derrière (mêmes instants) ; pièce `taille` du chef (35) sous la ceinture.
+
+- 1er janvier 2027 : fouet invisible et boule renvoyée corrigés ; combos un sort à la fois (FINI, plan) ; même décision.

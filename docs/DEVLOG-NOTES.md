@@ -788,3 +788,5 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre I : les sorts du Colosse ne bondissent plus sur vous juste avant l'impact, et ses ailes battent au départ des tornades.
 - Chapitre I : les tornades et les autres sorts du Colosse ne se jettent plus d'un coup sur vous.
 - Chapitre I : le dernier assaut du Clocher est plus court en Normal et en Difficile.
+
+- Chapitres II et III : dans un enchaînement, chaque sort attend que le précédent soit fini ; la boule renvoyée va toujours jusqu'au boss, et le fouet du chef ne disparaît plus.

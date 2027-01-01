@@ -459,3 +459,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-31 signature-film : au lancement (PC, APK), la signature Pandasylum est un film, le Hub se prépare derrière (docs/decisions/2026-12-31-signature-film.md)
 - 2026-12-31 · C1 : les sorts ne bondissent plus sur le Veilleur avant l'impact, ailes avant les tornades · docs/decisions/2026-12-31-c1-feintes.md
 - 2026-12-31 — C1, ultime du Clocher plus court : 6 coups en Normal, 8 en Difficile (`docs/decisions/2026-12-31-c1-ultime-tour-plus-court.md`).
+- 2027-01-01 · Combos : un sort à la fois, boule renvoyée jusqu'au bout, fouet du chef toujours dessiné → docs/decisions/2027-01-01-combos-un-sort-a-la-fois.md
