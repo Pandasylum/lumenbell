@@ -6,11 +6,11 @@
 LB.vortex={make(){const TAU=Math.PI*2;
 function rndS(s){return()=>(s=(s*16807)%2147483647)/2147483647}
 /* noyau du vortex : la petite masse que forment les éléments happés, au ton de la matière du sort, et son ombre au sol. NOY.t = tons, NOY.r = rayons (px). */
-const NOY={r:{p1:11,p3:13},spin:.9,feu:{flame:1},   /* feu : les matières qui brûlent dans la boule */
-  t:{leaf:['#241a0e','#4f3618','#7a5a28','#c9a050'],fibre:['#16200c','#2e4418','#4f6b26','#9cb45a'],flame:['#7a2a0c','#c9701c','#ffae2a','#ffe08a'],
+const NOY={r:{p1:11,p3:13},spin:.9,feu:{flame:1,feu:1},   /* feu : les matières qui brûlent dans la boule */
+  t:{seve:['#1d2c10','#3f611d','#76a32c','#d9ee7e'],brume:['#26342f','#4d625a','#86998c','#d9e2cf'],leaf:['#241a0e','#4f3618','#7a5a28','#c9a050'],fibre:['#16200c','#2e4418','#4f6b26','#9cb45a'],flame:['#7a2a0c','#c9701c','#ffae2a','#ffe08a'],
      petal:['#5a4a20','#a89048','#dcc880','#f4ecc0'],thorn:['#1a1a0c','#3a3320','#8f8662','#c9bd94'],bark:['#1e160c','#3a2b19','#5a4a2c','#8a7a4c'],
      gust:['#2a1f10','#4a3418','#7a5424','#b8a070'],dust:['#2e261a','#4a3e2a','#6e6248','#a89a74'],fly:['#1a2410','#34441c','#5a6e2c','#ebfaaa'],spore:['#2a2418','#4a4230','#7a6e50','#c8bc94']}};
-let tps=0;const rampe=m=>m==='flame'?'feu':LB.matiere.rampe(NOY.t[m]||NOY.t.dust);
+let tps=0;const rampe=m=>m==='flame'||m==='feu'?'feu':LB.matiere.rampe(NOY.t[m]||NOY.t.dust);
 function noyau(c,m,x,y,r,o){if(!(r>1))return;o=o||{};const g=c.globalAlpha;tps=o.time||0;c.globalAlpha=g*(o.al==null?1:o.al);
   if(o.gy!=null){/* son ombre au sol */const h=Math.max(0,o.gy-y);c.fillStyle='rgba(8,12,8,.26)';c.beginPath();c.ellipse(x+h*.08,o.gy,r*(1.1-Math.min(.5,h/400)),r*.22,0,0,TAU);c.fill()}
   LB.matiere.boule(c,rampe(m),x,y,r,tps,Math.abs(o.seed|0)%60,NOY.feu[m]);c.globalAlpha=g}

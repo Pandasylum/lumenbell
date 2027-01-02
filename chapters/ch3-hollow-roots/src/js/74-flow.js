@@ -87,7 +87,7 @@ function retryPhase(){const ph=S.ph||1;S=fresh(S.key,ph);LB.feats.phase(3,ph,fea
   hideCard();hideMenu();hud();beginPlay()}
 function setPause(p){if(S.mode!=='play'){if(!p){S.paused=false;LB.pause.hide()}return}S.paused=p;   /* hors combat : reprendre ferme toujours la carte (jamais bloquée sous une cinématique), pauser ne fait rien */
   if(p){up();LB.pause.show()}else LB.pause.hide()}
-/* ---------- gestes : un seul bouton (Espace, ↑, toucher). Appui = tap ; tenir puis relâcher = villageois ---------- */
+/* ---------- gestes : un seul bouton (Espace, ↑, toucher). Appui = tap ; tenir puis relâcher = vortex ---------- */
 function down(){
   if(S.mode!=='play'||S.paused||S.held)return;
   LB.audio.ensure();$('ward').classList.add('down');

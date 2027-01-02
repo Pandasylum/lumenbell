@@ -460,3 +460,4 @@ Une ligne par décision, ajoutée en fin de fichier ; le détail est dans `docs/
 - 2026-12-31 · C1 : les sorts ne bondissent plus sur le Veilleur avant l'impact, ailes avant les tornades · docs/decisions/2026-12-31-c1-feintes.md
 - 2026-12-31 — C1, ultime du Clocher plus court : 6 coups en Normal, 8 en Difficile (`docs/decisions/2026-12-31-c1-ultime-tour-plus-court.md`).
 - 2027-01-01 · Combos C2 à C7 : un sort à la fois, boule renvoyée jusqu'au boss pendant que le suivant s'annonce, fouet du chef toujours dessiné → docs/decisions/2027-01-01-combos-un-sort-a-la-fois.md
+- 2027-01-01 · C3 : sorts refaits sans villageois (flammes, brume, sève), rage 2 avec deux écorces, leçon du vortex → docs/decisions/2027-01-01-c3-refonte-sorts.md

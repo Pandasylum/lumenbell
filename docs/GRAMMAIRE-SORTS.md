@@ -9,7 +9,7 @@ Un geste = une lecture à l'image, la même dans tous les chapitres (Kevin, 23 d
 | Ça tourne autour du Veilleur, ou un souffle éclate autour de lui, ou ça pèse sur lui | **Tenir** jusqu'à la fin | le dôme tient, le sort s'épuise |
 | Ça balaie d'un bord à l'autre (rayon, vague, roue, tempête) | **Tenir** le temps que ça passe | le sort monte sur le dôme, passe par-dessus et continue |
 | Ça entoure et ça se laisse absorber : un vortex se forme | **Tenir, puis relâcher** quand la boule est pleine et tremble | la boule repart |
-| Un ennemi marche sur lui, une petite boule se forme (C3) | **Tenir, puis relâcher** au contact | il est repoussé |
+| Des flammes, de la brume ou de la sève l'entourent, une boule se forme (C3) | **Tenir, puis relâcher** quand la boule est pleine | la boule part dans la tête du boss |
 | Ça arrive au ras du sol | **Sauter** : un appui ; mur ou grosse boule (C4 phase I), tenir puis relâcher, sans vortex | il passe par-dessus |
 | Un reflet, un leurre, un souvenir | **Ne rien faire** | il s'efface |
 | Ça pousse longtemps vers lui, rayon ou souffle (C6 et C7) | **Marteler**, jamais pour ce qui entoure | il bute devant le bouclier ; un appui le repousse d'un coup, il revient cran par cran (`LB.marteler`) ; raté : le bouclier se fend, puis se brise comme le dôme |

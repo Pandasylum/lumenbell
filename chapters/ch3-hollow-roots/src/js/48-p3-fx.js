@@ -81,10 +81,7 @@ const G={
  ves(lt){const Q=DF(T3.ves),t=Q.o.map(o=>o[1]).concat(Q.G?[Q.G[2]]:[]),f=Math.max(...t)+.22,P=(s)=>{return[[0,0,0],[.24+(s<0?.04:0),20*s,-112,2,1],[.3+(s<0?.04:0),22*s,-116,0,1],[.44+(s<0?.04:0),26*s,44,1,.15],[f,26*s,44,0,.15],[f+.22,20*s,-50,2,.9],[f+.42,0,2,1,.4],[f+.55,0,0],[99,0,0]]},l=su(P(1),lt),r=su(P(-1),lt);let pn=0,ta=0,sv=0;
    t.forEach((x,i)=>{const s=i%2?1:-1,p=bmp(lt-x+.36,.3,.08),q=bmp(lt-x,.05,.26);pn+=s*(.042*p-.05*q);ta+=-.035*p+.035*q;sv+=.5*p;(i%2?r:l)[1]+=14*p-10*q});
    return{L:l,R:r,penche:pn+.03*bmp(lt-.04,.25,.12),tasse:ta-.03*bmp(lt-.42,.05,.25),choc:[[.44,-238,1.3],[.48,242,1.3],[f+.1,-242,.9],[f+.1,246,.9]],tremble:1.2*t.reduce((z,x)=>z+bmp(lt-x+.3,.26,.06),0),seve:.25*sm(w(lt,.44,.7))*(1-sm(w(lt,f,f+.3)))+sv,dig:1}},
- ports(lt){const Q=DF(T3.ports).map(q=>q[0]),n=Q.length,L=[[0,0,0],[.12,16,-84,2,1],[.17,18,-88,0,1],[.3,26,40,1,.15]],R=[[0,0,0]];let pn=.03*bmp(lt,.14,.12),ta=0;
-   Q.forEach((t,i)=>{const d=i?Q[i-1]+.42:.3;L.push([Math.max(d+.01,t-.02),26,48,0,.15],[t+.14,-22,-92,2,1],[t+.24,-24,-94,0,1],i<n-1?[t+.42,26,40,1,.15]:[t+.46,0,2,1,.4]);R.push([d+.2,0,0],[t-.02,-14,2,0,.2],[t+.12,16,-46,2,1],[t+.36,0,2,1,.3]);
-     pn+=-.06*sm(w(lt,d,t-.05))*(1-sm(w(lt,t-.02,t+.1)))+.075*bmp(lt-t-.01,.1,.36)-.012*Math.sin((lt-d)*9)*sm(w(lt,d,d+.3))*(1-w(lt,t-.2,t));ta+=-.02*sm(w(lt,d,t-.05))*(1-sm(w(lt,t-.02,t+.1)))+.03*bmp(lt-t-.01,.08,.25)});
-   L.push([99,0,0]);R.push([99,0,0]);return{L:su(L,lt),R:su(R,lt),penche:pn,tasse:ta,choc:[[.3,-238,1.2]].concat(Q.map((t,i)=>[i<n-1?t+.42:t+.46,i<n-1?-238:-264,1])),tremble:Q.reduce((z,t)=>z+1.4*bmp(lt-t+.5,.42,.08),0),seve:.3*Q.reduce((z,t)=>z+bmp(lt-t+1,.9,.2),0),dig:1}}};
+ seve(lt){const t=SP.p3a.seve,d=sm(w(lt,t-2.6,t-2.1))*(1-sm(w(lt,t,t+.4))),c=bmp(lt-t+2.1,.1,.5),f=bmp(lt-t+2.55,.42,.08);return{L:[26*d,44*d+8*c,0],R:[-26*d,44*d+8*c,0],penche:.02*Math.sin(lt*2.6)*d,tasse:.07*f-.05*c+.02*d,tremble:2*f+1.5*c,seve:.9*d,choc:[[t-2.1,-238,1],[t-2.1,238,1]],dig:1}}};
 const melange=(a,b,k)=>{const o={};for(const n of['L','R'])o[n]=a[n].map((v,i)=>mix(v,b[n][i],k));for(const n of['penche','tasse','tremble','seve'])o[n]=mix(a[n]||0,b[n]||0,k);o.dig=k<.5?a.dig:b.dig;o.choc=b.choc;return o};
 A_.souche=(nm,lt,T,o)=>{let g=G[nm](lt);const k=sm(w(lt,0,.35));
   if(k<1){const st=T-lt,p=(GS().sps||[]).filter(s=>s.st<st-.05&&G[s.nm]&&T-s.st<SC[s.nm].d&&!(s.cut!=null&&T>s.cut)).pop();if(p)g=melange(G[p.nm](T-p.st),g,k)}
@@ -113,10 +110,7 @@ Object.assign(G,{
    return{L:su(L,u),R:su(R,u),penche:.03*bmp(u-h+.75,.35,.3)-.05*bmp(u-h+.2,.16,.06)+.15*e-.07*bmp(u-h-.52,.16,.5),tasse:.05*bmp(u-h+.2,.16,.05)-.05*env(u-h,.05,.2,.42)-.06*bmp(u-h-.5,.08,.36),choc:c,tremble:3.2*env(u-h,.04,.16,.45),seve:0}},
  c_vesse(u){const V=CTA.vesse,h=V.hit,L=suite([[0,0,0],[.85,0,0]],[1.12,-30,-168,2,1],[h-.02,-44,-182,0,1]),R=[[0,0,0],[h,0,0],[h+.12,30,-70,2,1],[h+.4,0,2,1,.2],[h+.6,0,0],[99,0,0]];L.push([h+.1,40,-214,2,1],[h+.3,96,-196,0,.3],[V.echo[0]+.3,92,-188,0,.2],[V.echo[0]+.52,0,2,1,.1],[V.echo[0]+.75,0,0],[99,0,0]);
    const t=V.echo.reduce((z,e,i)=>z+(i?-1:1)*.06*env(u-e,.05,.1,.4),0);
-   return{L:su(L,u),R:su(R,u),penche:.03*bmp(u-.9,.35,.15)-.12*env(u-h,.06,.18,.45)+t,tasse:-.035*env(u-h,.05,.14,.4)+.035*V.echo.reduce((z,e)=>z+bmp(u-e+.1,.1,.06)-1.6*bmp(u-e,.05,.24),0),choc:[[h+.4,268,1],[V.echo[0]+.52,-264,1.1]],tremble:2.4*env(u-h,.04,.12,.35)+V.echo.reduce((z,e)=>z+1.6*env(u-e,.04,.08,.3),0),seve:0}},
- c_bougies(u){const B=CTA.bougies,n=bougN()*3,h=CTR.bougies.hit(),t0=B.fly+B.dur,L=suite([[0,0,0],[t0-.3,0,0]],[t0,64,-90,2,.6],[h-.02,96,-128,0,.2]),R=suite([[0,0,0],[t0-.2,0,0]],[t0+.12,-70,-96,2,.6],[h-.02,-100,-120,0,.2]),c=bras(L,R,h,{x:48,y:140});let p=0,ta=0;
-   for(let i=0;i<n-1;i++){const e=env(u-t0-i*B.gap,.03,.05,.2);p+=(i%2?.035:-.045)*e;ta-=.02*e}
-   return{L:su(L,u),R:su(R,u),penche:p-.12*env(u-h,.05,.24,.62)+.06*bmp(u-h-.44,.15,.5),tasse:ta+.05*env(u-h,.05,.2,.45)-.055*bmp(u-h-.46,.08,.34),choc:c,tremble:1.2*sm(w(u,t0,t0+.1))*(1-w(u,h,h+.1))+2.8*env(u-h,.04,.14,.4),seve:0}}});
+   return{L:su(L,u),R:su(R,u),penche:.03*bmp(u-.9,.35,.15)-.12*env(u-h,.06,.18,.45)+t,tasse:-.035*env(u-h,.05,.14,.4)+.035*V.echo.reduce((z,e)=>z+bmp(u-e+.1,.1,.06)-1.6*bmp(u-e,.05,.24),0),choc:[[h+.4,268,1],[V.echo[0]+.52,-264,1.1]],tremble:2.4*env(u-h,.04,.12,.35)+V.echo.reduce((z,e)=>z+1.6*env(u-e,.04,.08,.3),0),seve:0}}});
 /* ---- le cerf ---- */
 const F0={fn:[-122,0],ff:[-80,-9],hn:[118,0],hf:[154,-9]};
 /* appuis : chaque sabot fait ses pas [instant, durée, écart d'arrivée, hauteur] ; entre deux pas il ne glisse jamais */
@@ -177,11 +171,11 @@ const COUP=(lt,Q)=>{let p=0,t=0,z=0;for(const [h,s,f]of Q){const a=bmp(lt-h+.5,.
 const FD=(u,s,one)=>{const h=CT.hit,H2=h+CT.b2,M=q=>Zr([[0,0,0],[h-.62,0,0],[h-.24,(q>0?92:-92),-196,2,.9],[h-.02,(q>0?104:-104),-214,0,1],[h+.08,-q*36,-236,2,1],[H2-.02,-q*26,-214,0,1],[H2+.08,-q*64,-250,2,1],[H2+.36,-q*56,-214,0,.7],[H2+.62+(q<0?.12:0),0,2,1,.1],[H2+.9,0,0]]);
   const e=env(u-h,.05,.26,.36),f=env(u-H2,.05,.24,.7),r=bmp(u-H2-.6,.16,.6);
   return{L:su(M(1),u),R:su(M(-1),u),penche:.05*sm(w(u,h-.6,h-.1))*(1-w(u,h-.02,h+.03))+s*(.12*e+.15*f)+.07*r,tasse:-.03*bmp(u-h+.5,.4,.12)+.06*e+.07*f-.075*bmp(u-H2-.6,.07,.4),choc:[[H2+.62,-264,1.5]].concat(one?[]:[[H2+.74,268,1.5]]),tremble:4.5*e+5*f,seve:0,jaw:.7*Math.max(e,f)+.2*r}};
-const EV={rage1s:R=>[[R.fists[0],1,1.1],[R.fists[1],-1,1],[R.port[0]-.6,1,.5],[R.roots[0],-1,1],[R.roots[1],1,1]].filter(e=>!Number.isNaN(+e[0])),
- rage2s:R=>R.slamL.map(t=>[t,1,1.1]).concat(R.slamR.map(t=>[t,-1,1.1]),[[R.port-.6,1,.5],[R.trap,-1,1.2]]),
- ults:R=>[[R.hold[0][1]-.25,1,1.5],[R.port-.75,1,1.4]].concat(R.roots.map((t,i)=>[t-.1,i%2?-1:1,.95]),[[R.hold[1][1],1,1.25]])};
-/* dernier assaut : il ne lui reste qu'un bras, il s'en sert pour tout : il l'enfonce pour les racines, pousse le porteur, martèle le sol, puis balaie */
-const BU=(lt,R)=>{const a=R.hold[0][0],b=R.hold[0][1],p=R.port-1,M=[[0,0,0],[.9,-14,-92,2,1],[1.15,-14,-98,0,1],[1.36,0,2,1,.1],[a,0,4],[b-.5,26,-126,2,1],[b-.2,30,-134,0,1],[b-.06,0,3,1,.1],[b+.3,0,0],[Math.max(p-.45,b+.31),0,0],[p-.05,48,-104,2,1],[p+.12,54,-108,0,1],[p+.26,-64,-34,1,.9],[p+.46,-68,-30,0,.8],[p+.8,0,0,0,.4],[99,0,0]];return su(M,lt)};
+const EV={rage1s:R=>[[R.fists[0],1,1.1],[R.fists[1],-1,1],[R.port[0]-2,1,.9],[R.roots[0],-1,1],[R.roots[1],1,1]].filter(e=>!Number.isNaN(+e[0])),
+ rage2s:R=>R.slamL.map(t=>[t,1,1.1]).concat(R.slamR.map(t=>[t,-1,1.1]),[[R.port-2,1,.9],[R.trap,-1,1.2]]),
+ ults:R=>[[R.hold[0][1]-.25,1,1.5],[R.port-2,1,1.1]].concat(R.roots.map((t,i)=>[t-.1,i%2?-1:1,.95]),[[R.hold[1][1],1,1.25]])};
+/* dernier assaut : il ne lui reste qu'un bras, il s'en sert pour tout : il l'enfonce pour les racines, martèle le sol, puis balaie */
+const BU=(lt,R)=>{const a=R.hold[0][0],b=R.hold[0][1],p=R.port-1,M=[[0,0,0],[.9,-14,-92,2,1],[1.15,-14,-98,0,1],[1.36,0,2,1,.1],[a,0,4],[b-.5,26,-126,2,1],[b-.2,30,-134,0,1],[b-.06,0,3,1,.1],[b+.3,0,0],[99,0,0]];return su(M,lt)};
 /* poing abattu au sol : il descend en arc par-dehors (tout droit, il passait contre l'épaule et le bras se retournait) */
 const ARC={rage1s:R=>[[R.fists[1],'R'],[R.roots[0],'R'],[R.roots[1],'L']],rage2s:R=>R.slamR.concat([R.trap]).map(t=>[t,'R'])};
 /* o : ce que la scène du jeu demande (bras déjà en mouvement) ; rend ce qu'attend sceneStump */
@@ -229,12 +223,8 @@ function stag(c,o){if(GES.cap){GES.cap(o);return}o=DY3.cerf(o);if(S.mode==='play
   const P=stagPose(o);drawStag(c,FILM&&FILM.cerf&&!RAGESC?FILM.cerf(P,TN):P)}
 
 /* ===================== combos : outils communs ===================== */
-/* le relâcher se lit sur le sort : le vortex du tenir (plus bas, « le tenir et son vortex ») ; ici les porteurs (own 1) gardent leur arc d'ambre au relâcher, les autres tenues passent par le vortex */
+/* le relâcher se lit sur le sort : le vortex du tenir (plus bas, « le tenir et son vortex ») */
 const BALL=[VX+DOME+14,GYW-82];
-function releaseFx(c,lt,holds,own){holds.forEach(([a,b])=>{if(own!==1){vortex(c,lt,'g'+own+b,{mat:own,N:30,seed:b*10|0,a,b});return}
-  /* porteur : les flammes de sa bougie sont attirées et se condensent en petite boule de feu devant le Veilleur ; relâcher = elle éclate en braises (planche c3-vortex-relachers, 21 déc. 2026) */
-  vortex(c,lt,'pf'+b,{mat:'flame',N:12,seed:b*10|0,a,b,soft:1,small:1,birth:i=>a+.05+i*.03,nat(i,t,V){const st=vstOf(b);if(!st||st.ch==null||t<st.ch)return null;
-    const x=lerp(PORT.x0,SHIELD[0]+34,pg(Math.min(t,st.res==='ok'&&st.rt!=null?st.rt:b),b-PORT.walk,b)),R=V.rr[i];return[x-22*PORT.s+(R[0]-.5)*10,GYW-64+(R[1]-.5)*12-Math.sin(t*9+i)*2,R[2]*6,2.2+R[3]*1.4,1]}})})}
 const wound=(lt,ca)=>ca==null?0:ez(pg(lt,ca+CT.hit,ca+CT.hit+.25));
 /* ===================== contres des rages et des ultimes : instants du coup, secousse, boss sonné ; le dessin est dans 29-contres-finaux.js ===================== */
 const CT={charge:.55,hit:.9,b2:.34,dur:2.9};
@@ -287,9 +277,9 @@ const IVY=[-1,1].map(s=>{const P=[];for(let i=0;i<=30;i++){const v=i/30;if(v<.45
    Issues : relâcher dans la fenêtre = la boule éclate, le sort est dissipé (pas de renvoi au boss) ; trop tôt = le vortex se défait, la boule éclate sur lui ;
    pas tenu = le sort suit son chemin et frappe ; trop tard ou fatigue = la boule retombe sur le dôme qui cède (LB.domeCrush, 28-p1-render.js). Aucun repère sur le Veilleur ni sa lanterne.
    VT : durées et mesures du dessin (s, px) : inn = entrée d'un élément dans la spirale, spin = tours par seconde, R0 / Rs / Rr = rayons de départ, rb = rayon de la boule,
-   rb = grosse boule des tenir qui absorbent les éléments (lisible) ; sm = échelle des petits vortex des renvois d'ennemis (porteurs : o.small) ;
-   full = tassement de la boule pleine, tot / tard = trajet de la boule jusqu'au Veilleur / au dôme. */
-const VT={inn:.45,spin:3.4,R0:105,Rs:38,Rr:24,rb:30,sm:NOY.r.p3/30,full:.08,tot:TENIR.boule,tard:.26};   /* tot, tard : le trajet glisse (départ et arrivée en douceur), jamais d'à-coup */
+   rb = grosse boule des tenir qui absorbent les éléments (lisible) ; sm = échelle des petits vortex des renvois d'ennemis (o.small) ;
+   full = tassement de la boule pleine, tr = son tremblement (x, y, gonflement), tot / tard = trajet de la boule jusqu'au Veilleur / au dôme. */
+const VT={inn:.45,spin:3.4,R0:105,Rs:38,Rr:24,rb:30,sm:NOY.r.p3/30,full:.08,tr:[5.5,4,.05],tot:TENIR.boule,tard:.26};   /* tot, tard : le trajet glisse (départ et arrivée en douceur), jamais d'à-coup */
 const HB=[VX+18,GYW-80];   /* là où le sort touche le Veilleur */
 const VMAT={
   thorn:{cols:['#c9bd94','#22200f','#a89a6e','#3a3320'],sh:'tri',core:'#22200f',mid:'#3a3320',sz:8},
@@ -299,17 +289,26 @@ const VMAT={
   bark:{cols:['#3a2b19',LEAFV[0],'#6a5a34',LEAFV[1]],sh:'mix',core:'#2a1f12',mid:'#4a3a22',sz:7},
   gust:{cols:LEAF.concat(['#dce2c8']),sh:'leaf',core:'#4a3418',mid:'#7a5424',sz:8},
   dust:{cols:['#8a7f61','#5a4630','#b8ac84'],sh:'dot',core:'#3a2f1e',mid:'#5a4630',sz:6},
-  flame:{cols:['#ffd070','#ff9a35','#ffe08a'],sh:'flame',core:'#3a1a08',mid:'#a2481a',sz:5},   /* porteurs : les flammes des bougies (planche c3-vortex-relachers) */
+  flame:{cols:['#ffd070','#ff9a35','#ffe08a'],sh:'flame',core:'#3a1a08',mid:'#a2481a',sz:5},   /* flammes de bougie (planche c3-vortex-relachers) : l'ultime du cerf */
+  feu:{cols:['#ffd070','#ff9a35','#ffe08a'],sh:'feu',core:'#3a1a08',mid:'#a2481a',sz:7.6},
+  seve:{cols:['#5f8a2a','#9cc23a','#ecfaaa','#9cc23a'],sh:'seve',core:'#2c4016',mid:'#5f8a2a',sz:6},
+  brume:{cols:['#b9c6b4','#8fa398','#d6ddc8'],sh:'bouffe',core:'#3c4c46',mid:'#7d9188',sz:6},
   petal:{cols:['#ece08c','#d8a85a','#f2e8b0'],sh:'petal',core:'#4a3a18',mid:'#8a7a38',sz:6}};   /* charge fleurie : les fleurs semées par ses sabots */
-const RB=()=>VT.rb*(VK===1?1.2:1);let VXS=[],VK=1;   /* VK : échelle du vortex en cours (1, ou VT.sm pour un renvoi d'ennemi) */   /* tenues de la scène en cours (posées par layers) : {b, ch, res, rt} en secondes depuis le départ de la scène */
+const BGR=()=>VK>1?[BALL[0]+(VK-1)*40,BALL[1]-(VK-1)*16]:BALL;
+const RB=()=>VT.rb*(VK>=1?1.2:1);let VXS=[],VK=1;   /* VK : échelle du vortex en cours (1, ou VT.sm pour un renvoi d'ennemi) */   /* tenues de la scène en cours (posées par layers) : {b, ch, res, rt} en secondes depuis le départ de la scène */
 const vstOf=b=>VXS.find(h=>Math.abs(h.b-b)<.03)||null;
 /* personne sous le dôme : ce qui tourne se referme sur lui et l'atteint quand la marge est passée, à l'heure du coup (0 à sa place, 1 sur lui) ; un dôme levé à temps le repousse */
 const ferme=(st,t)=>!st||st.hs==null||st.ch!=null?0:ez(cl((t-st.hs-TENIR.grace+.2)/.2))*(!st.res&&S.held?1-ez(cl((gt-S.pressT)/.13)):1);
 /* fin de l'objet du sort (ronce, branche) : cassé net au bon relâcher, il frappe sinon */
 const vEnd=st=>!st||!st.res?99:st.res==='tot'?st.rt+VT.tot:st.res==='tard'?st.rt+VT.tard:st.rt;
 const vAct=()=>dgv().act,vGrace=()=>LB.hero.dur('block').grace;
+/* une bouffée de brume, cuite une fois par forme : la matière de fumée du jeu */
+const BFC=[];function bouffeC(k){if(BFC[k])return BFC[k];return BFC[k]=LB.cacheLayer(96,96,g=>{const r=rndS(61+k*7),L=[];for(let i=0;i<7;i++){const a=r()*6.283,d=16*r();L.push([48+Math.cos(a)*d,48+Math.sin(a)*d*.8,15+9*r()])}for(const [x,y,q]of L){const G=g.createRadialGradient(x-q*.2,y-q*.3,0,x,y,q*1.25),h=['214,222,202','176,192,174','150,170,156','198,208,188','164,182,166'][k];G.addColorStop(0,'rgba('+h+',.5)');G.addColorStop(.5,'rgba('+h+',.3)');G.addColorStop(1,'rgba('+h+',0)');g.fillStyle=G;g.beginPath();g.arc(x,y,q*1.25,0,7);g.fill()}},{k:1})}
+/* la flammèche commune, cuite en treize courbures (elles ne diffèrent que par là) : des dizaines tournent à la fois */
+const VFC=[];function vfeuC(j){if(VFC[j])return VFC[j];const k=(j-6)/6*.23;let s=0,m=9;for(let i=0;i<400;i++){const q=i*.137,d=Math.abs(.16*Math.sin(q*2.4)+.07*Math.sin(q)-k);if(d<m){m=d;s=q}}return VFC[j]=LB.cacheLayer(128,84,g=>LB.matiere.flammeche(g,26,42,0,70,s,0),{k:1})}
+function VFEU(c,x,y,a,l,s,t){if(l<1.5)return;const b=.16*Math.sin(t*13+s*2.4)+.07*Math.sin(t*21+s),e=vfeuC(Math.round(b/.23*6)+6),k=l/70;c.save();c.translate(x,y);c.rotate(a);c.drawImage(e,-26*k,-42*k,128*k,84*k);c.restore()}
 function vchip(c,M,i,x,y,s,rot,al){if(al<=0)return;const col=M.cols[i%M.cols.length],sh=M.sh==='mix'?(i%2?'leaf':'tri'):M.sh;c.save();c.globalAlpha*=Math.min(1,al);
-  if(sh==='petal')SN.petale(c,x,y,s,rot,i);else if(sh==='leaf'||sh==='petal')leaf(c,x,y,s,rot,col);else if(sh==='fly')firefly(c,x,y,1,false,Math.max(1,s/4.3));else if(sh==='dot'||sh==='tri')SN.chip(c,sh,col,x,y,s,rot);else if(sh==='flame')flammeA(c,x,y+s*.9,s*.9,s*3,Math.sin(rot*3)*.25,rot*2+i,1);
+  if(sh==='feu')VFEU(c,x,y,rot+Math.PI,s*2.7,s*5+i,gt);else if(sh==='bouffe'){const z=s*2.5+4,e=bouffeC(i%5);c.globalAlpha*=.72;c.drawImage(e,x-z,y-z,z*2,z*2)}else if(sh==='seve'){c.fillStyle=col;LB.fx.perle(c,x,y,Math.cos(rot)*95,Math.sin(rot)*95,s*.68)}else if(sh==='petal')SN.petale(c,x,y,s,rot,i);else if(sh==='leaf'||sh==='petal')leaf(c,x,y,s,rot,col);else if(sh==='fly')firefly(c,x,y,1,false,Math.max(1,s/4.3));else if(sh==='dot'||sh==='tri')SN.chip(c,sh,col,x,y,s,rot);else if(sh==='flame')flammeA(c,x,y+s*.9,s*.9,s*3,Math.sin(rot*3)*.25,rot*2+i,1);
   else{c.translate(x,y);c.rotate(rot);c.fillStyle=col;c.beginPath();if(sh==='dot')c.arc(0,0,s*.5,0,TAU);else{c.moveTo(-s,s*.5);c.lineTo(s*1.2,0);c.lineTo(-s,-s*.5)}c.fill()}
   c.restore()}
 /* la boule : le noyau commun (26-fx.js, NOY), fait de la matière du sort ; fentes quand elle est pleine */
@@ -323,7 +322,7 @@ function vset(key,o){const k=key+'|'+S.dk;let V=VC[k];if(V)return V;const r=rnd(
 /* entrée dans la spirale : VT.inn, raccourcie si la tenue commence tard, pour que la boule soit toujours pleine à l'ouverture de la fenêtre (jamais d'éclatement avant d'avoir pu charger) */
 const vInn=(o,st)=>Math.max(.12,Math.min(VT.inn,o.b-vAct()-st.ch));
 function vk(o,st,t){if(!st||st.ch==null||t<st.ch)return 0;if(st.rt!=null)t=Math.min(t,st.rt);return pg(t,o.a,o.b-vAct())*ez(pg(t,st.ch,st.ch+vInn(o,st)))}
-function vballC(o,t){const f=o.b-vAct(),full=t>=f;return{C:full?[BALL[0]+Math.sin(t*70)*(3),BALL[1]+Math.cos(t*83)*(2.2)]:BALL,sc:1-.14*ez(pg(t,f,f+VT.full)),cr:full?.45+.55*pg(t,f,o.b+vGrace()):0,full}}
+function vballC(o,t){const BALL=BGR();const f=o.b-vAct(),full=t>=f;return{C:full?[BALL[0]+Math.sin(t*70)*VT.tr[0],BALL[1]+Math.cos(t*83)*VT.tr[1]]:BALL,sc:1-.14*ez(pg(t,f,f+VT.full))+(full?VT.tr[2]*Math.sin(t*38):0),cr:full?.45+.55*pg(t,f,o.b+vGrace()):0,full}}
 function vpos(V,N,i,t,k,C,sc){const q=sm(cl((k-(i/N)*.5)/.5)),   /* chaque élément se range à son tour ; le dernier pile quand la fenêtre s'ouvre (boule pleine = on peut relâcher, jamais avant) */
   rr=RB()*VK*.88*sc*Math.sqrt((i+.5)/N),a0=i*2.39996,R0=(VT.R0+(i%3)*VT.Rs+V.r[i]*VT.Rr)*(VK<1?.65:1),R_=lerp(R0,rr,q),an=a0+(1-q)*(t*VT.spin+(R_-rr)/42);
   return[C[0]+Math.cos(an)*R_,C[1]+Math.sin(an)*R_*.8,q,an]}
@@ -334,14 +333,14 @@ function vposA(o,V,st,i,t){if(o.cer)return t<V.tb[i]?null:o.cer(i,t,V,st);const 
   if(!n)return[v[0],v[1],v[3]*2,s*(!o.small?1.3:.8),1];
   return[lerp(n[0],v[0],w),lerp(n[1],v[1],w),lerp(n[2],v[3]*2+i,w),lerp(n[3],s*(!o.small?1.2+.2*v[2]:1-.25*v[2]),w),lerp(n[4],1,w),n[5]!=null&&w<.5?n[5]:1]}
 /* une tenue : o = {mat, N, seed, a, b, birth(i), nat(i,t,V), te(i)} ; renvoie son état (vstOf) */
-function vortex(c,lt,key,o){const st=vstOf(o.b);if(!st&&!o.nat)return null;if(LEC.dos){if(st&&st.res)return st;const V=vset(key,o),M=SN.VM[o.mat]?Object.assign({},VMAT[o.mat],SN.VM[o.mat]):VMAT[o.mat];VK=1;for(let i=0;i<o.N;i++){const p=vposA(o,V,st,i,lt);if(p&&p[5]<0){c.save();c.globalAlpha*=.78;vchip(c,M,i,p[0],p[1],p[3],p[2],p[4]);c.restore()}}return st}VK=o.small?VT.sm:1;const V=vset(key,o),M=SN.VM[o.mat]?Object.assign({},VMAT[o.mat],SN.VM[o.mat]):VMAT[o.mat]||VMAT.dust,N=o.N,res=st&&st.res,d=res?lt-st.rt:-1;
+function vortex(c,lt,key,o){const st=vstOf(o.b);if(!st&&!o.nat)return null;if(LEC.dos){if(st&&st.res)return st;const V=vset(key,o),M=SN.VM[o.mat]?Object.assign({},VMAT[o.mat],SN.VM[o.mat]):VMAT[o.mat];VK=o.gros||1;for(let i=0;i<o.N;i++){const p=vposA(o,V,st,i,lt);if(p&&p[5]<0){c.save();c.globalAlpha*=.78;vchip(c,M,i,p[0],p[1],p[3],p[2],p[4]);c.restore()}}return st}VK=o.small?VT.sm:o.gros||1;const V=vset(key,o),M=SN.VM[o.mat]?Object.assign({},VMAT[o.mat],SN.VM[o.mat]):VMAT[o.mat]||VMAT.dust,N=o.N,res=st&&st.res,d=res?lt-st.rt:-1;
   if(!res){/* avant l'issue */
     const k=vk(o,st,lt),on=!!st&&st.ch!=null&&lt>=st.ch,B=vballC(o,lt);
     const nv=!o.small,rk=RB()*VK*B.sc*(nv?.22+.78*k:.3+.7*k),nk=nv&&on?sm(pg(lt,st.ch,st.ch+.22)):0;if(nk>0)SN.tourbillon(c,o.mat,M.cols,B.C,rk,k,nk,lt,B.full?1:0,VT.spin);if(on&&k>0)vball(c,o.mat,B.C[0],B.C[1],rk,0,o.seed,lt);   /* le cœur mat, puis les éléments rangés par-dessus : la boule se lit faite d'eux */
     for(let i=0;i<N;i++){const p=vposA(o,V,st,i,lt);if(p&&!(p[5]<0))vchip(c,M,i,p[0],p[1],p[3],p[2],p[4])}
     if(on&&k>0)noyauDessus(c,o.mat,B.C[0],B.C[1],rk,B.full?B.cr:0,o.seed);
     return st}
-  if(res==='ok'&&!o.small&&RVT.kind(o)){const g=GS(),z=g.cfx,k=RVT.kind(o);if(!z||z.t0<gt-d-.01||gt<z.t0-.25){RVT.sort(c,k,d,gt);g.rv={k,t0:gt-d,im:gt}}return st}   /* z : un contre parti après ce relâcher, pas celui d'une série d'avant ; rv : la boule en vol, que draw() finit si sa scène s'arrête */
+  if(res==='ok'&&o.rv)return st;if(res==='ok'&&!o.small&&RVT.kind(o)){const g=GS(),z=g.cfx,k=RVT.kind(o);if(!z||z.t0<gt-d-.01||gt<z.t0-.25){RVT.sort(c,k,d,gt);g.rv={k,t0:gt-d,im:gt}}return st}   /* z : un contre parti après ce relâcher, pas celui d'une série d'avant ; rv : la boule en vol, que draw() finit si sa scène s'arrête */
   if(d>1)return st;
   const t0=st.rt,k0=vk(o,st,t0),B0=vballC(o,t0),r0=RB()*VK*B0.sc*(!o.small?.22+.78*k0:.3+.7*k0),q=rnd((o.seed|0)+7),dm=[VX+40,GYW-DOME+14];
   for(let i=0;i<N;i++){const p=vposA(o,V,st,i,t0),rv=q(),ra=q();if(!p)continue;
@@ -417,54 +416,30 @@ function vesSc(c,lt,T,cerf){
 reg('ves',6.35,(c,lt,T)=>vesSc(c,lt,T,0));
 reg('vesC',6.35,(c,lt,T)=>vesSc(c,lt,T,1));
 
-/* ===================== le Porteur : villageois envoûté (dessin du jeu, 26-fx.js), à relâcher ===================== */
-/* il marche 1,8 s jusqu'au contact (ti) ; on maintient pendant l'approche, on relâche au contact : repoussé, il se couche et y reste.
-   o.root : une racine de la souche le pousse dans le dos (forme I) ; o.crown : couronne de fleurs (forme II) ; o.egare : égaré caché, ses racines jaillissent (tap) ; o.k : manteau */
-const PORT={walk:1.8,x0:575,s:.95};
-const portHold=ti=>[ti-1.0,ti];
-/* comme aux phases I et II (28-p1-render.js, drawWalker) : il réagit au geste du joueur, au moment du geste (th.okT), pas à l'heure prévue du contact.
-   Repoussé : il s'arrête là où il était au relâcher et se couche ; égaré bloqué : rejeté en arrière, ses racines se rétractent ; manqué : il saisit le Veilleur. */
-function porteur(c,lt,T,ti,o){o=o||{};const st=ti-PORT.walk;if(lt<st-.1)return;const h=thAt(ti,o.egare?'tap':'rel'),res=h&&h.res,rt=res?Math.min(h.rt,ti+.2):ti,
-    v=pg(Math.min(lt,res==='ok'?rt:ti),st,ti),x=lerp(PORT.x0,SHIELD[0]+34,v),a=Math.min(1,(lt-st+.1)/.3),y=GYW+2;
-  let px=x,lie=0,fall=0,rt_=0,lit=0,still=false,grab=lt<ti?pg(lt,ti-.5,ti)*.6:0,rot=0,al=a;
-  if(o.egare){rt_=pg(lt,ti-.8,ti-.35);
-    if(lt>ti){still=true;const d=lt-ti;
-      if(res==='ok'){const q=ez(cl(d/.7,0,1));px=x+60*q;rot=.9*q;rt_=1-q;grab=0;al=a*(1-cl((d-.4)/.3,0,1))}
-      else{grab=bump(d,0,.2,.8);if(d>.7){fall=ez(pg(d,.7,1.15));px=x+18*fall}}}}
-  else{const L=res==='ok'?rt:ti;lit=lt<L?(S.held&&gt-S.pressT>=REL.min?pg(lt,ti-1.0,ti-.3):0):1-pg(lt,L,L+.6);   /* la lumière vient du Veilleur qui tient, jamais du temps seul (aucune aide à l'écran) */
-    if(res==='ok'&&lt>rt){const k=ez(pg(lt,rt,rt+.5));px=x+80*k;lie=ez(pg(lt,rt+.08,rt+.7));still=true}   /* repoussé dès le relâcher, là où il était */
-    else if(lt>ti){still=true;if(res==='bad')fall=ez(pg(lt,ti,ti+.4))*.5;else if(res==='miss')grab=bump(lt,ti,ti+.2,ti+.8)}}   /* tap : il tombe mal ; manqué : il saisit le Veilleur */
-  if(rot){c.save();c.translate(px,y);c.rotate(rot);c.translate(-px,-y)}
-  /* la racine de la souche qui le pousse */
-  if(o.root){const rk=lt<ti?Math.min(1,(lt-st+.1)/.4):1-pg(lt,ti,ti+.5);if(rk>0)SN.pousse(c,[px+16,y-40],[STX-160,STY+4],rk,T);}
-  VIL.villageois(c,px,y,PORT.s,T,{k:o.k||0,ph:lt*7,still,lie,fall,roots:rt_,lit,a:al,grab});if(rot)c.restore();
-  if(o.crown&&lie<.5&&fall<.5){for(let i=0;i<5;i++){const an=-2.6+i*.32;blossom(c,px-8*PORT.s+Math.cos(an)*12,y-98*PORT.s+Math.sin(an)*6,3.4,1-lie*2)}}}   /* aucun anneau d'aide : seul le geste du sort enseigne */
-
-/* --- forme I · 4 : Les Porteurs (relâcher) --- */
-/* tenir raté : la flamme de la bougie du porteur (celle qui s'allumait au tenir) part sur le Veilleur et lèche le sol autour de lui pendant que le dôme casse */
-function portFlame(c,lt,H_){const cv=CRX();if(cv>=99||!H_.length)return;const e=lt-cv;if(e<0||e>1)return;
-  const h=H_.reduce((m,q)=>Math.abs(q[1]-cv)<Math.abs(m[1]-cv)?q:m,H_[0]);if(Math.abs(h[1]-cv)>1.2)return;
-  const C=[SHIELD[0]+22,GYW-62],Tg=[VX+24,GYW-84],k=ez(clp(e/.3,0,1)),p=[lerp(C[0],Tg[0],k),lerp(C[1],Tg[1],k)-Math.sin(k*Math.PI)*34],al=1-pg(e,.7,1);
-  if(e<.34)flammeA(c,p[0],p[1]+10,16+8*k,40-10*k,-.5*(1-k),T3x(e),1);
-  else for(let i=0;i<7;i++){const x=VX-78+i*27+Math.sin(i*7)*11,g=ez(clp((e-.3-i*.03)/.2,0,1)),hh=(14+(i*13%9)*3)*g*(1+.2*Math.sin(e*30+i));flammeA(c,x,GYW+3+(i%2)*3,5+(i%3)*2,hh,Math.sin(e*14+i)*.2,e*9+i,al*.9)}}
-const T3x=e=>e*12;
-
-reg('ports',6.4,(c,lt,T)=>{
-  const Q=DF(T3.ports),H_=Q.filter(q=>!q[1].egare).map(q=>portHold(q[0])),taps=Q.filter(q=>q[1].egare).map(q=>q[0]),A=armsRest(T),dig=sm(pg(lt,.0,.4))*(1-sm(pg(lt,Q[Q.length-1][0],Q[Q.length-1][0]+.6)));A.L.fi=[A.L.fi[0]*.9,A.L.fi[1]+40*dig];A.L.dig=1;
-  sceneStump(c,lt,T,{nm:'ports',A,hits:taps.concat(H_.map(h=>h[1])),F:{hero:heroCombo(lt,taps,H_),mid:c=>Q.forEach(([ti,o])=>porteur(c,lt,T,ti,Object.assign({root:1},o))),over:c=>{releaseFx(c,lt,H_,1);hitFx(c,lt,taps,77);portFlame(c,lt,H_)}}})});
-
+/* ---- la sève (remplace les villageois de la souche) : elle se tasse, se fend de haut en bas, et la sève qui la tient quitte la fente, fait le tour du Veilleur et remplit le vortex ---- */
+const SVE=(()=>{const A={H:.95},w=(u,a,b)=>cl((u-a)/((b-a)||1),0,1),h=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
+A.k=(lt,ti)=>ez(w(lt,ti-2.1,ti-1.7))*(1-sm(w(lt,ti+.1,ti+.65)));
+/* le corps : il prend son souffle, force, puis cède d'un coup */
+A.S=(lt,ti,S)=>{const k=A.k(lt,ti),f=sm(w(lt,ti-2.5,ti-2.1))*(1-w(lt,ti-2.05,ti-1.85)),c=bump(lt,ti-2.1,ti-1.98,ti-1.6);const st=RAGESC?vstOf(ti):null,z=st&&st.res==='ok'?lt-st.rt-A.H:-1;if(z>0&&z<.7){const b=bump(z,0,.07,.6);S.shake=(S.shake||0)+4*b;S.lean=(S.lean||0)+.075*b;S.eyes=1-.85*b}return Object.assign(S,{fend:k,vein:Math.max(S.vein||0,.95*k,.6*f),trail:Math.max(S.trail||0,.5*c),shake:(S.shake||0)+2.2*f+3*c+.5*k,jaw:Math.max(S.jaw||0,.8*c,.35*k)})};
+const O=ti=>({key:'seve'+ti,mat:'seve',N:74,seed:44,a:ti-SP.p3a.seveT,b:ti,f0:ti-1.28,fe:.55,fin:ti-vAct()-.1,D:.55,dir:1,M:0,src:i=>{const y=h(i,1);return[STX+8+(h(i,2)-.5)*13,STY-186+130*y]}});
+/* au bord de la fente, elle perle puis coule le long du bois */
+A.coule=(c,lt,ti)=>{const k=A.k(lt,ti);if(k<=0)return;c.save();c.globalAlpha*=Math.min(1,k*1.4);for(let i=0;i<9;i++){const x0=STX+8+(h(i,5)-.5)*26,y0=STY-92+30*h(i,6),v=((lt*(.7+.5*h(i,7))+h(i,8))%1),y=y0+v*v*(STY-8-y0);c.fillStyle=VMAT.seve.cols[i%4%VMAT.seve.cols.length];LB.fx.perle(c,x0+3*Math.sin(v*5+i),y,0,170*v+20,(2.1+1.3*h(i,9))*Math.sin(Math.min(1,v*5)*Math.PI/2)*(1-w(v,.9,1)))}c.restore()};
+A.passe=(c,lt,T,ti,dos)=>{if(!dos)A.coule(c,lt,ti);const o=O(ti);if(RAGESC){o.rv=1;const st=vstOf(ti);if(st&&st.res==='ok'){const d=lt-st.rt;if(d<A.H+1.8){RVT.vise('seve',FACE);RVT.passe(c,'seve',d,A.H,T,dos);if(!dos&&d>=A.H)SO.frappe(c,FACE,d-A.H,104,79,STY)}return}}if(dos)CER.dos(()=>CER.anneau(c,lt,o));else CER.anneau(c,lt,o)};
+A.der=()=>S.ph===3?S.th.filter(x=>x.sv&&x.res==='ok'&&S.sps.some(p=>p.ser===(x.ser||p.ser)&&/^(rage|ult)/.test(p.nm||p.sp||''))).pop():null;
+return A})();
+reg('seve',6,(c,lt,T)=>{const ti=SP.p3a.seve,A=armsRest(T);sceneStump(c,lt,T,{nm:'seve',A,S:SVE.S(lt,ti,{}),vein:.8*SVE.k(lt,ti),hits:[ti],F:{mid:c=>SVE.passe(c,lt,T,ti,1),over:c=>SVE.passe(c,lt,T,ti,0)}})});
 /* 7 · Rage 1 de la souche « La souche se réveille » (planche c3-rages, 13 déc. 2026) : un geste net par coup (poing levé puis abattu sur le bouclier ; poing au sol, sève sous terre, racine sous le Veilleur ;
-   main plantée qui pousse le Porteur ; deux poings au sol), la souche respire, se penche dans chaque coup, craque et lâche des éclats de couronne ; la nuit tombe sur le décor seulement ; contre (cloche) : la couronne est arrachée */
+   main plantée ; deux poings au sol), la souche respire, se penche dans chaque coup, craque et lâche des éclats de couronne ; la nuit tombe sur le décor seulement ; contre (cloche) : la couronne est arrachée */
 /* poing gauche enfoncé dans le sol (miroir de slamR), élan court */
 function slamGL(a,lt,ti){const t0=ti-.45;if(lt<t0-.65||lt>t0+.9)return 0;const up=ez(pg(lt,t0-.65,t0-.2)),dn=ei(pg(lt,t0-.2,t0)),bk=sm(pg(lt,t0+.3,t0+.9));
   const hiE=[-200,-250],hiF=[-150,-330],gF=[-110,-4],gE=[-190,-120];let el=L2(a.el,hiE,up),fi=L2(a.fi,hiF,up);if(dn>0){el=L2(hiE,gE,dn);fi=L2(hiF,gF,dn)}if(bk>0){el=L2(gE,a.el,bk);fi=L2(gF,a.fi,bk)}
   a.el=el;a.fi=fi;a.dir=dn>0&&bk<1?[0,1]:[-.3,1];a.open=dn>0&&bk<1?1:a.open;return 1}
 /* la sève court sous terre du poing planté jusqu'au Veilleur */
-reg('rage1s',9.7,(c,lt,T)=>{
-  const R=dk3(T3.rage1s),[sh,gr]=R.fists,RT=R.roots,taps=R.fists.concat(RT),PT=R.port,H_=PT.map(portHold),ca=CA(),hit=ca+CT.hit,roar=bump(lt,0,.35,.8),V=RGT.v3.r1;
+reg('rage1s',12.4,(c,lt,T)=>{
+  const R=dk3(T3.rage1s),[sh,gr]=R.fists,RT=R.roots,taps=R.fists.concat(RT),PT=R.port,H_=PT.map(t=>[t-SP.p3a.seveT,t]),ca=CA(),hit=ca+CT.hit,roar=bump(lt,0,.35,.8),V=RGT.v3.r1;
   const A=armsRest(T);if(roar>0)for(const k of['L','R']){const a=A[k];a.el=L2(a.el,[a.el[0]*1.05,-210],roar*.8);a.fi=L2(a.fi,[a.fi[0]*1.2,-310],roar*.9);a.dir=[a.dir[0]*3,-1];a.open=1}
   slamL(A.L,lt,sh);slamR(A.R,lt,gr);
-  const dig=sm(pg(lt,PT[0]-1.45,PT[0]-1.05))*(1-sm(pg(lt,PT[0],PT[0]+.25)));A.L.fi=[A.L.fi[0]*.92,A.L.fi[1]+40*dig];A.L.dig=dig>0?1:0;
+  const dig=sm(pg(lt,PT[0]-2.5,PT[0]-2.1))*(1-sm(pg(lt,PT[0]-.1,PT[0]+.25)));A.L.fi=[A.L.fi[0]*.92,A.L.fi[1]+40*dig];A.L.dig=dig>0?1:0;
   if(RT.length){slamR(A.R,lt,RT[0]);slamGL(A.L,lt,RT[1])}
   const vk=RG.k(lt,V[0],V[1],hit,V[2])*RG.fade('rage1s',T),sap=Math.max(...taps.map(ti=>bump(lt,ti-.75,ti-.2,ti+.1)));   /* la sève descend le bras avant le coup, puis court sous terre (seveSol) */
   const w=wound(lt,ca),rg=lt<hit?Math.max(roar,.55,vk*(.6+.4*sap)):.55*(1-pg(lt,hit,ca+2.2));
@@ -473,23 +448,23 @@ reg('rage1s',9.7,(c,lt,T)=>{
   const gp=[gr-.45].concat(RT.map(t=>t-.45)),breath=lt<hit?Math.sin(lt*2.4)*3:0,
     lean=-.06*bump(lt,sh-.25,sh,sh+.5)-.05*Math.max(...gp.map(t=>bump(lt,t-.2,t,t+.45)))-.07*stn+.03*roar,
     jolt=Math.max(...gp.map(t=>bump(lt,t-.02,t,t+.3)))*4+bump(lt,sh-.02,sh,sh+.3)*4;
-  sceneStump(c,lt,T,{S:{vein:rg,trail:rg,crown:w>0?1:0,crownFall:pg(lt,hit,hit+.9),lean,lift:breath+10*roar,eyes:1-.8*stn,shake:roar*3+stn*2+jolt*.5},A,vein:rg,
+  sceneStump(c,lt,T,{S:SVE.S(lt,PT[0],{vein:rg,trail:rg,crown:w>0?1:0,crownFall:pg(lt,hit,hit+.9),lean,lift:breath+10*roar,eyes:1-.8*stn,shake:roar*3+stn*2+jolt*.5}),A,vein:rg,
    F:{cu,piece:lt>hit+.9,rage:rg*.6,shake:roar*3+contreShake(lt,ca)+jolt,flash:contreFlash(lt,ca),hero:heroCombo(lt,taps,H_,ca),
     under:c=>{RG.veil(c,vk)},
     mid:c=>{seveSol(c,STX+110,SHIELD[0]-6,lt,gp[0],gr);if(RT.length){seveSol(c,STX+110,SHIELD[0]-6,lt,gp[1],RT[0]);seveSol(c,STX-110,SHIELD[0]-6,lt,gp[2],RT[1])}   /* le sillon de sève court du poing planté jusqu'au Veilleur (remis le 14 déc. 2026) */
       const G=[gr].concat(RT);G.forEach(ti=>groundTell(c,SHIELD[0]-6,GYW+8,lt,ti,34,RG.lead(ti,G)));
-      PT.forEach((ti,i)=>porteur(c,lt,T,ti,{root:1,k:i}))},
-    over:(c,L)=>{spike(c,SHIELD[0]+14,lt-gr,130);RT.forEach((ti,i)=>spike(c,SHIELD[0]+14,lt-ti,120+i*10));hitFx(c,lt,taps,71);releaseFx(c,lt,H_,1);
+      SVE.passe(c,lt,T,PT[0],1)},
+    over:(c,L)=>{spike(c,SHIELD[0]+14,lt-gr,130);RT.forEach((ti,i)=>spike(c,SHIELD[0]+14,lt-ti,120+i*10));SVE.passe(c,lt,T,PT[0],0);hitFx(c,lt,taps,71);
      /* chaque poing planté fait tomber des éclats de la couronne */
      gp.forEach((t,i)=>shards(c,STX+(i%2?40:-30),STY-360,lt-t,8,['#c9bd94','#8a7f61','#5e5536'],140,90+i))}}})});
 /* 8 · Rage 2 de la souche (Difficile) : bras alternés, balayage, poing ; contre (éclats) : le bras droit est arraché */
-reg('rage2s',8.6,(c,lt,T)=>{
-  const R=T3.rage2s,taps=R.slamL.concat(R.slamR,[R.trap]).sort((a,b)=>a-b),H_=[portHold(R.port)],ca=CA(),w=wound(lt,ca);
+reg('rage2s',12.4,(c,lt,T)=>{
+  const R=T3.rage2s,taps=R.slamL.concat(R.slamR,[R.trap]).sort((a,b)=>a-b),H_=[[R.port-SP.p3a.seveT,R.port]],ca=CA(),w=wound(lt,ca);
   const A=armsRest(T);R.slamL.forEach(t=>slamL(A.L,lt,t));R.slamR.concat([R.trap]).forEach(t=>slamR(A.R,lt,t));if(w>0)delete A.R;
   const rg=lt<ca+CT.hit?.6:.6*(1-pg(lt,ca+CT.hit,ca+2.2)),V=RGT.v3.r2,vk=RG.k(lt,V[0],V[1],ca+CT.hit,V[2])*RG.fade('rage2s',T),gnd=R.slamR.concat([R.trap]);   /* la nuit tombe sur le décor seulement ; le sol s'annonce (27-rages.js) */
-  const cu=lt-ca,stn=cStun(cu);sceneStump(c,lt,T,{S:{crown:1,crownFall:1,sh:{R:w>0?'torn':1},vein:rg,trail:rg,lean:.07*stn,eyes:1-.8*stn,shake:stn*2},A,vein:rg,F:{cu,piece:1,rage:rg,shake:contreShake(lt,ca)+taps.reduce((s,ti)=>s+bump(lt,ti-.02,ti,ti+.2)*1.2,0),flash:contreFlash(lt,ca),hero:heroCombo(lt,taps,H_,ca),
-    under:c=>{RG.veil(c,vk);if(w>0)armDown(c,pg(lt,ca+CT.hit,ca+CT.hit+.5))},mid:c=>{RG.dim(c,vk);gnd.forEach(t=>groundTell(c,SHIELD[0]-6,GYW+8,lt,t,34,RG.lead(t,gnd)));gnd.forEach(t=>spike(c,SHIELD[0]-6,lt-t,120));porteur(c,lt,T,R.port,{root:1,k:2})},
-    over:(c,L)=>{hitFx(c,lt,taps,91);releaseFx(c,lt,H_,'bark');}}})});
+  const cu=lt-ca,stn=cStun(cu);sceneStump(c,lt,T,{S:SVE.S(lt,R.port,{crown:1,crownFall:1,sh:{R:w>0?'torn':1},vein:rg,trail:rg,lean:.07*stn,eyes:1-.8*stn,shake:stn*2}),A,vein:rg,F:{cu,piece:1,rage:rg,shake:contreShake(lt,ca)+taps.reduce((s,ti)=>s+bump(lt,ti-.02,ti,ti+.2)*1.2,0),flash:contreFlash(lt,ca),hero:heroCombo(lt,taps,H_,ca),
+    under:c=>{RG.veil(c,vk);if(w>0)armDown(c,pg(lt,ca+CT.hit,ca+CT.hit+.5))},mid:c=>{RG.dim(c,vk);gnd.forEach(t=>groundTell(c,SHIELD[0]-6,GYW+8,lt,t,34,RG.lead(t,gnd)));gnd.forEach(t=>spike(c,SHIELD[0]-6,lt-t,120));SVE.passe(c,lt,T,R.port,1)},
+    over:(c,L)=>{SVE.passe(c,lt,T,R.port,0);hitFx(c,lt,taps,91);}}})});
 /* 9 · Dernier assaut de la souche « Il s'arrache » ; contre (tir de lanterne) : la souche se fend, le cerf en sort */
 /* ---- la naissance animée : caméra, secousses, poussière, Veilleur (dessin de la bête : BN.naitre) ---- */
 const NAI=(()=>{const N=BN.NB,w=(u,a,b)=>cl((u-a)/(b-a),0,1),mix=(a,b,k)=>a+(b-a)*k,bmp=(v,a,b)=>v<=0||v>=a+b?0:v<a?sm(v/a):1-sm((v-a)/b),A={},W_=['#594834','#28221b','#a77f50','#76694e'],TE=['#453d2d','#26241c','#817757'];
@@ -520,16 +495,16 @@ A.boss=(c,u,T,K)=>{
   {const t=N.cabre[4],v=u-t;poudre(c,STX-100,v*1.85,1.7,61);poudre(c,STX-30,v*1.85,1.3,62);sh(STX-100,STY+18,t,24,TE,300,361);for(let k=0;k<7;k++){const z=v-.02-k*.04;if(z>0&&z<.55)SN.motte(c,560-k*42,STY-2,Math.sin(z/.55*Math.PI)*(1-k*.09),46,k+3)}}
   RAM.leafRain(c,700,120,u-N.fente[1],16,5);RAM.leafRain(c,620,90,u-N.cabre[2],24,7)};
 return A})();
-reg('ults',18,(c,lt,T)=>{
-  const R=dk3(T3.ults),lf=26*ez(pg(lt,0,1.6)),tear=pg(lt,.8,1.8),RT=R.roots,taps=RT,H_=[R.hold[0],portHold(R.port),R.hold[1]],ca=CA(),X=R.x,V=RGT.v3.fin,vk=Math.min(1,RG.k(lt,V[0],V[1],ca+CT.hit,V[2]))*RG.fade('ults',T)*RGT.v3.finK,nr=S.cfx&&S.cfx.nrm,tk=!nr&&GS().wd&&GS().wd.armR?1:nr?CF3.bras(lt-ca):0;   /* nr : la rage 2 n'a pas eu lieu, son bras part au premier coup de hache */
+reg('ults',20.5,(c,lt,T)=>{
+  const R=dk3(T3.ults),lf=26*ez(pg(lt,0,1.6)),tear=pg(lt,.8,1.8),RT=R.roots,taps=RT,H_=[R.hold[0],[R.port-SP.p3a.seveT,R.port],R.hold[1]],ca=CA(),X=R.x,V=RGT.v3.fin,vk=Math.min(1,RG.k(lt,V[0],V[1],ca+CT.hit,V[2]))*RG.fade('ults',T)*RGT.v3.finK,nr=S.cfx&&S.cfx.nrm,tk=!nr&&GS().wd&&GS().wd.armR?1:nr?CF3.bras(lt-ca):0;   /* nr : la rage 2 n'a pas eu lieu, son bras part au premier coup de hache */
   const A=armsRest(T);if(tk>0)delete A.R;const dig=sm(pg(lt,1.4,1.8))*(1-sm(pg(lt,2.9,3.2)));A.L.fi=[A.L.fi[0],A.L.fi[1]+40*dig];RT.forEach(ti=>{const q=bump(lt,ti-.4,ti-.12,ti+.15);if(q>0){A.L.fi=[A.L.fi[0],A.L.fi[1]-80*(1-Math.abs(q*2-1))];A.L.open=.2}});CER.bras(A.L,lt,R.hold[1]);
   const e1=R.hold[0][1],rg=.6;
-  const G=GES.souR(lt,T,{S:{vein:rg,trail:rg}},A);
+  const SV=SVE.S(lt,R.port,{vein:rg,trail:rg}),G=GES.souR(lt,T,{S:SV},A);
   const nu=lt-ca-CT.hit;frame(c,T,{cu:lt-ca,big:1,net:1,piece:1,cam:nu>0?NAI.cam(nu):null,bars:nu>0?NAI.bars(nu):0,rage:lt<ca?rg:0,shake:(lt<1.6?2:0)+cShake(lt-ca,1)+(nu>0?NAI.secousse(nu):0),hero:heroCombo(lt,taps,H_,ca),
     under:c=>{RG.veil(c,vk);if(tk>0)armDown(c,tk);chunks(c,CLODS,lt+2);CER.etau(c,lt,T,e1)},
-    boss:c=>{const corps=c=>{if(lt>=ca+CT.hit){NAI.boss(c,nu,T,{stumpPose,armsRest,STX,STY,CX,CY});return}const S=stumpPose({t:T,antRise:0,lift:lf,tear,crown:1,crownFall:1,sh:{R:tk>0?'torn':1},vein:rg,trail:rg,shake:1.2+cStun(lt-ca)*2});if(G){S.lean=(S.lean||0)+G.S.lean;S.shake+=G.S.shake;S.jaw=G.S.jaw;S.bs=S.bs||[1,1];G.fin(S)}lieS(S,A);drawStump(c,S);drawArms(c,S,A,rg);if(G)G.sol(c)};if(lt>ca)GC3.souche.derriere(c,lt-ca,T);corps(c)},
-    mid:c=>{RG.dim(c,vk);CER.dos(()=>CER.debris(c,lt,H_[2],CER.main(A.L)));porteur(c,lt,T,R.port,{root:1,k:1});RT.forEach((ti,i)=>groundTell(c,X[i],GYW+8,lt,ti,30,RG.lead(ti,RT)));RT.forEach((ti,i)=>spike(c,X[i],lt-ti,104+i*8))},
-    over:(c,L)=>{CER.etau(c,lt,T,e1,1);hitFx(c,lt,taps,101);CER.serres(c,lt,H_[0]);releaseFx(c,lt,[H_[1]],1);CER.debris(c,lt,H_[2],CER.main(A.L));if(lt>ca)GC3.souche.devant(c,lt-ca)}})});   /* la hache : 29-contres-ultimes.js ; le cerf naît dans la braise : 29-contres-rage.js */
+    boss:c=>{const corps=c=>{if(lt>=ca+CT.hit){NAI.boss(c,nu,T,{stumpPose,armsRest,STX,STY,CX,CY});return}const S=stumpPose({t:T,antRise:0,lift:lf,tear,crown:1,crownFall:1,sh:{R:tk>0?'torn':1},vein:Math.max(rg,SV.vein),fend:SV.fend,trail:SV.trail,shake:1.2+cStun(lt-ca)*2+(SV.shake||0)});if(G){S.lean=(S.lean||0)+G.S.lean;S.shake+=G.S.shake;S.jaw=G.S.jaw;S.bs=S.bs||[1,1];G.fin(S)}lieS(S,A);drawStump(c,S);drawArms(c,S,A,rg);if(G)G.sol(c)};if(lt>ca)GC3.souche.derriere(c,lt-ca,T);corps(c)},
+    mid:c=>{RG.dim(c,vk);CER.dos(()=>CER.debris(c,lt,H_[2],CER.main(A.L)));SVE.passe(c,lt,T,R.port,1);RT.forEach((ti,i)=>groundTell(c,X[i],GYW+8,lt,ti,30,RG.lead(ti,RT)));RT.forEach((ti,i)=>spike(c,X[i],lt-ti,104+i*8))},
+    over:(c,L)=>{CER.etau(c,lt,T,e1,1);hitFx(c,lt,taps,101);CER.serres(c,lt,H_[0]);SVE.passe(c,lt,T,R.port,0);CER.debris(c,lt,H_[2],CER.main(A.L));if(lt>ca)GC3.souche.devant(c,lt-ca)}})});   /* la hache : 29-contres-ultimes.js ; le cerf naît dans la braise : 29-contres-rage.js */
 
 /* --- forme II · 1 : Lucioles (droites, puis par-dessus ; en Difficile l'essaim à tenir) --- */
 const ANTC=[CX-170,CY-330],ANTB=k=>[lerp(430,330,k),lerp(120,185,k)];   /* ANTB : la ramure de devant, tête haute (0) à tête baissée (1) */
@@ -608,7 +583,7 @@ A.coup=(lt,Q,o)=>{const b=Q.C[0][1],f=Q.f[0];if(f==null||lt<b+.28)return o;const
 const AP=.3,orb=(a,R,h)=>{const z=Math.sin(a);return[VX+6+Math.cos(a)*R*(1+.07*z),GYW-h+z*R*AP,z]},prof=z=>1+.42*z;A.dos=0;
 /* la fumée de la vesse géante : crachée d'un jet, elle fait le tour du Veilleur et roule en anneau, haute derrière lui, basse devant. Tenue : la boule avale ce qui passe à sa portée */
 const TON=[.36,.48,.58];   /* loin derrière, sur les côtés, devant */
-const banc=(c,L,v)=>LB.matiere.masse(c,'spore',L.map(b=>[b[0],b[1],b[2]*.56,b[3]]),v,.95);
+A.mat=null;const banc=(c,L,v)=>LB.matiere.masse(c,A.mat||'spore',L.map(b=>[b[0],b[1],b[2]*.56,b[3]]),v,.95);
 const tour=u=>4.4*u+3.6*(1-Math.exp(-4.2*u));
 /* manquée (f = s depuis la faute) : l'anneau se referme sur lui et le roule, puis la fumée s'effiloche */
 A.fumee=(c,t0_,x0,G1,ti,dos)=>{const st=vstOf(ti),ch=st&&st.ch!=null?st.ch:99,ko=st&&st.res&&st.res!=='ok'?st.rt:null,f=ko!=null?t0_-ko:-1,lt=ko!=null?Math.min(t0_,ko):t0_,se=Math.max(ferme(st,t0_),f>0?ez(w(f,0,.2)):0),fin=f>0?sm(w(f,.3,1)):0;if(t0_<G1||fin>=1||(ko==null&&(st&&st.res||t0_>=ti+.2)))return;const N_=132,G=[[],[],[]],sr=ch<99?0:sm(w(lt,G1+.85,ti));
@@ -658,29 +633,30 @@ const quand=(a,fe)=>{let x=0,y=6;for(let i=0;i<26;i++){const m=(x+y)/2;tour(m,fe
 /* o = {key, mat, N, seed, a, b : tenue, f0 : entrée de la tête, fe, fin : dernier élément nourri, src(i) : d'où il part, M, W : rubans d'air, ar, av : leurs couleurs} */
 const SET={};
 const jeu=o=>{const k=o.key+'|'+S.dk;if(SET[k])return SET[k];const r=rnd(o.seed+5),L=(n,part)=>{const E=[],nr=Math.round(n*part);for(let i=0;i<n;i++){const an=i<nr,lag=an?TAU*((i*.618034)%1):0,tb=an?o.f0+quand(lag,o.fe):lerp(o.f0+o.fe,o.fin,(i-nr+.5)/Math.max(1,n-nr));E.push({i,tb,lag:an?lag:tour(tb-o.f0,o.fe),R:DOME+30+r()*36,h:12+158*((i*.755)%1),q:r(),n:i})}return E};
-  return SET[k]={E:L(o.N,.72),V:L(o.M,.6)}};
-const boule=(o,st,t)=>{const k=vk(o,st,t),B=vballC(o,t);return{C:B.C,r:RB()*B.sc*(.22+.78*k)}};
+  return SET[k]={E:L(o.N,o.part||.72),V:L(o.M,.6)}};
+const boule=(o,st,t)=>{const k=vk(o,st,t),B=vballC(o,t);return{C:B.C,r:RB()*VK*B.sc*(.22+.78*k)}};
 /* où est l'élément e à l'instant t : [x, y, z, étape] (0 il arrive, 1 il tourne, 2 il est sur la boule) */
 A.place=(o,e,st,t)=>{const ch=st&&st.ch!=null?st.ch:1e9,fr=ferme(st,t),R=e.R*(1-.2*sm(W3(t,o.f0+o.fe,o.b)))*(1-.62*fr),H=lerp(e.h,76,.45*fr),   /* pas tenu : l'anneau se referme sur lui, et c'est là qu'il est touché */
-   ang=x=>ENT+tour(x-o.f0,o.fe)-e.lag,E0=()=>orb(ENT,R,e.h);
+   ang=x=>ENT+(o.spin||0)+tour(x-o.f0,o.fe)-e.lag,E0=()=>orb(ENT,R,e.h);
   const au=()=>{const B=boule(o,st,t),a=e.n*2.39996,q=B.r*.86*Math.sqrt((e.n+.5)/o.N);return[B.C[0]+Math.cos(a)*q,B.C[1]+Math.sin(a)*q]};
-  if(t<e.tb){const u=1-(e.tb-t)/D_;if(u<0)return null;const s=o.src(e.i),E=E0(),m=[E[0]+Math.max(30,(s[0]-E[0])*.75),E[1]-(E[1]-s[1])*.16-8],p=bzAt(s,m,E,u);
+  if(t<e.tb){let u=1-(e.tb-t)/(o.D||D_);if(u<0)return null;if(o.mat==='seve')u=u*(.25+.75*u);const s=o.src(e.i,e),E=E0(),m=[E[0]+Math.max(30,(s[0]-E[0])*.75),E[1]-(E[1]-s[1])*.16-8],p=bzAt(s,m,E,u);
     const z=E[2]*u*u*u;if(t<=ch)return[p[0],p[1],z,0];const g=au(),k=sm(W3(t,ch,ch+.16))*u*u;return[lerp(p[0],g[0],k),lerp(p[1],g[1],k),.01,0]}
   if(t<=ch)return[...orb(ang(t),R,H),1];
   let tc=e.tb,d=0;if(e.tb<ch){const a0=ang(ch);d=(TAU*9-a0)%TAU;tc=ch+.03+Math.max(.2,o.b-vAct()-ch-.22)*d/TAU;if(t<tc){const v=(t-ch)/(tc-ch);return[...orb(a0+d*v,R,e.h),1]}}
   else if(e.tb>ch+.16){const g=au();return[g[0],g[1],1,2]}
   const k=ez(W3(t,tc,tc+.16)),E=orb(0,R,e.h),g=au();return[lerp(E[0],g[0],k),lerp(E[1],g[1],k)-18*Math.sin(k*Math.PI),lerp(.01,1,k),k<1?1.5:2]};
 /* les rubans d'air : larges au milieu, effilés aux bouts ; ils suivent le même chemin, passent derrière lui puis devant */
-const rubans=(c,o,st,t,dos)=>{const ok=st&&st.res==='ok',f=st&&st.res&&!ok?t-st.rt:-1,tt=f>=0?st.rt:t;if(ok||f>.3||t<o.f0-D_)return;
+const rubans=(c,o,st,t,dos)=>{const ok=st&&st.res==='ok',f=st&&st.res&&!ok?t-st.rt:-1,tt=f>=0?st.rt:t;if(ok||f>.3||t<o.f0-(o.D||D_))return;
   const B=boule(o,st,tt);for(const e of jeu(o).V){const P=[];let sur=0;for(let k=0;k<=NB;k++){const p=A.place(o,e,st,tt-k*PAS*(o.L||1));if(!p||o.nu&&!p[3])break;if(p[3]===2||tt>=(st&&st.ch!=null?st.ch:1e9)&&Math.hypot(p[0]-B.C[0],p[1]-B.C[1])<B.r*.9){if(P.length)break;sur++;continue}if(f>=0){const s=ez(W3(f,0,.2));p[0]=lerp(p[0],HB[0],s*.8);p[1]=lerp(p[1],HB[1],s*.8)}P.push(p)}
     const n=P.length;if(n<4)continue;const W=(o.W||8)*(e.gros||1)*(.7+.6*e.q)*(1-.7*sur/NB),w=P.map((p,k)=>{const a=P[Math.max(0,k-1)],b=P[Math.min(n-1,k+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,s=Math.pow(Math.sin(Math.PI*(k+.35)/(n-.3)),.8)*W*prof(p[2])*.5;return[-(b[1]-a[1])/l*s,(b[0]-a[0])/l*s]});
     let i=0;while(i<n){while(i<n&&(P[i][2]<0)!==!!dos)i++;const a=Math.max(0,i-1);while(i<n&&(P[i][2]<0)===!!dos)i++;const b=Math.min(n-1,i);if(b-a<2)continue;const al=(f>=0?1-W3(f,.12,.3):1)*(e.q>.5?1:.72);
       for(const [q,col]of dos?[[1,o.ar]]:[[1,o.av],[.4,o.fil]]){c.fillStyle=col;c.save();c.globalAlpha*=al;c.beginPath();for(let k=a;k<=b;k++)k>a?c.lineTo(P[k][0]+w[k][0]*q,P[k][1]+w[k][1]*q):c.moveTo(P[k][0]+w[k][0]*q,P[k][1]+w[k][1]*q);for(let k=b;k>=a;k--)c.lineTo(P[k][0]-w[k][0]*q,P[k][1]-w[k][1]*q);c.closePath();c.fill();c.restore()}}}};
+const sens=(o,e,s,x,p)=>{if(p[3]===2)return-x*3.4-e.n*2.4;const q=A.place(o,e,s,x-.02);return q?Math.atan2(p[1]-q[1],p[0]-q[0]):2.6};
 /* un sort qui l'entoure, une passe : LEC.dos, derrière lui ; sinon devant */
-A.anneau=(c,t,o)=>{const st=vstOf(o.b);if(t<o.f0-D_)return;const J=jeu(o);
+A.anneau=(c,t,o)=>{const st=vstOf(o.b);VK=o.gros||1;if(t<o.f0-(o.D||D_))return;const J=jeu(o);
   if(LEC.dos){const f=st&&st.res?1-W3(t,st.rt,st.rt+.3):1,k=sm(W3(t,o.f0+.05,o.f0+o.fe))*(st&&st.ch!=null?1-sm(W3(t,st.ch+.2,o.b-vAct())):1)*f*(1-W3(t,o.b,o.b+.2));if(k>0){c.fillStyle='rgba(6,10,14,'+.36*k+')';c.beginPath();c.ellipse(VX+6,GYW+7,DOME+52,(DOME+52)*AP,0,0,TAU);c.fill()}}
   if(LEC.dos)rubans(c,o,st,t,1);
-  vortex(c,t,o.key,Object.assign({nat:()=>null,birth:i=>J.E[i].tb-D_,cer(i,x,V,s){const e=J.E[i],p=A.place(o,e,s,x);if(!p)return null;const z=p[3]===2?0:p[2],a=x*(5+e.q*4)+i*1.7;return[p[0],p[1],p[3]===2?e.n*5.8:a,V.sz[i]*1.45*(p[3]===2?.9:prof(z))*Math.min(1,p[3]?1:.35+W3(x,e.tb-D_,e.tb)),1,p[3]===2?1:p[3]===0||p[3]===1.5?.01:p[2]]}},o));
+  vortex(c,t,o.key,Object.assign({nat:()=>null,birth:i=>J.E[i].tb-(o.D||D_),cer(i,x,V,s){const e=J.E[i],p=A.place(o,e,s,x);if(!p)return null;const z=p[3]===2?0:p[2],a=x*(5+e.q*4)+i*1.7;return[p[0],p[1],o.dir?sens(o,e,s,x,p):p[3]===2?e.n*5.8:a,V.sz[i]*1.45*(p[3]===2?(o.dir?.44:.9):prof(z))*Math.min(1,p[3]?1:(o.mat==='seve'?.62:.35)+W3(x,e.tb-(o.D||D_),e.tb)),1,p[3]===2?1:p[3]===0||p[3]===1.5?.01:p[2]]}},o));
   if(!LEC.dos)rubans(c,o,st,t,0)};
 A.dos=f=>{LEC.dos=1;f();LEC.dos=0};
 /* ---- ce qui passe par-dessus (Kevin, 23 déc., 22 h 33) : le brame et la tempête de fleurs de la charge. Le flot touche le bord du dôme, l'épouse, s'en va derrière ; sans dôme il traverse le Veilleur (LB.flot, shared/js/39-flot.js) ----
@@ -728,7 +704,7 @@ A.main=L=>[STX+L.fi[0]-20,STY+L.fi[1]];
 /* la charge du cerf : il recule plus loin, et ce sont ses bois qui touchent le bord du dôme, au choc, jamais avant ; il est repoussé d'autant */
 A.recul=150;
 /* la boule du chef (phase II) prête sa tenue et son heure à l'anneau */
-A.pour=(st,f)=>{const x=VXS;VXS=[st];f();VXS=x};A.vb=vballC;A.ferme=ferme;A.vk=vk;A.bord=(c,C,r,on,full)=>{const g=c.globalAlpha;c.globalAlpha=g*on;noyauDessus(c,'bark',C[0],C[1],r,full,5);c.globalAlpha=g};A.tour=tour;A.orb=orb;A.prof=prof;A.D=D_;A.ENT=ENT;A.ball=()=>BALL;
+A.jeu=jeu;A.brume=(c,t,Q,st,dos)=>{const L0=LEC.dos;LEC.dos=dos?1:0;LEC.mat=Q.ton;A.pour(st,()=>{LEC.fumee(c,t,Q.x0,Q.g1,Q.b,LEC.dos);vortex(c,t,Q.key,{mat:'brume',N:46,seed:53,a:Q.g1+.1,b:Q.b,rv:1,gros:Q.gros||1,birth:()=>Q.g1,nat:(k,x,V)=>LEC.spore(k,x,V,Q.x0,Q.g1,Q.b)})});LEC.mat=null;LEC.dos=L0};A.pour=(st,f)=>{const x=VXS;VXS=[st];f();VXS=x};A.vb=vballC;A.ferme=ferme;A.vk=vk;A.bord=(c,C,r,on,full)=>{const g=c.globalAlpha;c.globalAlpha=g*on;noyauDessus(c,'bark',C[0],C[1],r,full,5);c.globalAlpha=g};A.tour=tour;A.orb=orb;A.prof=prof;A.D=D_;A.ENT=ENT;A.ball=()=>BALL;
 return A})();
 const chgBloom=(lt,H_)=>LEC.fleurs(lt,H_[0][1]);
 
@@ -765,9 +741,9 @@ function hardeBack(c,lt,T,k){if(k<=0)return;hardeVient();HARDE.forEach((g,i)=>{c
 /* au contre, la harde se défait en feuilles qui montent ; d : s depuis le coup du contre */
 function hardeLeaves(c,d,seed,far){HARDE.forEach((g,i)=>{leafBurst(c,g.x1,g.y-60*g.s*3,d-i*.06,18,seed+i,true);if(far)leafBurst(c,g.x1-260-i*40,g.y-50,d-.1-i*.05,14,seed+50+i,true)})}
 /* 12 · Rage 1 du cerf « La harde » (temps inchangés) : il se cabre et brame, la harde sort du fond ; l'onde (tenir) ; à chaque coup de sabot un cerf de la harde bondit et se brise
-   en feuilles sur le bouclier ; le villageois couronné ; il charge, la harde entière avec lui. Contre (tornade) : le poitrail s'ouvre, la harde se défait en feuilles ; la ramure fleurit → palier 3 */
+   en feuilles sur le bouclier ; il charge, la harde entière avec lui. Contre (tornade) : le poitrail s'ouvre, la harde se défait en feuilles ; la ramure fleurit → palier 3 */
 reg('rage1c',11,(c,lt,T)=>{
-  const R=dk3(T3.rage1c),H_=[R.hold[0],portHold(R.port),R.hold[1]],taps=R.stomps,ca=CA(),hit=ca+CT.hit,w=wound(lt,ca),bl=ez(pg(lt,ca+1.2,ca+2.2)),rg=lt<hit?.6:.6*(1-pg(lt,hit,ca+2.4));
+  const R=dk3(T3.rage1c),H_=R.hold,taps=R.stomps,ca=CA(),hit=ca+CT.hit,w=wound(lt,ca),bl=ez(pg(lt,ca+1.2,ca+2.2)),rg=lt<hit?.6:.6*(1-pg(lt,hit,ca+2.4));
   const ch=R.hold[1],P=stagCombo(lt,T,{pal:bl>0?3:2,bloom:bl,open:w,vein:rg,trail:rg*.5,rear:[.05,1.8],stomps:taps,charge:ch});
   GES.cerR('rage1c',P,lt,ca);
   const V=RGT.vc,vk=RG.k(lt,V.r1[0],V.r1[1],hit,V.r1[2])*RG.fade('rage1c',T),gone=lt>hit?lt-hit:-1,e1=R.hold[0][1];
@@ -778,12 +754,12 @@ reg('rage1c',11,(c,lt,T)=>{
         if(i<2&&lt>taps[i]-V.bond)return;ghost(c,x,y,s,T*1.9+g.ph,.78*inn)});
       chunks(c,makeChunks(1201,14,CHEST[0],CHEST[1],420,480,hit,'#2a2a1a'),lt)},
     boss:c=>stag(c,P),
-    mid:c=>{RG.dim(c,vk);CER.dos(()=>{CER.souffle(c,lt,{big:e1},R.hold[0][0]);CER.tempete(c,lt,R.hold[1],1)});porteur(c,lt,T,R.port,{crown:1,k:2});
+    mid:c=>{RG.dim(c,vk);CER.dos(()=>{CER.souffle(c,lt,{big:e1},R.hold[0][0]);CER.tempete(c,lt,R.hold[1],1)});
       taps.forEach((ti,j)=>{const g=HARDE[j],v=RGp(lt,ti-V.bond,ti);const pr=pg(lt,ti-V.bond-V.eveil,ti-V.bond);if(v<=0&&pr>0)ghost(c,g.x1+Math.sin(T*1.3+j)*10,g.y,g.s,T*1.9+g.ph,.85*pr,1);
         if(v>0&&v<1){const px=w=>lerp(g.x1,SHIELD[0]+40,ei(w)),py=w=>lerp(g.y,SHIELD[1]+70,w)-Math.sin(w*Math.PI)*120;for(let n=0;n<9;n++){const w=v-.05-n*.045;if(w>0)leaf(c,px(w)+60*g.s+Math.sin(n*2.3+T*7)*13,py(w)-110*g.s+Math.cos(n*1.7+T*5)*20,8.5-n*.5,T*6+n,LEAFV[n%3])}ghost(c,px(v),py(v),lerp(g.s,.46,v),T*2.4,1,1)}
         leafBurst(c,SHIELD[0]+20,SHIELD[1],lt-ti,26,300+j,false)});
       if(lt>=ch[1]-.02&&lt<ch[1]+1.2)leafBurst(c,VX+DOME*.6,GYW-80,lt-ch[1],60,333,false)},
-    over:(c,L)=>{hitFx(c,lt,taps,121);CER.souffle(c,lt,{big:e1},R.hold[0][0]);releaseFx(c,lt,H_.slice(1),1);CER.tempete(c,lt,R.hold[1],1);
+    over:(c,L)=>{hitFx(c,lt,taps,121);CER.souffle(c,lt,{big:e1},R.hold[0][0]);CER.tempete(c,lt,R.hold[1],1);
       if(gone>0)HARDE.forEach((g,i)=>leafBurst(c,lerp(g.x1,g.x0,.2),g.y-40*g.s*3,gone-i*.06,18,400+i,true));
       if(lt>ca+1.2&&lt<ca+2.6)petals(c,T*2,0,.25,[520,140],0)}})});
 /* 13 · Rage 2 du cerf (Difficile) : pétales (tenir), rafale de 6, un pas ; contre (éclats) : un bois se brise et reste au sol → palier 4 */
@@ -841,16 +817,13 @@ function hero(v){if(v<1.8)return null;
   const dx=v>=PAS[1]?112:0;
   if(v>T.flanc-.12&&v<7.9)return{pose:'block',o:{k:sm(pg(v,T.flanc-.12,T.flanc+.02))*(1-sm(pg(v,7.35,7.85)))},dx};
   return{pose:'idle',o:{},dx}}
-/* le villageois du dernier assaut : là où porteur() l'a laissé (délivré : couché ; sinon debout ou tombé), il se relève et file derrière le Veilleur */
-let VF=null;const vilDepart=ti=>{const h=thAt(ti,'rel'),ok=h&&h.res==='ok',w=pg(ok?Math.min(h.rt,ti):ti,ti-PORT.walk,ti);return{x:lerp(PORT.x0,SHIELD[0]+34,w)+(ok?80:0),lie:ok?1:0,fall:h&&h.res==='bad'?.5:0}};
-function villageoisF(c,v,T_){if(v<1||!VF)VF=vilDepart(dk3(T3.ultc).hold[0][1]);const up=1-sm(pg(v,2.9,3.7)),w=pg(v,3.75,5.9),x=lerp(VF.x,128,w),m=w>0&&w<1;VIL.villageois(c,x,GYW+(m?4:2),PORT.s,T_,{k:1,ph:x*.11,still:!m,lie:VF.lie*up,fall:VF.fall*up,a:1})}
 function scene(c,u,T_,v){FC.choc.v=osc(v,T.hit,1,20,.12)+osc(v,T.pose,.5,20,.14)+osc(v,T.flanc,1.3,18,.1)+osc(v,T.tete,.5,20,.14);
   DEC.envol(v>=T.pose-.1?T_-v+T.pose-.1:-99);
   const gl=T.glas,gp=T.glasP,ag=Array.from({length:T.glasN},(_,n)=>v-gl-n*gp);DEC.ringBell(v>=gl?ag:[]);
   const k=v-T.hit,VV=RGT.vc,ca=u-v,imp=ca+CT.hit,vk=Math.min(1,RG.k(u,VV.fin[0],VV.fin[1],imp,VV.fin[2]))*RG.fade('ultc',T_)*VV.finK,z=cz(v);
   frame(c,T_,{mute:1,cu:v,big:1,net:1,shake:cShake(v,1)+secousse(v),bars:.38*sm(pg(v,2.3,3.2)),glas:v>gl&&v<gl+gp*T.glasN?(v-gl)%gp/gp:null,post:v>D?c=>{c.fillStyle='rgba(2,10,8,'+.32*sm(pg(v,D,D+.8))+')';c.fillRect(0,0,W,H)}:null,cam:z>1.001?[z,borne(cx(v),W,z),borne(cy(v),H,z)]:null,
     hero:null,under:c=>{RG.veil(c,vk);armDown(c,1);sevSol(c,v)},
-    boss:c=>{villageoisF(c,v,T_);eclats(c,v);
+    boss:c=>{eclats(c,v);
       /* derrière lui, la poussière du flanc */nuage(c,770,500,v-T.flanc,230,96,20,41,{d:2.1});
       {const P=FC.pose(v,T_);FC.cerf(c,v,T_)}lanterne(c,v);morceau(c,v);pousses(c,v,T_);lucioles(c,v,T_);
       /* devant lui */nuage(c,650,506,v-T.pose,90,44,10,42,{d:1.1});nuage(c,660,508,v-T.genou,80,34,9,43,{d:1});nuage(c,730,520,v-T.flanc,250,58,20,44,{d:1.7});nuage(c,540,512,v-T.tete,90,40,10,45,{d:1.3});nuage(c,L0[0]-22,508,v-T.lant,24,14,5,46,{d:.6});haleine(c,v)},
@@ -873,7 +846,7 @@ reg('ultc',1e9,(c,lt,T)=>{   /* sans fin : le cerf reste couché derrière la ca
   frame(c,T,{mute:1,cu:u-ca,big:1,net:1,rage:u<ca?.55:0,flash:bump(u,imp-.01,imp,imp+.45)*.2,shake:cShake(u-ca,1),hero:heroCombo(u,taps,H_,ca),
     under:c=>{RG.veil(c,vk);armDown(c,1);if(u>ca)GC3.harde(c,u-ca,T,HARDE,ghost);else{hardeBack(c,u,T,1);HARDE.forEach((g,i)=>ghost(c,g.x1-260-i*40,g.y+6,g.s*.85,T*1.7+g.ph+.4,.6*RGe(RGp(u,.8+i*.15,1.8+i*.15))))}},boss:c=>stag(c,base),
     mid:c=>{RG.dim(c,vk);CER.dos(()=>{CER.souffle(c,u,{big:H_[0][1]},H_[0][0]);CER.tempete(c,u,H_[1])})},
-    over:(c,L)=>{hitFx(c,u,taps,141);CER.souffle(c,u,{big:H_[0][1]},H_[0][0]);releaseFx(c,u,H_.slice(1),1);CER.tempete(c,u,H_[1]);leafBurst(c,VX+DOME*.8,GYW-70,u-H_[1][1],60,333,false)}})});
+    over:(c,L)=>{hitFx(c,u,taps,141);CER.souffle(c,u,{big:H_[0][1]},H_[0][0]);CER.tempete(c,u,H_[1]);leafBurst(c,VX+DOME*.8,GYW-70,u-H_[1][1],60,333,false)}})});
 
 /* ---------- le chef aux ramures (P2) : à genoux, bâton planté, au fond à droite, toute la P3 ---------- */
 const CHX=700,CHY=474;            /* il est tombé à x 700 (fin de la P2) */
@@ -981,7 +954,7 @@ function scene(c,u,T){const C=chef(u,T),Z=u>R_.perce-.1?souche(u,T):null,bk=.42*
 reg('reveil',R_.d,scene);
 return{on:()=>S.mode==='intro'&&S.ph===3,hero,PF,PN}})();
 function vHolds(g,sp){const out=[];for(const th of g.th||[]){if(th.g!=='rel'||th.ser!==sp.ser||th.sp!==sp.nm||Math.abs(th.st-sp.st)>1e-6)continue;
-  const vv=th.vx!=null?th.vx:th.vy,ch=vv!=null?vv-sp.st:null;let res=null,rt=null;
+  const ch=th.vx!=null?th.vx-sp.st:null;let res=null,rt=null;
   if(th.tot!=null){res='tot';rt=totC3(th)-sp.st}else if(th.res==='ok'){res='ok';rt=th.okT-sp.st}
   else if(ch!=null&&CRV<99&&CRV>=ch-.01){res='tard';rt=CRV}else if(th.res){res='none';rt=(th.mT!=null?th.mT:th.okT!=null?th.okT:th.ti)-sp.st}
   out.push({b:th.ti-sp.st,hs:th.hs!=null&&th.vtx===1&&!th.pa?th.hs-sp.st:null,ch,res,rt})}return out}
@@ -1008,7 +981,6 @@ const bz2=(a,m,b,u)=>[(1-u)*(1-u)*a[0]+2*(1-u)*u*m[0]+u*u*b[0],(1-u)*(1-u)*a[1]+
 function spark3(c,L,p,u){if(u<0||u>.32)return;const q=ez(u/.2),f=1-cl((u-.18)/.14),e=L2(L,p,q),s=L2(L,p,Math.max(0,q-.35));amber(c,[s,e],2.6,f)}
 /* sonné : il plie sous le coup, puis se reprend */
 const stun3=(u,h)=>bump(u,h,h+.06,h+1.5);
-function flame3(c,x,y,h,an,al){if(h<3||al<=0)return;c.save();c.globalAlpha*=al;c.translate(x,y);c.rotate((an==null?-Math.PI/2:an)+Math.PI/2);LB.matiere.foyer(c,0,h*.12,h*.36,h*1.1,LB.matiere.now,5,0,'seve');c.restore()}
 /* feuille reprise par la lanterne : la feuille, puis un liseré d'ambre */
 /* petite étoile d'ambre à quatre branches, aplats */
 function pop3(c,x,y,d,r){if(d<0||d>.35)return;const k=1-d/.35;star(c,x,y,r*(.4+.6*k),4,.3,'rgba(255,214,120,'+k+')',.2);star(c,x,y,r*.45*k,4,.3+Math.PI/4,'rgba(255,251,234,'+k+')',.3)}
@@ -1062,17 +1034,8 @@ const ctrVesse=(Q,F0,sc)=>{const VPATH=u=>bzAt(BL,[(BL[0]+F0[0])/2,40],[F0[0]-6,
     VECHO.forEach((p,i)=>{const e=VS.echo[i];if(u>e-.25&&u<e)vesseL(c,p[0],p[1],12*ez(pg(u,e-.25,e)),0);sporesA(c,p[0],p[1],u-e,26,46,9+i,false)})}})}}};
 CTR.vesse=ctrVesse(CTA.vesse,FACE,(u,T,h,F)=>sceneS(u,T,h,F,'c_vesse'));
 CTR.vesseC=ctrVesse(CTB.vesseC,TETEC,(u,T,h,F)=>{GES.hT=h;sceneC(T,{},F,'tete',u)});
+CTR.seve={Q:CTA.seve,hits:()=>[[CTA.seve.hit,FACE,1]],fn:(u,T)=>sceneS(u,T,CTA.seve.hit,{},'c_balle')};
 CTR.ronceC={Q:CTB.ronceC,hits:()=>[[CTB.ronceC.hit,TETEC,1]],fn:(u,T)=>{GES.hT=CTB.ronceC.hit;sceneC(T,{},{},'tete',u)}};   /* la ronce finit toujours par un vortex : sa boule est renvoyée (RVT) */
-/* ---------- souche 4 · Les Porteurs : « Les bougies » (chaque flamme se divise en trois comètes d'ambre qui filent dans le tronc) ---------- */
-const bougN=()=>CTA.bougies.n[S.dk]||2;
-function bougFlights(){const PB=CTA.bougies,n=bougN(),V=Array.from({length:n},(_,i)=>[SHIELD[0]+114+i*70,GYW+2]),/* leurs bougies, posées droites côte à côte aux pieds du premier : aucune flamme contre un corps ; ici, les mèches */C0=V.map((v,i)=>[V[0][0]-15-21*i,v[1]-13.3]),fl=[];
-  C0.forEach((p,i)=>{for(let k=0;k<3;k++)fl.push({p,t0:PB.fly+(i*3+k)*PB.gap,tg:[TRUNK[0]-50+k*30+i*12,TRUNK[1]+30+((k*37+i*13)%50)],k:i*3+k})});return{V,C0,fl}}
-CTR.bougies={Q:CTA.bougies,hit:()=>{const PB=CTA.bougies;return PB.fly+(bougN()*3-1)*PB.gap+PB.dur},hits:()=>{const PB=CTA.bougies;return[[PB.fly+PB.dur,TRUNK,.45],[CTR.bougies.hit(),TRUNK,1]]},fn:(u,T)=>{const PB=CTA.bougies,{V,C0,fl}=bougFlights();
-  sceneS(u,T,fl[0].t0+PB.dur,{mid:c=>V.forEach((v,i)=>{VIL.villageois(c,v[0],v[1],.95,T,{k:i,lie:1,still:true,noCandle:true});VIL.bougie(c,C0[i][0],C0[i][1]+15,T,1,.3,i,null,.95)}),over:(c,L)=>{spark3(c,L,C0[0],u-CA3);
-    C0.forEach(p=>{const g=pg(u,...PB.grow);flame3(c,p[0]+3,p[1],u<PB.fly?6+12*g:6,0,1)});
-    fl.forEach(f=>{const q=pg(u,f.t0,f.t0+PB.dur);if(q<=0||q>=1)return;const A=[f.p[0]+6,f.p[1]],M=[lerp(A[0],f.tg[0],.45),Math.min(A[1],f.tg[1])-170-(f.k%3)*40],e=ez(q),P0=bz2(A,M,f.tg,e),P1=bz2(A,M,f.tg,Math.max(0,e-.06)),an=Math.atan2(P0[1]-P1[1],P0[0]-P1[0]);
-      const tr=[];for(let k=0;k<8;k++)tr.push(bz2(A,M,f.tg,Math.max(0,e-k*.035)));amber(c,tr,2.4,.8);flame3(c,P0[0],P0[1],16,an,1)});
-    fl.forEach((f,i)=>{const d=u-f.t0-PB.dur,big=i===fl.length-1;pop3(c,f.tg[0],f.tg[1],d,big?64:34);shards(c,f.tg[0],f.tg[1],d,big?16:8,BARKC,big?280:200,50+i)})}},'c_bougies')}};
 /* ---------- cerf 1 · Lucioles : « L'essaim rendu » (les lucioles rallumées montent en S, se posent sur la ramure et éclatent) ---------- */
 const ANTP=[[452,20],[466,62],[448,98],[476,128],[462,160],[500,112],[538,150],[560,116],[584,92],[606,60],[628,34],[640,10],[598,128],[518,88]];
 CTR.essaim={Q:CTB.essaim,hits:()=>[[CTB.essaim.hit,[520,90],.8]],fn:(u,T)=>{const LU=CTB.essaim,r=rnd(31),N=ANTP.length,sh=bump(u,LU.pop[0],LU.pop[0]+.1,LU.pop[1]+.5);
@@ -1126,8 +1089,8 @@ CTR.rafale={Q:CTB.rafale,hits:()=>[[CTB.rafale.hit,[MOUTH[0]+20,MOUTH[1]-10],1]]
 /* ---- la boule du vortex renvoyée dans la tête (Kevin, 23 déc. 2026, 14 h 19) : quand le dernier geste d'un sort est un relâcher, le contre lance la boule déjà pleine au lieu de ramasser le sort au sol.
    fronde : elle tournoie au-dessus du Veilleur, de plus en plus vite, puis file. Le coup touche à l'instant du contre d'aujourd'hui. ---- */
 const RVT=(()=>{const A={TF:.36},w=(u,a,b)=>cl((u-a)/((b-a)||1),0,1),TF=A.TF,TETE=[MOUTH[0]-12,MOUTH[1]-14];
-const D={ronce:{mat:'thorn',N:26,seed:11},ronde:{mat:'leaf',N:40,seed:12},vesse:{mat:'spore',N:46,seed:13},essaim:{mat:'fly',N:30,seed:14},rafale:{mat:'gust',N:56,seed:16}};D.ronceC=D.ronce;D.vesseC=D.vesse;const kB=k=>k.replace(/C$/,''),DEM={thorn:'ronce',leaf:'ronde',spore:'vesse',fly:'essaim',gust:'rafale'};
-const Z=k=>CTA[k]||CTB[k],cible=k=>CTA[k]?FACE:TETE;
+const D={ronce:{mat:'thorn',N:26,seed:11},ronde:{mat:'leaf',N:40,seed:12},vesse:{mat:'spore',N:46,seed:13},essaim:{mat:'fly',N:30,seed:14},rafale:{mat:'gust',N:56,seed:16}};D.feu={mat:'feu',N:34,seed:21};D.feuG={mat:'feu',N:60,seed:22,gros:1.4};D.brume={mat:'brume',N:44,seed:23,gros:1.15};D.seve={mat:'seve',N:40,seed:24};D.ronceC=D.ronce;D.vesseC=D.vesse;const kB=k=>k.replace(/C$/,''),DEM={thorn:'ronce',leaf:'ronde',spore:'vesse',fly:'essaim',gust:'rafale',seve:'seve'};
+const Z=k=>CTA[k]||CTB[k],cible=k=>D[k].c||(CTA[k]?FACE:TETE);A.vise=(k,p)=>{D[k].c=p};const B0=k=>{const g=D[k].gros||1;return[BALL[0]+(g-1)*40,BALL[1]-(g-1)*16]};A.passe=(c,k,d,H,T,dos)=>{const s=H-TF,q=d/s,b=d>.42*Math.min(1,s)&&q<1&&Math.sin((H>1.6?5:3)*Math.PI*(.42*q+.58*q*q))<0;if(b===!!dos)A.boule(c,k,d,H,T)};
 /* le dernier geste de la série, s'il est un relâcher à vortex réussi */
 A.der=ser=>{const d=ser.th.reduce((a,b)=>b.ti>a.ti?b:a);return!ser.rage&&!ser.fin&&!ser.fail&&d.vtx&&d.g==='rel'&&d.res==='ok'?d:null};
 A.kind=o=>!RAGESC&&THS.every(h=>h.b<=o.b+.01&&h.res!=='bad')?(k=>GS().part===2&&D[k+'C']?k+'C':k)(DEM[o.mat]):null;
@@ -1135,7 +1098,7 @@ A.kind=o=>!RAGESC&&THS.every(h=>h.b<=o.b+.01&&h.res!=='bad')?(k=>GS().part===2&&
 const pos=(k,x,H)=>{const F=cible(k),s=H-TF;
   if(x>s){const v=w(x,s,H),z=.3*v+.7*Math.pow(v,2.4),S=pos(k,s,H),p=bzAt(S,[VX-20,GYW-400],F,z);return[p[0],p[1],lerp(S[2],1.05,v)]}
   const q=w(x,0,s);
-  const n=H>1.6?5:3,a=n*Math.PI*(.42*q+.58*q*q),e=ez(w(x,0,.42)),R=88+14*q,E=[VX+6+Math.cos(a)*R,GYW-220+Math.sin(a)*R*.36];return[lerp(BALL[0],E[0],e),lerp(BALL[1],E[1],e),1+.16*Math.sin(a)*e]};
+  const n=H>1.6?5:3,a=n*Math.PI*(.42*q+.58*q*q),e=ez(w(x,0,.42)),R=88+14*q,E=[VX+6+Math.cos(a)*R,GYW-220+Math.sin(a)*R*.36];const B=B0(k);return[lerp(B[0],E[0],e),lerp(B[1],E[1],e),1+.16*Math.sin(a)*e]};
 /* le Veilleur : lanterne levée tant que la boule tournoie, il la lance vers le boss au moment où elle part */
 A.heros=t=>{const cf=GS().cfx;if(!cf||!D[cf.kind])return null;const l=A.der(cf.ser);if(!l)return null;const d=t-l.okT,H=cf.t0-l.okT+Z(cf.kind).hit-.25,s=H-TF;if(d<0||d>H+1)return null;
   const e=d-s+TIR.boule,anim=e>0?LB.contre.corpsTir(e,TIR.boule,TIR.boule+TF):undefined;
@@ -1143,11 +1106,11 @@ A.heros=t=>{const cf=GS().cfx;if(!cf||!D[cf.kind])return null;const l=A.der(cf.s
 const mat=m=>SN.VM[m]?Object.assign({},VMAT[m],SN.VM[m]):VMAT[m];
 const brin=(c,M,i,p,s,rot,al,am)=>{if(M.sh==='leaf'){c.save();c.globalAlpha*=al;leafA(c,p[0],p[1],s,rot,M.cols[i%4],am);c.restore()}else vchip(c,M,i,p[0],p[1],s,rot,al)};
 A.boule=(c,k,x,H,T)=>{const o=D[k],M=mat(o.mat),N=o.N,F=cible(k),V=vset('rv'+k,{mat:o.mat,N,seed:o.seed}),sz=i=>V.sz[i]*1.35,s=H-TF;
-  if(x<H){const P=pos(k,x,H),Q=pos(k,Math.max(0,x-.02),H),v=x>s?w(x,s,H):0,an=Math.atan2(P[1]-Q[1],P[0]-Q[0]),am=sm(w(x,.25,.75)),arm=sm(w(x,s-.3,s)),r=31*(1+.1*bump(x,0,.1,.3)-.06*arm+.06*v)*P[2],kx=1+.42*v,ky=1-.2*v,sp=(x*3.2+(x>s?(x-s)*14:0)+arm*1.2);
+  if(x<H){const P=pos(k,x,H),Q=pos(k,Math.max(0,x-.02),H),v=x>s?w(x,s,H):0,an=Math.atan2(P[1]-Q[1],P[0]-Q[0]),am=sm(w(x,.25,.75)),arm=sm(w(x,s-.3,s)),r=31*(1+.1*bump(x,0,.1,.3)-.06*arm+.06*v)*P[2]*(o.gros||1),kx=1+.42*v,ky=1-.2*v,sp=(x*3.2+(x>s?(x-s)*14:0)+arm*1.2);
     const ca=Math.cos(an),sa=Math.sin(an),et=(a,R)=>{const u=Math.cos(a-an)*R*kx,h=Math.sin(a-an)*R*ky;return[P[0]+ca*u-sa*h,P[1]+sa*u+ca*h]};
     /* le sillage : des éléments arrachés à la boule, sur le chemin qu'elle vient de prendre */
     const vit=Math.hypot(P[0]-Q[0],P[1]-Q[1])/.02;if(vit>160&&x>.05){const g=Math.min(1,vit/900);for(let i=0;i<16;i++){const R=V.rr[i],lag=.02+.12*(i+R[0])/16,xx=x-lag;if(xx<0)continue;const p=pos(k,xx,H);brin(c,M,i,[p[0]+(R[1]-.5)*44*(.4+lag*6),p[1]+(R[2]-.5)*44*(.4+lag*6)],sz(i)*(1-lag*4),x*9+i,g*(1-lag/.15),am)}
-      if(v>0){const tr=[];for(let i=0;i<9;i++)tr.push(pos(k,Math.max(s,x-i*.016),H));amber(c,tr,3,.75*sm(v*2))}}
+      if(v>0&&!/feu|brume|seve/.test(k)){const tr=[];for(let i=0;i<9;i++)tr.push(pos(k,Math.max(s,x-i*.016),H));amber(c,tr,3,.75*sm(v*2))}}
     noyau(c,o.mat,P[0],P[1],r,{seed:o.seed,time:T,gy:GYW});
     for(let i=0;i<N;i++){const p=et(i*2.39996+sp,r*.92*Math.sqrt((i+.5)/N));brin(c,M,i,p,sz(i),i*2.4*2+i+sp,1,am)}
     noyauDessus(c,o.mat,P[0],P[1],r,.45+.55*am,o.seed);return}
@@ -1156,7 +1119,7 @@ A.boule=(c,k,x,H,T)=>{const o=D[k],M=mat(o.mat),N=o.N,F=cible(k),V=vset('rv'+k,{
       firefly(c,j?F[0]+Math.cos(a)*(60+190*R[1])*e:lerp(F[0],tg[0],e)+Math.cos(a)*50*Math.sin(e*Math.PI),j?F[1]+Math.sin(a)*(40+110*R[1])*e-30*e:lerp(F[1],tg[1],e)+Math.sin(a)*40*Math.sin(e*Math.PI),al,false,1.15)}
     ANTP.forEach((p,i)=>{const z=d-.22-i*.035;pop3(c,p[0],p[1],z,26);shards(c,p[0],p[1],z,5,['#c9bd94','#8a7f61',B3.AMB[2]],160,70+i)})}
   else if(kB(k)==='vesse'){sporesA(c,F[0]-6,F[1],d,90,125,5,true);echoV(F).forEach((p,i)=>{const e=Z(k).echo[i]-Z(k).hit;if(d>e-.25&&d<e)vesseL(c,p[0],p[1],12*ez(w(d,e-.25,e)),0);sporesA(c,p[0],p[1],d-e,26,46,9+i,false)})}
-  else if(d<1.7)for(let i=0;i<N;i++){const R=V.rr[i],a=-.5+(R[0]-.5)*3.6,vv=(kB(k)==='ronce'?230:190)+R[1]*330,f=1-Math.exp(-d*3.4),lo=kB(k)==='ronce'?560:150,p=[F[0]+Math.cos(a)*vv*f*.62+(kB(k)==='ronce'?0:Math.sin(d*5+i)*16*d),Math.min(GYW+6+R[2]*22,F[1]+Math.sin(a)*vv*f*.55+lo*d*d*(.35+.5*R[3]))],al=1-w(d,.9+R[2]*.4,1.25+R[2]*.4);if(al>0)brin(c,M,i,p,sz(i),i+d*(4+R[3]*7)*(i%2?1:-1),al,1-w(d,.2,.8))}
+  else if(d<1.7)for(let i=0;i<N;i++){const R=V.rr[i],a=-.5+(R[0]-.5)*3.6,vv=(kB(k)==='ronce'?230:190)+R[1]*330,f=1-Math.exp(-d*3.4),lo=kB(k)==='ronce'?560:150,p=[F[0]+Math.cos(a)*vv*f*.62+(kB(k)==='ronce'?0:Math.sin(d*5+i)*16*d),Math.min(GYW+6+R[2]*22,F[1]+Math.sin(a)*vv*f*.55+lo*d*d*(.35+.5*R[3]))],al=k==='brume'?.7*(1-w(d,.15+R[2]*.3,.6+R[2]*.35)):1-w(d,.9+R[2]*.4,1.25+R[2]*.4);if(al>0)brin(c,M,i,p,sz(i),i+d*(4+R[3]*7)*(i%2?1:-1),al,1-w(d,.2,.8))}
   shards(c,F[0],F[1],d,16,BARKC,290,60);pop3(c,F[0],F[1],d,72)};
 /* avant le départ du contre : la scène du sort tient encore la boule */
 A.vol=k=>(CTA[k]?SP.p3a:SP.p3b).lag.n+Z(k).hit-.25;A.sort=(c,k,d,T)=>A.boule(c,k,d,A.vol(k),T);
@@ -1183,7 +1146,7 @@ function draw(c,t){BN.FC.choc.v=0;const g=GS(),F=Fs(t);
   if(sk<1){const pc=F.some(f=>f.piece||f.shell),sh_=F.find(f=>f.shell),db=F.find(f=>f.debris);if(pc||db){c.save();if(sk>0){c.beginPath();c.rect(-60,-60,W+120,STY+66);c.clip();c.globalAlpha=1-sk;c.translate(0,160*sk)}
     if(pc)BN.stumpPiece(c,...PIECE());if(sh_)drawStump(c,stumpPose({t,split:1,noAnt:true,fog:1}));if(db)chunks(c,DEBRIS,db.debris);c.restore();if(sh_&&sk>0)SN.enfouir(c,sk,1-sm(pg(sk,.75,1)))}}
   for(const f of F)if(f.under){VXS=f.vxs||[];f.under(c)}
-  /* perspective : tout ce qui est au niveau du Veilleur (y 432) est derrière les bras de la souche, posés au sol à y 474 : en forme I, Porteurs, racines et champignons passent derrière le bras (retour de Kevin, 8 déc.) */
+  /* perspective : tout ce qui est au niveau du Veilleur (y 432) est derrière les bras de la souche, posés au sol à y 474 : en forme I, racines et champignons passent derrière le bras (retour de Kevin, 8 déc.) */
   /* contre d'une rage ou d'un ultime : l'esprit derrière le boss, le boss sous le coup, puis ce qui vole devant ; après CF3_T.ult, la fin de phase reprend le boss */
   const F3=CF3.f(),u3=CF3.u;if(F3)CF3.fond(c);
   const bf=GES.corps(F,g,t),behind=(g.part||1)!==2;
@@ -1204,4 +1167,4 @@ function over(c,t){const F=Fs(t);for(const f of F){if(f.post)f.post(c);if(f.bars
 const cam=t=>{const f=Fs(t).find(f=>f.cam);return f?f.cam:null};
 /* secousse du sol des contres et des coups : ajoutée à celle du jeu */
 const SN=SORTS3({LEAF,LEAFV,IVY,VX,GYW,DOME,MOUTH,STX,STY,CX,CY,RGp,RGe,bzAt}),{shards,spike,onde,etau,petals,leaf,blossom,sapling,acorn,puffball,spores,firefly,bramble,seveSol,ghost,hardeVient,leaf:leafA,vesseL,flowerA}=SN;
-return{armsRest,ENT3,NAI,GES,CER,LEC,finHero:t=>FIN_.hero(finU(t)),draw,over,cam,SC,ctrTime,vol:k=>CTA[k]||CTB[k]?RVT.vol(k):0,ctrHits:(k,ser)=>{const K=CTR[k],rv=K&&ser&&RVT.der(ser),H=rv?RVT.hits(k):K&&K.hits();return K?{off:(K.Q===CTA[k]?CTA:CTB).off,hits:H,part:rv?H[0][0]-RVT.TF:null}:null},build:()=>BN.build(),*prepare(){GC3.cuire(3);yield;yield*BN.prepare();yield;SN.pieces();yield;FIN_.prepare()}}})();
+return{SVE,RVT,VFEU,BALL,VX,GYW,armsRest,ENT3,NAI,GES,CER,LEC,finHero:t=>FIN_.hero(finU(t)),draw,over,cam,SC,ctrTime,vol:k=>CTA[k]||CTB[k]?RVT.vol(k):0,ctrHits:(k,ser)=>{const K=CTR[k],rv=K&&ser&&RVT.der(ser),H=rv?RVT.hits(k):K&&K.hits();return K?{off:(K.Q===CTA[k]?CTA:CTB).off,hits:H,part:rv?H[0][0]-RVT.TF:null}:null},build:()=>BN.build(),*prepare(){GC3.cuire(3);yield;yield*BN.prepare();yield;SN.pieces();yield;FIN_.prepare()}}})();

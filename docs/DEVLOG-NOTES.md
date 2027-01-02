@@ -790,3 +790,4 @@ Le Veilleur du chapitre III a la même taille et se tient sur le même sol qu'au
 - Chapitre I : le dernier assaut du Clocher est plus court en Normal et en Difficile.
 
 - Chapitres II à IV : dans un enchaînement, chaque sort vient juste après le précédent, jamais par-dessus ; la boule renvoyée va toujours jusqu'au boss, et le fouet du chef ne disparaît plus.
+- Chapitre III : les combats sont refaits. Les égarés soufflent leurs bougies, le chef lève la brume, la forêt jette sa sève : aspirez, puis renvoyez. Moins d'égarés, plus petits, et une leçon qui vous attend.

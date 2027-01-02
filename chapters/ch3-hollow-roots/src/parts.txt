@@ -31,6 +31,8 @@ js/29-contres-rages.js
 js/29-contres-ultimes.js
 js/29-onde-feu.js
 js/29-egares-sorts.js
+js/29-flammes.js
+js/29-brume.js
 js/30-p2-logic.js
 js/34-p2-boss.js
 js/35-chef-corps.js

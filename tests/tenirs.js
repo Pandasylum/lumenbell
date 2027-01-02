@@ -29,7 +29,7 @@ const LIEN={
     coups:()=>S.threats.filter(h=>h.real!==false&&(h.hold||h.ti!=null)).map(h=>({q:h,k:h.k,g:h.hold?'tenir':'tap',s:h.hold?h.ta:h.ti,e:h.hold?h.tb:h.ti,fini:!!(h.res||h.done)})),
     bas:()=>down(),haut:()=>up(),brise:()=>S.brise?S.brise.t:null,joue:()=>S.mode==='play',S:()=>S,t:()=>gt}})()`,
   ch3:`(()=>{${MUET}LB.scene.joue=()=>false;return{
-    neuf(ph,dk){startRun(dk,true);enterPhase(Math.floor(ph),{first:true});if(ph>3){S.part=2;S.wd={crown:1,armR:1};S.bossMax=S.bossHp=S.d.bd.hp3}beginPlay()},
+    neuf(ph,dk){LB.lecon.reussie();startRun(dk,true);enterPhase(Math.floor(ph),{first:true});if(ph>3){S.part=2;S.wd={crown:1,armR:1};S.bossMax=S.bossHp=S.d.bd.hp3}beginPlay()},
     pas(){gt+=1/60;update(1/60)},
     coups:()=>S.th.filter(h=>h.g!=='rose').map(h=>{const tenu=h.g==='pass'||h.vtx===1,L=tenu&&h.ser.th.filter(x=>x.sp===h.sp&&x.st===h.st&&(x.g==='pass'||x.vtx===1)).sort((a,b)=>a.ti-b.ti);
       return{q:h,k:tenu?h.sp+(L.length>1?' '+(L.indexOf(h)+1):''):h.k,g:h.g==='tap'?'tap':h.g==='pass'?'tenir':h.vtx===1?'lacher':'bond',s:h.g==='pass'?h.ti-h.w:h.vtx===1?h.hs:h.ti,e:h.ti,fini:!!h.res}}),
@@ -70,7 +70,7 @@ const d='dessus',a='autour',choc={lu:d,choc:1};
 const CHAPITRES={
   ch1:{phases:[1,2,3],tenirs:{}},   // aucun tenir : seul le calme du début est contrôlé
   ch2:{phases:[2,1,3,3.2],tenirs:{2:{wail:d},1:{wave:d,lame:d},3:{beam:d,wall:d,giant:d,kwave:d},3.2:{lbeam:d,moon:d,burst:d,reform:d,trap:d,gulf:d,implode:d,wheel:d}}},
-  ch3:{phases:[2,3,3.2],tenirs:{2:{'boule 1':d,'boule 2':a},3:{semis:a,ves:a,ronde:a,'ults 1':a,'ults 2':a},3.2:{brame:d,luc:a,semisC:a,vesC:a,chg:choc,rage2c:a,'rage1c 1':d,'rage1c 2':choc,'ultc 1':d,'ultc 2':choc}}},
+  ch3:{phases:[1,2,3,3.2],tenirs:{1:{flammes:a,bougies:a,foret:a},2:{'boule 1':d,'boule 2':a,brume:a,etreinte:a},3:{semis:a,ves:a,ronde:a,seve:a,rage1s:a,rage2s:a,'ults 1':a,'ults 2':a,'ults 3':a},3.2:{brame:d,luc:a,semisC:a,vesC:a,chg:choc,rage2c:a,'rage1c 1':d,'rage1c 2':choc,'ultc 1':d,'ultc 2':choc}}},
   ch4:{phases:[1,2,3,3.2,3.3],tenirs:{1:{'pages long':a,souffle:d},2:{taille:d,ombre:a,ronde:a},3:{feuillet:d,copie:a},3.2:{flanc:a,larme:d,chute:a,vague:a},3.3:{tempete:a,etoile:a,flanc:a}}},
   ch5:{phases:[1,2,3,3.2],tenirs:{1:{vague:d,rassemblee:d,rage1:d,rage2:d,ultime:d},2:{barre:d,traine:d,rage1:d,rage2:d,ultime:d},3:{chainebarre:d,cendre:d,rage1a:d,rage2a:d,ultime1:d},3.2:{chute:d,aspire:d,chaine2:d,cendre2:d,rage1b:d,rage2b:d,ultime2:d}}},
   ch6:{phases:[1,2,2.2,3,3.2,3.3],tenirs:{1:{etole:a,flammes:a,rage1:d},2:{traverse:a,couture:a,rappel:a,rage1B:a},2.2:{rage2:d,rage2B:a},3:{plaques:a},3.2:{boit:a},3.3:{ailes:a,coeur:a,rage3:a}}},   // phase I : l'étole et le cercle de flammes tournent autour du dôme ; phase II : la cape, les fils, la chaîne et l'étreinte l'entourent, le rempart lui passe dessus ; III : en selle, à terre (3.2), le Monstre (3.3), tout l'entoure

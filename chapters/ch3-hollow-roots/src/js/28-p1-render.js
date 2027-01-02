@@ -1,8 +1,8 @@
-/* ---------- phase I, état du dessin : qui est là, gestes de la bande (bossOv), marche des villageois, rages, Veilleur, caméra, image complète (drawScene).
+/* ---------- phase I, état du dessin : qui est là, gestes de la bande (bossOv), rages, Veilleur, caméra, image complète (drawScene).
    La bande est dessinée par 29-egares-bande.js, les sorts et les contres par 29-egares-sorts.js (planche docs/planches/c3-egares.html). L'état vient de S (20-p1-logic.js). ---------- */
 /* FILM : la scène spectaculaire en cours (film3, 55-film.js), ou null. Elle prend la caméra, le fond, le corps du boss, le Veilleur ; le reste du dessin est celui du combat */
 let FILM=null;
-const FX=P1.fx,CONTACT=HXF+DOMER+14,TOWER=[451,134];
+const TOWER=[451,134];
 let IDS=[3,4,5],LD=3;   /* égarés dessinés et meneur de l'image en cours */
 const resT=th=>th.okT||th.mT||th.ti;
 const fadeOf=(th,t)=>th.gone==null?1:1-clp((t-th.gone)/.6,0,1);
@@ -33,39 +33,21 @@ const touche={
  /* les trois tresses de feu : le meneur prend tout dans la poitrine */
  petals(o,u,v){const p=sm(w(u,.2,.4))*(1-w(v,0,.05)),a=env(v,.06,.32,.7),b=env(v-.42,.22,.45,1.05);o.tw=-.3*p-1.2*a+.4*b;o.bow=.08*p-.42*a+.34*b;o.nod=-.45*a+.35*b;o.hx=-5*p+26*a-6*b;o.crouch=5*p+8*a+20*b;o.raise=.35*p+.85*a;o.reach=.15*b;o.ouv=a;o.rac=.16*a;recule(o,v,42)}};
 /* la houle de feu les prend l'un après l'autre : soulevés, bras levés, puis pliés */
-const houle=(o,v)=>{const p=bos(v+.16,.16,.08),a=env(v,.09,.24,.55),b=env(v-.28,.2,.4,1.05);o.crouch=8*p-9*a+20*b;o.bow=.06*p-.34*a+.36*b;o.nod=-.35*a+.4*b;o.hx=18*a-5*b;o.raise=.8*a;o.ouv=a;o.tw=-.7*a+.3*b;o.rac=.16*a;o.lev=9*a;recule(o,v,20)};
+A.coup=(o,u,v)=>{touche.petals(o,u,v);yeux(o,v)};
 const voisin=(o,v,s,k)=>{const a=env(v,.12,.26,.8);o.hx=17*s*a*k;o.tw=.55*s*a*k;o.crouch=11*a*k;o.nod=-.18*a*k;o.bow=-.1*s*a*k;o.raise=.34*a*k;o.ouv=.5*a;o[s>0?'pasF':'pas']=14*s*a*k;o[s>0?'levF':'lev']=7*bos(v,.1,.14)*k};
 const yeux=(o,v)=>{if(v>0)o.eyes=mix(.12,1,sm(w(v,.35,1.2)));for(const k in o)if(!o[k]&&k!=='eyes')delete o[k];return o};
 A.p1=(ov,c,u,srcs)=>{const v=u-KI,K=c.kind;
-  if(K==='wave'){const x1=SL[LD].x;for(const i of IDS){const o={};houle(o,v-Math.abs(SL[i].x-x1)/900);addO(ov,i,yeux(o,v-Math.abs(SL[i].x-x1)/900))}return}
   const f=touche[K];if(!f)return;for(const i of srcs){const o={};f(o,u,v);addO(ov,i,yeux(o,v))}
   const s0=srcs[0];for(const i of IDS){if(srcs.includes(i))continue;const d=SL[i].x-SL[s0].x,D=Math.hypot(d,(SL[i].y-SL[s0].y)*2),k=clp(1.1-D/560,.25,1),loin=k<.62,z=v-.04-D/1100,o={};if(loin)continue;voisin(o,z,d<0?-1:1,k);for(const n in o)if(!o[n])delete o[n];addO(ov,i,o)}};
-/* le Promeneur et le Cortège : un égaré le pousse dans le dos d'un grand geste, puis toute la bande l'accompagne, penchée au rythme de ses pas */
-const rang=i=>Math.abs(SL[i].x-735)-(SL[i].y-450)*.9;   /* celui qu'on voit le mieux, près du chemin */
-A.pousse=(ov,t)=>{let m=0;for(const th of S.th){if(th.k!=='vill'&&th.k!=='hid'||th.learn||th.ser&&th.ser.rage)continue;const s0=th.ti-P1.walk,u=t-s0;if(u<-.9||t>th.ti+.3)continue;
-    const V=IDS.filter(i=>!arrivalOf(i,t)).sort((a,b)=>rang(a)-rang(b)),n=S.th.filter(x=>x.k===th.k).indexOf(th),i=V[n%Math.min(2,V.length)];if(i==null)continue;
-    const a=bos(u+.85,.5,.3),j=env(u+.1,.16,.42,1.3);addO(ov,i,{tw:-.9*a+1.25*j,hx:11*a-19*j,crouch:9*a+7*j,bow:-.16*a+.3*j,nod:-.12*a+.16*j,pas:-20*j,lev:10*bos(u+.14,.12,.14),raise:Math.max(.5*a,.46*j),reach:.8*j,ouv:.8*j,rac:.1*j});
-    if(LD!==i){const b=bos(u+.3,.4,.8);addO(ov,LD,{raise:.42*b,reach:.3*b*(.6+.4*Math.sin(u*9)),bow:.08*b,tw:.4*b,nod:.12*b*Math.sin(u*9)})}
-    m=Math.max(m,sm(w(u,.7,1.4))*(1-sm(w(t,th.ti-.3,th.ti+.2))))}
-  if(m>0)for(const i of IDS){const q=t*3.5-SL[i].x*.012,s=Math.sin(q);addO(ov,i,{bow:m*(.05+.05*s),hx:-m*5*s,tw:m*.16*Math.cos(q),nod:m*.08*Math.sin(q+.8),crouch:m*2.5*(1+Math.cos(2*q))})}};
 /* la terre que les pieds raclent */
 A.terre=(c,u)=>{const K=c.kind,v=u-KI;if(v<=0||v>.9||!touche[K]||K==='bell')return;for(const i of c.srcs||[]){const Q=SL[i];eclats(X,Q.x+24*Q.s,Q.y+2,v,9,['#1a120b','#2a1f13','#46513c'],150,i*7+5,Q.y+8)}};
-/* ---- le chef sur sa masse : la claque, la pluie, les liens, la boule ---- */
+/* ---- le chef sur sa masse : la claque, la pluie, la boule ---- */
 A.chef=(P,k,v,D)=>{const lp=D.lp,PO=D.PO,e=(a,h,d)=>env(v,a,h,d);
   const PLI={hip:[6,-112],lean:.52,kN:[-52,-52],fN:[-40,0],eN:[-96,-58],hN:[-104,-2],eF:[34,-46],hF:[10,20],hd:.3,jaw:.5,eyes:.25,cape:.4,sa:-1.72,pl:1},BRAS={hip:[4,-128],lean:.3,eN:[-88,-128],hN:[-40,-176],eF:[46,-128],hF:[4,-186],hd:.12,jaw:.6,eyes:.3,pl:0,sa:-1.2};
   if(k==='fouet'){P=lp(P,Object.assign({},D.IDLE,{hip:[8,-146],lean:-.06,eF:[-6,-140],hF:[-74,-168],hd:-.2,jaw:.6}),bos(v+.34,.28,.08));P=lp(P,Object.assign({},PO.stagger,{hd:-.95,lean:-.34,hip:[26,-150]}),e(.05,.24,.55));P=lp(P,PLI,env(v-.3,.24,.5,1.25)*.62);P.hd+=.22*Math.sin(v*24)*Math.exp(-v*4)*(v>0?1:0)}
   else if(k==='pluie'){P=lp(P,BRAS,bos(v+.3,.3,.1)+0);P=lp(P,BRAS,e(.05,.62,1.0)*.95);P=lp(P,PLI,env(v-.55,.2,.35,.78)*.7);const h=e(.05,.6,.8);P.hip=[P.hip[0]+Math.sin(v*31)*3*h,P.hip[1]+Math.abs(Math.sin(v*17))*7*h];P.hd+=.1*Math.sin(v*27)*h}
-  else if(k==='boule'){P=lp(P,Object.assign({},BRAS,{hd:-.35,lean:-.05}),bos(v+.26,.24,.06)*.9);P=lp(P,Object.assign({},PLI,{hip:[10,-84],lean:.62,hd:.5}),e(.05,.3,.62));P=lp(P,PO.stagger,env(v-.42,.22,.4,1.0)*.6);P.hd+=.16*Math.sin(v*21)*Math.exp(-v*3)*(v>0?1:0)}
-  else{const m=bos(v+.55,.45,.12);P=lp(P,Object.assign({},BRAS,{eN:[-70,-44],hN:[-100,-14],hd:.5,lean:.36}),m*.6);P.hip=[P.hip[0]+Math.sin(v*38)*3*m,P.hip[1]];P=lp(P,Object.assign({},PO.stagger,{lean:-.3,hd:-.75}),e(.05,.3,.6));P=lp(P,PLI,env(v-.34,.24,.5,1.25)*.85)}
+  else{P=lp(P,Object.assign({},BRAS,{hd:-.35,lean:-.05}),bos(v+.26,.24,.06)*.9);P=lp(P,Object.assign({},PLI,{hip:[10,-84],lean:.62,hd:.5}),e(.05,.3,.62));P=lp(P,PO.stagger,env(v-.42,.22,.4,1.0)*.6);P.hd+=.16*Math.sin(v*21)*Math.exp(-v*3)*(v>0?1:0)}
   if(v>0)P.eyes=Math.min(P.eyes==null?1:P.eyes,mix(.15,1,sm(w(v,.4,1.2))));return P};
-/* le Marcheur : il le lance d'un grand geste du bras, puis le tient au bout de sa main tendue */
-A.marcheur=(P,u,H,D)=>{const T={hip:[-10,-146],lean:.28,kN:[-54,-72],fN:[-60,0],eN:[-104,-104],hN:[-164,-92],eF:[64,-58],hF:[58,8],hd:.06,jaw:.75,cape:.8,sa:-2.2,pl:0};
-  A.g=0;H.forEach(h=>{const d=u-(h-1.5);const a=bos(d+.42,.3,.18),j=env(d+.06,.14,.3,.8),t=sm(w(d,.2,.7))*(1-sm(w(d,1.35,1.75)));A.g=Math.max(A.g,a,j,.85*t);if(a>0)P=D.lp(P,Object.assign({},D.PO.raise,{lean:-.12,hd:-.22,hN:[-66,-196]}),a*.95);if(t>0)P=D.lp(P,Object.assign({},T,{hN:[-150+5*Math.sin(d*7),-84+9*Math.sin(d*5)],hd:.1*Math.sin(d*5)}),t*.6);if(j>0)P=D.lp(P,Object.assign({},T,{lean:.46,sa:-2.62,hN:[-176,-84],hip:[-16,-138],jaw:1}),j)});return P};
-/* le Marcheur sort de derrière le flanc gauche de la masse et vient vers le Veilleur ; mêmes départ, durée et contact qu'aujourd'hui.
-   x0, y0, s0 : caché derrière le flanc ; pas : longueur de marche (jambes) ; bas : apaisé, il s'étend au pied de la masse, devant elle */
-A.PAS={x0:452,y0:426,s0:.76,pas:130,bas:36};
-A.flanc=(th,t)=>{const Z=A.PAS,st=th.ti-P2.walk,u=w(t,st,th.ti),e=1-Math.pow(1-u,1.7);return{x:mix(Z.x0,CONTACT,e),y:mix(Z.y0,HYF,u),s:mix(Z.s0,1.25,u),ph:(CONTACT+Z.pas*(1-u))*.065,fade:1,hide:t<st}};
-A.pied=(th,d)=>S.ph===2&&(th.res==='ok'||th.res==='bad')?A.PAS.bas*sm(w(d,0,.42)):0;
 A.ms=t=>{const c=S.cfx;if(!c||S.mode!=='play'||c.kind!=='boule')return 0;const v=t-c.t0-P2.riposte.hit;return v>0?7*Math.exp(-v*6):0};
 A.voile=()=>{if(S.flashHit>0)LB.fx.nuit(X,S.flashHit,A.NUIT)};
 /* ---- rages des phases I et II : le grand contre les prend de plein fouet. Dessin seul, instants du jeu (P1.riposte.hitRage, P2.big, P2.branch.whack). ---- */
@@ -108,78 +90,23 @@ function tellOf(t){let k=0;for(const th of S.th){if(th.res||!(th.k==='ecorce'||t
   const c=t-(th.ti-1),v=c>0&&c<.8?ezo(c/.5):c>=.8&&c<1?1-ezo((c-.8)/.2):0;if(v>k)k=v}return k}
 function bossOv(t){if(ENT1.on())return ENT1.ov(t);const ov={};
   for(const th of S.th){const A=th.ti,i=th.src;if(i==null)continue;
-    if(th.k==='ecorce'){if(t<A-1.25||t>A+1)continue;const o={raise:ezo((t-(A-1.2))/.5)*(1-ezo((t-(A-.42))/.1)),reach:t<A-.42?0:t<A-.3?ezo((t-(A-.42))/.12):1-ezo((t-(A-.3))/.5)};
+    if(th.k==='ecorce'){const J=A-P1.ecorce.vol;if(t<J-.85||t>A+1)continue;const o={raise:ezo((t-(J-.8))/.5)*(1-ezo((t-J)/.1)),reach:t<J?0:t<J+.12?ezo((t-J)/.12):1-ezo((t-J-.12)/.5)};
       if(th.res==='ok')bossHurt(o,(t-A)/.7);addO(ov,i,o)}
     else if(th.k==='thorn'||th.k==='rose'){const L=A-.55,T=Math.max(t,th.pause||0);if(T<L-.9||T>L+.5)continue;const rc=bump(T,L-.2,L,L+.35);
       addO(ov,i,{raise:Math.max(ezo((T-(L-.9))/.4)*(1-ezo((T-L-.2)/.3)),0)*(1-rc*.35),reach:rc*.22})}   /* pause : bras levé, l'épine attend dans la paume que celle de la rose soit passée */
     else if(th.k==='liane'||th.k==='lianeB'){if(t<A-1.8||t>A+1.2)continue;const o={raise:ezo((t-(A-1.75))/.35)*(1-.35*bump(t,A-.5,A-.38,A+.3))*(1-ezo((t-A-.4)/.4)),reach:.22*bump(t,A-.5,A-.38,A+.3)};
       if(th.res==='ok'){const y=bump(t,A+.05,A+.2,A+1.1);o.lung=-36*y;o.bow=.3*y}addO(ov,i,o)}
     else if(th.k==='lianeR'&&th.res!=='skip'){if(t<A-.8||t>A+.6)continue;const y=bump(t,A-.45,A-.15,A+.4);addO(ov,i,{lung:28*y,bow:-.18*y,raise:.45*bump(t,A-.8,A-.5,A+.3),reach:.2*y})}
-    /* procession et dernier assaut : l'égaré lève le bras et envoie le villageois, la racine de ses pieds le pousse */
-    else if((th.k==='vill'||th.k==='hid')&&th.ser&&th.ser.rage){const s0=A-P1.walk;if(t<s0-.8||t>s0+.6)continue;addO(ov,i,{raise:bump(t,s0-.7,s0-.3,s0+.2),reach:.6*bump(t,s0-.2,s0,s0+.5)})}}
-  const c=S.cfx;if(c){const u=t-c.t0,ser=c.ser;
+  }
+  FL.touche(ov,t);const c=S.cfx;if(c){const u=t-c.t0,ser=c.ser;
     const srcOf=k=>{const o=ser.th.filter(x=>x.k===k&&x.res==='ok');return o.length?o[o.length-1].src:LD};
-    if(['bell','shards','ray','wave','petals'].includes(c.kind)){const k=c.kind,Z=k==='bell'?[srcOf('ecorce')]:k==='ray'?[(ser.th.filter(x=>(x.k==='liane'||x.k==='lianeB')&&x.res==='ok').pop()||{src:LD}).src]:k==='shards'?[...new Set(ser.th.filter(x=>(x.k==='thorn'||x.k==='back')&&x.res==='ok').map(x=>x.src))]:[LD];c.srcs=Z.length?Z:[LD];CTN.p1(ov,c,u,c.srcs)}
+    if(['bell','shards','ray'].includes(c.kind)){const k=c.kind,Z=k==='bell'?[srcOf('ecorce')]:k==='ray'?[(ser.th.filter(x=>(x.k==='liane'||x.k==='lianeB')&&x.res==='ok').pop()||{src:LD}).src]:k==='shards'?[...new Set(ser.th.filter(x=>(x.k==='thorn'||x.k==='back')&&x.res==='ok').map(x=>x.src))]:[LD];c.srcs=Z.length?Z:[LD];CTN.p1(ov,c,u,c.srcs)}
     else if(c.kind==='bell')addO(ov,srcOf('ecorce'),hurtO(u-KI));
     else if(c.kind==='ray')addO(ov,(ser.th.filter(x=>(x.k==='liane'||x.k==='lianeB')&&x.res==='ok').pop()||{src:LD}).src,hurtO(u-KI));
     else if(c.kind==='shards'){for(const th of ser.th)if((th.k==='thorn'||th.k==='back')&&th.res==='ok')addO(ov,th.src,hurtO(u-KI))}
-    else if(c.kind==='wave'){const v=u-KI;if(v>0&&v<1.4){const b=bump(v,0,.2,1.4);for(const i of IDS)addO(ov,i,{nod:.35*b,eyes:1-.7*b})}}
-    else if(c.kind==='petals'){const v=u-KI;if(v>0&&v<1.6){const b=bump(v,0,.25,1.6);addO(ov,LD,{bow:.25*b,nod:.3*b,eyes:1-.7*b})}}
     else if(c.kind==='r1'||c.kind==='r2')CTN.foudre1(ov,u);}   /* dernier assaut : la cinématique de fin (mode ko, plus bas) */
-  ov.rg=S.mode==='ko'?0:S.rgE;ov.tellK=Math.max(tellOf(t),S.ser&&S.ser.rage?.25:0);
-  DY3.bande(ov,t);if(S.mode==='play')CTN.pousse(ov,t);return ov}
-/* ---------- villageois : où il en est de sa marche, et ce qui lui arrive ---------- */
-/* arrivée en biais : ils quittent la route (WK0, loin) et descendent jusqu'à la ligne du Veilleur (HYF) ; WK1 = point d'attente du Marcheur appris */
-const WK0=436,WK1=456;
-/* égaré à taper (phases I et II) : transformation puis bond ; pre/air bornés par la marche de la phase (P2 : marche courte) */
-const leapOn=th=>!th.learn&&(S.ph===1||S.ph===2);
-function leapT(){const L=P1.leap,w=PHs().walk;return{pre:Math.min(L.pre,w*.75),air:Math.min(L.air,w*.5),h:L.h,at:L.at,crouch:L.crouch}}
-function walkerOf(th,t){
-  if(th.learn){const L=P1.learn,xw=v=>clp((v-th.t0)/L.arrive,0,1);
-    const p=th.p||0;if(p<=0){const u=xw(t);return{x:lerp(700,L.stop,u),y:lerp(WK0,WK1,u),s:lerp(.9,1.1,u),still:t>th.t0+L.arrive,fade:clp((t-th.t0)/.5,0,1)}}
-    return{x:lerp(L.stop,CONTACT,p),y:lerp(WK1,HYF,p),s:lerp(1.1,1.25,p),still:!th.res&&!(S.held&&t-S.pressT>=REL.min)||p>=1,fade:1}}
-  if(th.res)t=Math.min(t,resT(th));   /* repoussé avant le contact : il se couche là où il était */
-  if(th.k==='hid'&&leapOn(th)){const Lp=leapT(),Z=PHs(),fr=S.ph===2?Z.walkFrom:FX.walkFrom,st=th.ti-Z.walk,tr=th.ti-Lp.pre,ta=th.ti-Lp.air,at=S.ph===1&&th.ser&&th.ser.rage?P1.leap.atRage:Lp.at,xs=lerp(fr,CONTACT,at),ys=lerp(WK0,HYF,at),ss=lerp(.9,1.25,at);   /* rages : la bande entière est devant, il se transforme donc plus près, à découvert (atRage) ; mêmes instants */
-    if(t<tr){const u=clp((t-st)/(tr-st),0,1);return{x:lerp(fr,xs,u),y:lerp(WK0,ys,u),s:lerp(.9,ss,u),fade:clp((t-st)/.35,0,1),hide:t<st,leap:0}}
-    if(t<ta)return{x:xs,y:ys,s:ss,still:true,fade:1,leap:0,crouch:bump(t,ta-Lp.crouch*2.2,ta,ta+.01)};   /* transformé sur place, il se ramasse */
-    const v=clp((t-ta)/Lp.air,0,1);return{x:lerp(xs,CONTACT,v),y:lerp(ys,HYF,v),s:lerp(ss,1.25,v),still:true,fade:1,leap:v,jy:Lp.h*4*v*(1-v)}}
-  if(S.ph===2)return CTN.flanc(th,t);
-  const Z=PHs(),st=th.ti-Z.walk,u=clp((t-st)/Z.walk,0,1);return{x:lerp(S.ph===2?Z.walkFrom:FX.walkFrom,CONTACT,u),y:lerp(WK0,HYF,u),s:lerp(.9,1.25,u),fade:clp((t-st)/.35,0,1),hide:t<st}}
-/* contre « Les liens » (phase II) : la flamme de la bougie du dernier Marcheur repoussé part vers la masse, la bougie reste éteinte jusqu'à ce que les ronces repoussent */
-const candleOut=(th,t)=>{const c=S.cfx;if(!c||c.kind!=='liens'||c.src!==th)return false;const u=t-c.t0+P2.ctr.off,Z=P2.ctr.liens;return u>=Z.fl&&u<Z.grow[0]};
-const sleepAt=th=>{const w=walkerOf(th,resT(th));return[w.x+46,w.y+(S.ph===2?CTN.PAS.bas:0),w.s]};
-/* vortex du relâcher (phases I et II ; planche c3-vortex-relachers, 21 déc. 2026) : les éléments du sort quittent leur place, sont happés en spirale et se condensent en petite boule devant le Veilleur ;
-   relâcher au bon moment = elle éclate. Dessin seul : th.vy (naissance), th.vyEnd (lâché avant), th.res. nat(i,t) = place naturelle de l'élément i. */
-const smv=x=>{x=x<0?0:x>1?1:x;return x*x*(3-2*x)},MVN=16,MVR=NOY.r.p1;
-const MV={leaf:{cols:['#7a5424','#4a3418','#8a6a2e'],core:'#2a1f12',mid:'#7a5a28',rim:'#d8b050'},fibre:{cols:['#4f6a22','#8fb04a','#37501a'],core:'#1d2a10',mid:'#3a5420',rim:'#8fb04a'}};
-function mvChip(m,i,x,y,s,rot,al){X.save();X.globalAlpha*=al;X.translate(x,y);X.rotate(rot);const col=MV[m].cols[i%3];
-  if(m==='leaf'){X.fillStyle=col;X.beginPath();X.ellipse(0,0,s*1.4,s*.65,0,0,7);X.fill();X.strokeStyle='#2a1f12';X.lineWidth=.8;X.beginPath();X.moveTo(-s*1.4,0);X.lineTo(s*1.4,0);X.stroke()}
-  else{X.strokeStyle='#1d2a10';X.lineWidth=3.2;X.beginPath();X.moveTo(-s*1.7,0);X.quadraticCurveTo(0,-s,s*1.7,0);X.stroke();X.strokeStyle=col;X.lineWidth=1.6;X.stroke()}
-  X.restore()}
-function miniVortex(th,t,m,nat){if(th.vy==null)return;if(S.ph===2)return RAM.vortex(th,t,m,nat);   /* phase II : 37-chef-sorts.js */
-  const D=dgv(),res=th.res,rT=res?resT(th):null;
-  const F=Math.max(.25,Math.min(.9,th.ti-D.act-th.vy)),k0=ez(clp((t-th.vy)/F)),full=t>=th.vy+F&&!th.vyEnd,C=[CONTACT-34,HYF-122];
-  let k=k0,al=1,d=-1;
-  if(th.vyEnd!=null&&!res){const u=clp((t-th.vyEnd)/.3,0,1);k=k0*(1-smv(u));al=1-u;if(u>=1)return}   /* lâché avant : le vortex se défait en douceur */
-  else if(res){d=t-rT;if(d>.7)return;if(res!=='ok'){al=1-clp(d/.3,0,1)}}
-  const bw=ez(clp((t-th.vy-.12)/F)),rb=MVR*bw*(1-.12*(full?clp((t-th.vy-F)/.3,0,1):0)),sd=th.ti*100|0,sh=full?Math.sin(t*50)*1.2:0,core=rb>1&&k>0&&!(res==='ok'&&d>=0);
-  if(core)noyau(X,m,C[0]+sh,C[1],rb,{al,seed:sd,time:t,gy:HYF});   /* le cœur mat, puis les éléments rangés par-dessus : la boule se lit faite d'eux (Kevin, 21 déc.) */
-  const r=rndS(th.ti*100|0);
-  for(let i=0;i<MVN;i++){const a0=r()*TAU,R0=40+r()*26,rr=MVR*(.2+r()*.75),kk=r(),n=nat(i,t),q=clp(k*1.2-kk*.2),
-      ang=a0+t*(3.4+kk)*(1-.5*(full?1:0)),R=lerp(R0*(1-.35*q),rr,q),sx=C[0]+Math.cos(ang)*R,sy=C[1]+Math.sin(ang)*R*.8;
-    let x=lerp(n[0],sx,smv(q)),y=lerp(n[1],sy,smv(q)),sz=lerp(3.4,2.8,q),rot=ang+1.5,a=al;
-    if(res==='ok'&&d>=0){const an=Math.atan2(y-C[1],x-C[0])+(kk-.5),v=200+kk*220;x+=Math.cos(an)*v*d;y+=Math.sin(an)*v*d*.8+300*d*d;a=1-clp((d-.25)/.45,0,1);rot+=d*8}
-    if(a>0)mvChip(m,i,x,y,sz*(.8+kk*.5),rot,a)}
-  if(res==='ok'&&d>=0){eclats(X,C[0],C[1],d,12,NOY.t[m],260,sd,HYF+4);return}   /* relâché à temps : la masse éclate en morceaux de sa matière */
-  if(core){X.save();X.globalAlpha*=al;noyauDessus(X,m,C[0]+sh,C[1],rb,full?clp((t-th.vy-F)/.5):0,sd);X.restore()}}
-/* éléments d'un villageois : brins de liane qui traînent (phase II) ; en phase I, c'est la flamme de sa bougie que la boule avale (walkerVortex, 29-egares-sorts.js) */
-function lienVortex(th,t){const w=walkerOf(th,t);if(w.hide||th.vy==null)return;const s=w.s,rr=rndS((th.ti*10|0)+3),R=[];for(let i=0;i<MVN;i++)R.push([rr(),rr()]);
-  miniVortex(th,t,'fibre',i=>[w.x-(10+R[i][0]*52)*s,w.y-(4+R[i][1]*34)*s])}
-function actors(t){const held=S.held&&!S.tired&&t-S.pressT>.06,out=[];
-  for(const th of S.th){if(th.k!=='vill'&&th.k!=='hid')continue;const w=walkerOf(th,t);if(w.hide)continue;const al=w.fade*fadeOf(th,t);if(al<=0)continue;
-    out.push({der:S.ph===2&&th.res!=='ok'&&th.res!=='bad',y:th.k==='hid'&&!th.res&&w.leap!=null&&th.ser&&th.ser.rage&&t>=th.ti-leapT().pre?9998:w.y,fn:()=>{X.save();X.globalAlpha=al;drawWalker(th,t,w,held);X.restore()}})}
-  for(const th of S.th)if(th.vy!=null&&th.k==='vill'&&th.g==='rel')out.push({y:9999,fn:()=>S.ph===2?lienVortex(th,t):walkerVortex(th,t)});   /* le vortex passe devant tout le monde */
-  return out}
+  ov.rg=S.mode==='ko'?0:S.rgE;ov.tellK=0;
+  DY3.bande(ov,t);return ov}
 /* ---------- les sorts ---------- */
 function lianePath(th){const Q=SL[th.src],end=[Q.x-40,Q.y-2],p=[];for(let i=0;i<=12;i++){const u=i/12;p.push([lerp(PIMP[0]+40,end[0],u),lerp(HYF+6,end[1],u)+Math.sin(u*9)*4])}return p}
 function bramPos(th){return[th.px,HYF+14]}   /* ronce du Semis : à sa graine */
@@ -205,7 +132,7 @@ function rageOf(t){const c=S.cfx;let ser=null,cv=null,hit=null,end=null;
   else if(S.last&&S.last.rage&&S.last.fail){ser=S.last;end=Math.max(...ser.th.map(resT))}
   if(!ser||!ser.th.length)return null;const kind=ser.fin?'fin':ser.rage===1?'r1':'r2',st=ser.th[0].st,V=RGT.veil[kind],F=RGT.veil.fail;
   if((hit!=null&&t>hit+V[2]+1.2)||(end!=null&&t>end+F[0]+F[1]))return null;
-  let k=RGs(RGp(t-st,V[0],V[1]));if(hit!=null)k*=1-RGs(RGp(t,hit+.1,hit+.1+V[2]));const fade=end==null?1:1-RGs(RGp(t,end+F[0],end+F[0]+F[1]));
+  let k=RGs(RGp(t-st,V[0],V[1]))*FL.nuit(ser,t);if(hit!=null)k*=1-RGs(RGp(t,hit+.1,hit+.1+V[2]));const fade=end==null?1:1-RGs(RGp(t,end+F[0],end+F[0]+F[1]));
   return{ser,kind,st,cv,hit,fade,vk:Math.min(1,k*fade)*(kind==='fin'?1.2:1)}}
 /* sous la bande : le voile, la cloche fêlée de la tour (procession), les ronces du fond */
 function rageBack(t){const R=rageOf(t);if(!R)return;const lt=t-R.st,g=lt+RGT.tangle[R.kind],fall=R.hit!=null&&t>R.hit?t-R.hit:null;
@@ -215,12 +142,9 @@ function rageBack(t){const R=rageOf(t);if(!R)return;const lt=t-R.st,g=lt+RGT.tan
   RONCES.peint(X,VT1,1,g,{rg:.6*Math.min(1,R.vk),v:R.cv==null?null:t-R.cv,fin:R.kind==='fin',fall});
   if(fall==null||fall<.8)VT1B.forEach(([x,y],i)=>{const k=RGe(RGc(g*1.6-i*.1,0,1));if(k<=0)return;X.fillStyle='#161a12';X.beginPath();X.ellipse(x,y+2,20*k,7*k,0,Math.PI,0);X.fill()});   /* le pied de chaque ronce : terre soulevée */
   X.restore();if(R.kind!=='r1')RG.dim(X,R.vk)}
-/* devant la bande, avant le Veilleur : la nuit sur les égarés (rage 1), les ronces de la rage 1 et du Semis, la racine qui pousse les villageois des rages */
+/* devant la bande, avant le Veilleur : la nuit sur les égarés (rage 1), les ronces de la rage 1 et du Semis */
 function rageMid(t){const R=rageOf(t);if(R&&R.kind==='r1')RG.dim(X,R.vk);
-  for(const th of S.th){if(th.k==='bram'||th.k==='brose')drawBramR(th,t);
-    else if((th.k==='vill'||th.k==='hid')&&th.ser&&th.ser.rage&&th.src!=null&&!th.learn){const s0=th.ti-P1.walk,rk=bump(t,s0-.2,s0+.2,s0+1.2);if(rk<=0)continue;
-      const w=walkerOf(th,t),Q=SL[th.src],P=[];for(let j=0;j<=12;j++){const v=j/12;P.push([lerp(Q.x-20,w.x+16,v*rk),lerp(Q.y,w.y,v*rk)-Math.sin(v*Math.PI)*14])}
-      racinePousse(X,P,14,4)}}}
+  for(const th of S.th)if(th.k==='bram'||th.k==='brose')drawBramR(th,t)}
 /* par-dessus le Veilleur : les deux énormes ronces du premier plan */
 function rageFront(t){const R=rageOf(t);if(!R)return;X.save();X.globalAlpha*=R.fade;
   RONCES.peint(X,VT1F,2,t-R.st+RGT.tangle[R.kind],{gros:1,rg:Math.min(1,R.vk),v:R.cv==null?null:t-R.cv,fin:R.kind==='fin',fall:R.hit!=null&&t>R.hit?t-R.hit:null});X.restore()}
@@ -272,13 +196,13 @@ function drawThreats(t,ov){
 }   /* ronces de la rage 1 et du Semis : rageMid (27-rages.js, avant le Veilleur) */
   if(S.burn){const b=pg(t,S.burn.t,S.burn.t+.8);if(b<1){X.save();X.globalCompositeOperation='screen';gl(X,S.burn.x,HYF+10-b*30,30*(1-b)+6,'255,200,110',1-b);X.restore();flammeA(X,S.burn.x,HYF+12,7,22*(1-b),0,TN*14,1-b)}}
   drawGesture(t)}
-/* le relâcher : le halo qui se referme sur le Veilleur, l'attente du Promeneur, la poussée d'ambre (commun aux deux phases) */
+/* le relâcher : les consignes écrites et l'attente de la leçon des flammes */
 function drawGesture(t){
-  /* consigne écrite : tant que le premier Promeneur attend ; en Difficile rien n'attend, elle précède chaque relâcher jusqu'au premier réussi */
-  if(S.mode==='play'&&!S.d.trial&&S.th.some(th=>!th.res&&(th.learn?t>th.t0+P1.learn.arrive-.4:S.dk==='hard'&&th.g==='rel'&&t>th.ti-LB.CONSIGNE_T.avant&&LB.consigne.neuf('release'))))LB.consigne('release');
-  const lw=S.mode==='play'&&S.th.some(th=>th.learn&&!th.res&&t>th.t0+P1.learn.arrive-.4)&&!(S.held&&TN-S.pressT>=REL.min);   /* la leçon attend : ombre du dôme et bouton qui bat */
-  LB.leconBouton(lw);if(lw)LB.drawDomeHint(X,HXF,HYF,t,DOMER);
-  relFx(X,t,relT())}
+  /* consigne écrite : les flammes ont les leurs (leçon) ; en Difficile rien n'attend, elle précède chaque relâcher jusqu'au premier réussi */
+  if(S.mode==='play'&&!S.d.trial&&S.th.some(th=>!th.res&&S.dk==='hard'&&th.g==='rel'&&th.k!=='flam'&&t>th.ti-LB.CONSIGNE_T.avant&&LB.consigne.neuf('release')))LB.consigne('release');
+  {const f=S.mode==='play'&&!S.d.trial&&S.th.find(th=>th.k==='flam'&&!th.res&&t>th.ti-th.dt+th.from-.4&&(th.learn||S.dk==='hard'&&LB.consigne.neuf('release')));if(f)LB.consigne(S.held&&t>=f.ti-dgv().act?'renvoi':'flammes')}
+  const lw=S.mode==='play'&&S.th.some(th=>th.learn&&!th.res&&th.att&&t-th.att<.1);   /* la leçon attend : ombre du dôme et bouton qui bat */
+  LB.leconBouton(lw);if(lw)LB.drawDomeHint(X,HXF,HYF,t,DOMER)}
 /* le dôme rend le coup : une onde d'or le quitte, seulement au-dessus du sol */
 function rideD(r,u){X.save();X.beginPath();X.rect(HXF-r-60,HYF-r-60,2*r+120,r+60);X.clip();LB.fx.onde(X,HXF,HYF,r,r,.1+.8*u,16,OND_A,r|0);X.restore()}
 /* chargé : éclat au plein, puis le dôme vire à l'ambre et bat, la lanterne flambe, des étincelles montent vers elle */
@@ -289,7 +213,6 @@ function charged(t,f,L){const b=.5+.5*Math.sin(t*9);
   X.fillStyle=g;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.closePath();X.fill();gl(X,L[0],L[1],46+14*b,'255,214,120',.55+.25*b);X.restore();
   for(const [lw,col] of [[9,'rgba(255,190,80,'+(.2+.15*b)+')'],[2.6,'rgba(255,224,138,'+(.6+.4*b)+')']]){X.save();X.strokeStyle=col;X.lineWidth=lw;X.beginPath();X.arc(HXF,HYF,DOMER,Math.PI,0);X.stroke();X.restore()}
   for(let i=0;i<8;i++){const q=(t*1.3+i/8)%1,a=Math.PI+(i*.41%1)*Math.PI,r0=DOMER*(1-q*.75);diamond(X,lerp(HXF+Math.cos(a)*r0,L[0],q*q),lerp(HYF+Math.sin(a)*r0,L[1],q*q),2.6*(1-q)+.8,i%2?AMB[2]:AMB[3])}}
-const relT=()=>{let r=-9;for(const th of S.th)if(th.g==='rel'&&th.k!=='ball'&&th.res==='ok'&&th.okT>r)r=th.okT;return r};   /* la boule du chef part de son vortex (TB, 38-p2-render.js) */
 /* ---------- les contres (ambre), un par série ; u = temps depuis le départ du contre, impact à KI ---------- */
 function drawCounter(t,L){const c=S.cfx;if(!c)return;const u=t-c.t0;if(u<0||u>c.len)return;const ser=c.ser,K=CTR[c.kind];if(K)K(u,L,ser);CTN.terre(c,u)}
 const okOf=(ser,f)=>ser.th.filter(x=>x.res==='ok'&&f(x));
@@ -314,13 +237,13 @@ function heroPose(t){const p=S.pl;
     if(u<E.boom+.6)return{pose:'counter',o:{k:Math.sin(Math.min(1,(u-E.boom)/.1)*Math.PI/2)*(1-clp((u-E.boom-.3)/.3,0,1)*.6)}};
     return{pose:'raise',o:{k:1-ez((u-E.boom-.6)/.6)}}}
   if(t-S.hurtT>=0&&t-S.hurtT<.45)return{pose:'hurt',o:{k:1-(t-S.hurtT)/.45}};
+  {const h=FL.heros(t);if(h)return h}
   const c=S.cfx;if(c){const u=t-c.t0,cp={bell:[1.1,u=>({pose:'raise',o:{k:u<.15?ez(u/.15):1-ez((u-.7)/.4)}})],
       r1:[P1.riposte.durRage,CNTR],r2:[P1.riposte.durRage,CNTR],
       fin:[1.1,u=>u<.3?{pose:'raise',o:{k:ez(u/.12)}}:{pose:'counter',o:{k:Math.sin(Math.min(1,(u-.3)/.1)*Math.PI/2)}}],
-      liens:[1.8,CNT2],fouet:[1.8,CNT2],pluie:[1.8,CNT2],   /* contres simples de la phase II (planche c3-contres) : lanterne levée 1,8 s, comme en phase III */
+      fouet:[1.8,CNT2],pluie:[1.8,CNT2],   /* contres simples de la phase II (planche c3-contres) : lanterne levée 1,8 s, comme en phase III */
       rage:[2.9,u=>u<P2.big.hit?{pose:'raise',o:{k:ez(u/.12)}}:{pose:'counter',o:{k:1}}],ult:[1.3,u=>({pose:'raise',o:{k:ez(u/.12)}})]}[c.kind]||[1.1,u=>({pose:'counter',o:{k:Math.sin(Math.min(1,u/KI)*Math.PI/2),anim:tir(u,TIR.p12)}})];
     if(u>=0&&u<cp[0])return cp[1](u)}
-  const rt=relT();if(t-rt>=0&&t-rt<.5){const u=(t-rt)/.5;return{pose:'counter',o:{k:Math.sin(Math.min(1,u*3)*Math.PI/2)*(1-u*.6)}}}
   if(S.held&&!S.tired&&t-S.pressT>.06)return{pose:'hold',o:{},dome:clp((t-S.pressT)/REL.min,0,1),full:t-ft0()<=FAT()||S.th.some(th=>th.learn&&!th.res)?t-S.pressT-REL.min:-1};   /* charge active REL.charge s (sans limite pendant l'apprentissage) */   /* la charge : le dôme monte dès qu'on maintient, plein à holdMin */
   if(t-S.pressT<.42&&S.pressT>0&&(p.s==='act'||p.s==='recover'||t-S.pressT<.2))return{pose:'block',o:{k:Math.min(1,(t-S.pressT)/.08)},shield:[t-S.pressT,.42]};
   if(S.mode==='ko'&&t-S.koT>2.2)return{pose:'victory',o:{}};
@@ -377,14 +300,14 @@ function drawOver(t){
 /* bandes fines des fins de phase */
 const bandesFin=(u,a)=>{const k=ez(clp((u-a)/.8,0,1));if(k<=0)return;X.fillStyle='#000';X.fillRect(0,0,W,24*k);X.fillRect(0,H-24*k,W,24*k)};
 /* aide visuelle (LB.help, décochée par défaut) : la frise commune (LB.cue.track, shared/js/28-ui.js), les trois phases. Appui (tap, block) ;
-   rose = ne rien faire ; pass = tenir pendant le passage ; rel = tenir puis relâcher au contact (début de la tenue : th.hs en phase III, sinon AIDE3.hold s avant). */
-const AIDE3={hold:.3,dy:14};
+   rose = ne rien faire ; pass = tenir pendant le passage ; rel = tenir puis relâcher au contact (début de la tenue : th.hs, moins l'appel th.sig). */
+const AIDE3={dy:14};
 const NOM_IN=2.6;   /* entrées de phase : le nom paraît ce temps avant le combat (s) */
 function drawCue(t){if(S.mode!=='play'||!LB.help.on())return;const m=[],A=dgv().act;
   for(const th of S.th){if(th.res)continue;const d=th.ti-t;
     if(th.g==='rose')m.push({a:d,b:d,g:'still'});
     else if(th.g==='pass')m.push({a:(th.hs!=null?th.hs:th.ti-(th.w||.6))-t,b:d,g:'hold'});
-    else if(th.g==='rel')m.push({a:(th.hs!=null?th.hs-(th.sig||0):th.ti-A-REL.min-AIDE3.hold)-t,b:d,g:'rel'});
+    else if(th.g==='rel')m.push({a:th.hs-(th.sig||0)-t,b:d,g:'rel'});
     else m.push({a:d,b:d,g:'tap'})}
   LB.cue.track(X,HXF,HYF-LB.CUE_T.y-AIDE3.dy,m,A,!!S.held)}
 function drawScene(ctx2,now){CF3.maj(now);FILM=film3(now);ZG=ZE=1;
@@ -400,8 +323,8 @@ function drawScene(ctx2,now){CF3.maj(now);FILM=film3(now);ZG=ZE=1;
   else{bandIds(now);ov=enFin(1)?FIN1.ov(now):bossOv(now);
   drawBack(now);const Ld=FILM&&FILM.heroDerriere&&FILM.heroDerriere()?drawHero(now):null;   /* gros plan : son bras passe devant le Veilleur */
   if(enFin(1))ONDEF.arriere(now);
-  {const u=GC3.u(now),F=CF3.f(),fn=()=>drawBoss(now,ov,actors(now));if(F){CF3.fond(X);CF3.ens(F,fn)}else if(u>=0){GC3.egares.derriere(X,u,now);GC3.egares.corps(fn,u)}else fn()}
-  rageMid(now);const L=Ld||drawHero(now);if(ENT1.on())DV.rendG(X);if(enFin(1))FIN1.lueur(now-S.koT,L);rageFront(now);
+  {const u=GC3.u(now),F=CF3.f(),fn=()=>drawBoss(now,ov);if(F){CF3.fond(X);CF3.ens(F,fn)}else if(u>=0){GC3.egares.derriere(X,u,now);GC3.egares.corps(fn,u)}else fn()}
+  rageMid(now);FL.peint(now,1);const L=Ld||drawHero(now);if(ENT1.on())DV.rendG(X);if(enFin(1))FIN1.lueur(now-S.koT,L);rageFront(now);FL.peint(now,0);
   drawThreats(now,ov);drawEnd(now,L);drawCounter(now,L)}
   X.save();X.globalCompositeOperation='screen';for(const s of SPORES){const y=(s.y-now*s.v)%480,yy=y<0?y+480:y;X.fillStyle='rgba(205,230,140,'+(.25+.25*Math.sin(now*2+s.p))+')';X.beginPath();X.arc(s.x+Math.sin(now*.7+s.p)*14,yy+40,1.6,0,TAU);X.fill()}X.restore();
   if(ov.rg>0){const R1=S.ph===1&&S.mode!=='intro'?rageOf(now):null,nv=S.ph===2?1-D2.veilK(now):R1?1-Math.min(1,R1.vk):1;if(nv>0){X.fillStyle='rgba(120,210,90,'+(.07*ov.rg*nv)+')';X.fillRect(0,0,W,H)}}   /* phases I et II : la nuit de la rage éteint la lueur verte (planche c3-rages) */

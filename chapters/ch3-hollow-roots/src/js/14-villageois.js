@@ -1,4 +1,4 @@
-/* ---------- villageois et Sonneur du décor, de l'intro et de l'outro (PERSO) ; en combat, les villageois restent ceux de 26-fx.js ----------
+/* ---------- villageois et Sonneur du décor, de l'intro et de l'outro (PERSO) ; les égarés qui arrivent et la fin du cerf prennent VI (26-villageois.js) ----------
    Planche validée le 22 déc. 2026 (docs/planches/c3-fonds-cines.html), au rendu de la Voix du C2 : corps articulé, étoffe en plis francs, bougie devant, lune derrière.
    vill(c,x,y,s,t,o) : o.k robe, o.dos de dos, o.gris fondu dans la brume, o.still, o.ph pas, o.out bougie éteinte, o.roots racines qui jaillissent, o.peur, o.tete, o.pli, o.porte gerbe. */
 const PERSO=(()=>{

@@ -3,7 +3,7 @@
    le pinceau des contres (26-fx.js) et le Veilleur (28-p1-render.js) sont ceux du jeu ; ses contres de rage et d'ultime : 29-contres-finaux.js.
    Dessin seul : l'état vient de S (20-p1-logic.js, branche S.ph===2). ---------- */
 const D2=(()=>{
-const {HANDPOS,mound,front,binds,bindPts,tellRoots,spike,ronceJet,ballDraw,orb,chain,flame2,spike2,whip2,ecl,armQ,acornQ}=RAM;   /* le dessin : 36-chef-masse.js et 37-chef-sorts.js */
+const {HANDPOS,mound,front,binds,bindPts,tellRoots,spike,ronceJet,ballDraw,orb,chain,spike2,whip2,ecl,armQ,acornQ}=RAM;   /* le dessin : 36-chef-masse.js et 37-chef-sorts.js */
 const GY=474,CXc=712,VX=HXF,VY=HYF,RI=P2.riposte.hit,BIG=P2.big;
 const E3=ez,EIO=u=>{u=clp(u,0,1);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2},win=pg;
 const bmp=(d,up,down)=>d<-up?0:d<0?E3((d+up)/up):1-E3(d/down);
@@ -38,7 +38,7 @@ A.st=(bt,g)=>{if(!bt)return null;const z=x=>x==null?null:x-g.st;return{b:P2.boul
 A.balle=(o,st,u,top)=>{const c=C(),R=E.R*(1-.1*W3(u,o.f0+FE,o.b))*(1-.6*c.ferme(st,u)),ang=x=>c.ENT+c.tour(x-o.f0,o.fe),ch=st&&st.ch!=null?st.ch:1e9;
   if(u<o.f0){const q=W3(u,T0(),o.f0),e=c.orb(c.ENT,R,E.h),p=bz2(top,[lerp(top[0],e[0],.5),Math.max(top[1],e[1])+10],e,q*(.5+.5*q));return{p:[p[0],p[1],0],a:c.ENT,k:0}}
   if(u<=ch){const p=c.orb(ang(u),R,E.h),f=c.ferme(st,u);return{p:[lerp(p[0],VX+18,f),lerp(p[1],VY-78,f),lerp(p[2],.2,f)],a:ang(u),k:0}}
-  const a0=ang(ch),d=(Math.PI*18-a0)%(Math.PI*2),tc=ch+.03+Math.max(.22,o.b-dgv().act-ch-.16)*d/(Math.PI*2),B=c.vb(o,u);if(u<tc){const v=(u-ch)/(tc-ch);return{p:c.orb(a0+d*v,R,E.h),a:a0+d*v,k:0,fin:a0+d}}
+  const a0=ang(ch),d1=(Math.PI*18-a0)%(Math.PI*2),d=d1+Math.PI*2*Math.max(0,Math.round(((o.b-dgv().act-ch)*5.2-d1)/(Math.PI*2))),T_=Math.max(.22,o.b-dgv().act-ch-.1),tc=ch+.03+T_,B=c.vb(o,u);if(u<tc){const v=(u-ch)/(tc-ch);return{p:c.orb(a0+d*v,R,E.h),a:a0+d*v,k:0,fin:a0+d}}
   const k=sm(W3(u,tc,tc+.14)),e=c.orb(0,R,E.h);return{p:[lerp(e[0],B.C[0],k),lerp(e[1],B.C[1],k),.01],a:a0+d,k,fin:a0+d}};
 /* la chaîne ne coupe jamais le dôme : elle file droit jusqu'au bord, puis l'épouse */
 A.survol=(P,Z,al)=>{const c=[VX,VY],r=LB.DOME_FX.r+9,d=Math.hypot(P[0]-c[0],P[1]-c[1]),aP=Math.atan2(P[1]-c[1],P[0]-c[0]),aT=aP-Math.acos(Math.min(1,r/d)),aZ=Math.atan2(Z[1]-c[1],Z[0]-c[0]),z=aZ>0?aZ-Math.PI*2:aZ;if(z>=aT)return null;const Q=[];for(let i=0;i<=7;i++)Q.push([lerp(P[0],c[0]+Math.cos(aT)*r,i/7),lerp(P[1],c[1]+Math.sin(aT)*r,i/7)]);
@@ -71,7 +71,6 @@ function ballAt(u,top){
 
 
 const LI2={},LI2R={};for(const k of['hip','lean','kN','fN','kF','fF','eN','hN','eF','hF','hd','jaw','cape','sa','pl'])LI2R[k]=IDLE[k];
-const EARTH=['#2a1f13','#1a120b','#3a2c1a','#46513c'];
 /* sort « ronce » (phase II) : un égaré de la masse la jette de la main, une ronce épineuse jaillit en jet dans les airs jusqu'au Veilleur (d : temps avant l'impact ; départ à -0,75, impact à 0) */
 /* l'égaré qui la lance : tiré au hasard dans le lot au premier sort de la série, il lève le bras (raise) et la ronce part de sa main (HANDPOS, relevée au dessin) */
 const THROWERS=[4,5];   /* deux égarés de la gauche de la masse (rangs de RAM.EGT) : leur bras part vers le Veilleur */
@@ -88,10 +87,9 @@ function groupAt(t){let best=null;
 const TELL=new Set(['fouet','racine','trap']);
 function tellNow(t){let k=0;for(const th of S.th){if(th.res||!TELL.has(th.k))continue;const c=t-(th.ti-1),v=c>0&&c<.8?ezo(c/.5):c>=.8&&c<1?1-ezo((c-.8)/.2):0;if(v>k)k=v}return k}
 /* la pose du chef en combat : selon le sort en cours (temps de la planche, calés sur les menaces réelles), le rugissement et le contre encaissé */
-function playPose(t){CTN.g=0;const g=groupAt(t),o={P:Object.assign({},IDLE),fx:{},lash:null,hurt:0,shake:0,g};let P=o.P;P.jaw=.2+.5*beat(t);
+function playPose(t){CTN.g=0;const g=groupAt(t),o={P:Object.assign({},IDLE),lash:null,hurt:0,shake:0,g};let P=o.P;P.jaw=.2+.5*beat(t);
   if(g){const u=g.u,H=g.hits,a=H[H.length-1];
-    if(g.sp==='marcheur'||g.sp==='vfinal'){P=lp(lp(P,PO.lift,EIO(win(u,.05,.45))*(1-win(u,.5,.62))),PO.plant,bmp(u-.6,.12,.5)*.6);if(g.sp==='marcheur')P=CTN.marcheur(P,u,H,{lp,PO});if(u>.6&&u<1.2)o.fx.thud=u-.6;o.shake=bmp(u-.6,.02,.3)*3}
-    else if(g.sp==='fouet'&&g.list[0].ser&&g.list[0].ser.fin){const L=P2.ultWhip.lash;let k=0;g.list.forEach(x=>k=Math.max(k,bump(t,x.ti-L[0],x.ti-L[1],x.ti+L[2])));P=lp(P,PO.lash,k)}   /* Double Ramure : il lance le bras, la ronce part de la masse (plus bas) */
+    if(g.sp==='fouet'&&g.list[0].ser&&g.list[0].ser.fin){const L=P2.ultWhip.lash;let k=0;g.list.forEach(x=>k=Math.max(k,bump(t,x.ti-L[0],x.ti-L[1],x.ti+L[2])));P=lp(P,PO.lash,k)}   /* Double Ramure : il lance le bras, la ronce part de la masse (plus bas) */
     else if(g.sp==='fouet'){const r=EIO(win(u,0,.6))*(1-EIO(win(u,a+.2,a+.65)));let k=0;H.forEach(s=>k=Math.max(k,bmp(u-s,.22,.3)));P=lp(lp(P,PO.raise,r),PO.lash,k);o.lash={k,r,d:H.map(s=>u-s),ser:g.list[0].ser,der:!g.list[0].ser.th.some(x=>x.ti>g.list[H.length-1].ti)}}
     else if(g.sp==='racine'){let pk=0;H.forEach(h=>pk=Math.max(pk,bmp(u-(h-.45),.25,.35)));P=lp(lp(P,PO.lift,EIO(win(u,.1,.5))*(1-win(u,a-.25,a+.05))),PO.plant,pk);o.shake=H.reduce((m,h)=>Math.max(m,bmp(u-(h-.45),.02,.25)*3),0)}
     else if(g.sp==='boule'){const [pa,pb]=P2.boule.pass[0],c=P2.boule.contact[0],F=P2.boule.fly;P=lp(P,PO.twirl,EIO(win(u,0,.4))*(1-win(u,pa-.7,pa-.55)));P=lp(P,PO.fling,bmp(u-(pa-.5),.15,.5));P=lp(P,PO.lift,bmp(u-(pb+.4),.3,.3)*.7);P=lp(P,PO.fling,bmp(u-(c-F+.1),.15,.6))}
@@ -99,8 +97,9 @@ function playPose(t){CTN.g=0;const g=groupAt(t),o={P:Object.assign({},IDLE),fx:{
     else if(g.sp==='glands'){const J=GLD.jerk;let jk=0;g.list.forEach(x=>jk=Math.max(jk,bump(u,x.ti-g.st-J[0],x.ti-g.st-J[1],x.ti-g.st-J[2])));CTN.g=1;P=CTN.jette(P,u,g.list.map(x=>x.ti-g.st),J);}}   /* il secoue violemment la tête : un gland se détache de sa ramure */
   if(!o.lash){const F=S.th.filter(x=>x.k==='fouet'&&!x.ser.fin&&x.st<=t),a=F.length?Math.max(...F.map(x=>x.ti)):-9;if(t>=a&&t<a+.65&&F[0].ser===S.ser)o.lash={k:0,r:1-EIO(win(t,a+.2,a+.65)),d:[t-a],ser:S.ser,der:false}}   /* le sort suivant commence : le fouet finit de rentrer */
   if(S.roar){const ru=t-S.roar.t0,dur=S.roar.t1-S.roar.t0,r=EIO(win(ru,0,.45))*(1-EIO(win(ru,dur-.35,dur)));P=lp(P,PO.roar,r);o.shake=Math.max(o.shake,r*(.6+.4*Math.sin(t*40))*2.6)}
+  P=BRU.pose(P,t,lp,IDLE);
   const c=S.cnt;if(c){if(c.cn==='rage'||c.cn==='ult'){const bd=t-c.t0;o.hurt=Math.max(...BIG.bind.map(b=>hurtK(bd,b)*.5),c.cn==='ult'?hurtK(bd,BIG.hit):0);   /* rage : le contre frappe la branche, pas lui ; il plie sous la branche (plus bas) */if(bd>0)o.shake=Math.max(o.shake,...BIG.bind.map(b=>bmp(bd-b,.02,.2)*2.5),bmp(bd-BIG.hit,.02,.8)*9)}
-    else if(CTR2[c.cn]||c.cn==='boule')P=CTN.chef(P,c.cn,t-c.t0-c.hitAt,{lp,PO,IDLE});   /* contre d'un sort simple : il chancelle sous le coup porté (planche c3-contres) */
+    else if(CTR2[c.cn]||c.cn==='boule'||c.cn==='brume')P=CTN.chef(P,c.cn==='brume'?'boule':c.cn,t-c.t0-c.hitAt,{lp,PO,IDLE});   /* contre d'un sort simple : il chancelle sous le coup porté (planche c3-contres) */
     else o.hurt=hurtK(t-c.t0,c.hitAt);
     if(c.cn==='rage'&&c.ser.rage){CTN.g=1;o.hurt=0;P=CTN.foudre2(P,t-c.t0,BIG,P2.branch.whack[c.ser.rage>1?1:0],{lp,PO})}}   /* la branche lui balaie / lui tombe sur la tête */
   o.P=P;return o}
@@ -128,21 +127,9 @@ function ctrDraw(C,L,ch,feet,t){const u=C.u;if(C.kind==='ult'||C.kind==='rage'){
 const CT2=P2.ctr,CA2=CT2.off;
 /* départ : un trait d'ambre file de la lanterne à la matière du sort (court, net, aucun anneau) */
 function spark2(c,L,p,u){if(u<0||u>.32)return;const q=E3(u/.2),f=1-clp((u-.18)/.14,0,1),e=L2(L,p,q),s=L2(L,p,Math.max(0,q-.35));LB.matiere.file(c,v=>L2(s,e,v),0,1,u*3,'or',5*f)}
-/* la bougie du dernier Marcheur repoussé (couché devant le Veilleur, 28-p1-render.js) : sa flamme part au contre */
-const candleOf=th=>{if(!th)return[VX+176,VY-17];const w=walkerOf(th,resT(th));return[w.x+46-14*w.s,w.y-17]};
 /* les racines plantées devant le bouclier (position des racines du sort, 38-p2-render : x = VX + 46 + j × 22) */
 const rootXs=ser=>{const J=ser.th.filter(x=>x.k==='racine').map(x=>x.j||0);return(J.length?[...new Set(J)]:[0,1,2]).map(j=>VX+46+j*22)};
 const CTR2={
-  /* ---------- Marcheur : « Les liens » (la flamme de sa bougie court au sol, remonte les trois ronces de la masse, qui cassent ; elles repoussent ensuite) ---------- */
-  liens:{Q:CT2.liens,hits:()=>{const Z=CT2.liens;return[[Z.cut[0],[715,446],.4],[Z.cut[1],[715,390],.4],[Z.cut[2],[690,220],1]]},
-    B:u=>i=>{const Z=CT2.liens,a=Z.amb[0]+i*.15;if(u>Z.grow[0])return{grow:pg(u,Z.grow[0]+i*.12,Z.grow[1])};return{amb:pg(u,a,a+.3)*1.6,cut:pg(u,Z.cut[i],Z.cut[i]+.35)}},
-    ms:u=>CT2.liens.cut.reduce((a,h)=>a+bmp(u-h,.02,.35)*3,0),
-    over:(c,u,L,cf)=>{const Z=CT2.liens,C0=candleOf(cf.src),B0=bindPts(0)[0],run=pg(u,Z.run[0],Z.run[1]);spark2(c,L,C0,u-CA2);
-      const gr=pg(u,CA2+.15,Z.fl);if(u<Z.fl&&gr>0)flame2(c,C0[0],C0[1]+4,6+14*gr,0,1);
-      else if(u>=Z.fl&&u<Z.run[1]+.1){const hop=q=>[lerp(C0[0],B0[0],q),lerp(C0[1],B0[1],q)-Math.abs(Math.sin(q*Math.PI*4))*18*(1-q*.5)],q=ez(run),p=hop(q);flame2(c,p[0],p[1],16,-Math.PI/2+.5,1);
-        for(let k=1;k<6;k++){const p2=hop(ez(Math.max(0,run-k*.03)));c.fillStyle='rgba(255,214,120,'+(.5-k*.08)+')';c.beginPath();c.arc(p2[0],p2[1],3-k*.4,0,TAU);c.fill()}}
-      Z.cut.forEach((h,i)=>{const m=bindPts(i)[8];eclats(c,m[0],m[1],u-h,14,[AMB[2],AMB[1],'#241a10','#3a2b19'],280,40+i,GY+6)});
-      const hd=Z.cut[2];if(u>hd&&u<hd+.5)eclats(c,CXc-40,250,u-hd,10,['#2b2014','#3a2b19',AMB[2]],220,77,GY)}},
   /* ---------- Fouet : « Le fouet rendu » (l'ambre remonte le fouet jusqu'à la masse, il se relève et claque en travers de son visage) ---------- */
   fouet:{Q:CT2.fouet,hits:()=>[[CT2.fouet.hit,[652,134],1]],
     /* la ronce reste celle du bâton ; prise dans la garde, l'ambre la remonte, elle s'arrache et lui claque au visage */
@@ -236,7 +223,7 @@ function rageUnder(t){GC3.chef.faite=false;const R=rageOf2(t);if(!R)return;RG.ve
 function rageMid2(t){const R=rageOf2(t);if(!R)return;RG.dim(X,R.vk);if(R.kind!=='r1')return;
   const E=R.ser.th.filter(x=>x.k==='etr'),v=R.cv==null?-1:t-R.cv;brumeArche(BRUME_ARCHE.fond,R.vk);X.save();X.globalAlpha*=R.fade;
   E.forEach((th,i)=>{const a=ETR.arch[i%ETR.arch.length],ti=th.ti,sl=clp((t-(ti-ETR.grow[1]))/ETR.grow[1],0,1),
-    G=RAM.brasPied(a,i),q=(t-ti+ETR.sort)/(ETR.sort-ETR.grow[1]),z=Math.pow(clp(q,0,1),.85),uu=q<=0?null:q<1?lerp(-G.F+.03,.72,z*z*(3-2*z)):.72+.28*ei3(sl),sap=t<ti?.5+.5*bump(t,ti-.7,ti-.35,ti):.35*(.6+.4*beat(t)),
+    G=RAM.brasPied(a,i),q=(t-ti+ETR.sort)/(ETR.sort-ETR.grow[1]),z=Math.pow(clp(q,0,1),.85),uu0=q<=0?null:q<1?lerp(-G.F+.03,.72,z*z*(3-2*z)):.72+.28*ei3(sl),RT=ti+(ti-R.ser.b0>3?.55:i%2?.55:1.45),rt=RGp(t,RT,RT+.7),uu=rt<=0?uu0:rt>=1?null:lerp(1,-G.F+.03,rt*rt*(3-2*rt)),sap=t<ti?.5+.5*bump(t,ti-.7,ti-.35,ti):.35*(.6+.4*beat(t)),
     burn=v<.3?0:RGc((v-.3-i*.08)/.45,0,1)*(1-RGp(v,BIG.hit+.4,BIG.hit+.9));
     armQ(X,a,i,uu,R.hit!=null&&t>=R.hit?0:sap,burn,R.hit!=null&&t>R.hit?t-R.hit-i*.05:0,t)});X.restore();if(R.cv==null){SORTIE.crever(X,E,t);SORTIE.liens(X,E,t)}brumeArche(BRUME_ARCHE.pied,R.vk*R.fade)}
 /* Double Ramure : la ronce-fouet part de la masse et claque sur le bouclier, tour à tour haut et bas (planche c3-rages, whipQ) */
@@ -307,16 +294,16 @@ function draw(t){
   const TZ=.6,gather=arr?0:f?EIO(win(fu,2.2+TZ*.5,5.0+TZ)):1,bind=arr?0:f?E3(win(fu,4.2+TZ,5.6+TZ)):1,eyes=arr?0:f?win(fu,4.6+TZ,5.4+TZ):1;   /* TZ : la fusion échelonnée dure 0,6 s de plus (RAM.EGK) */
   const rgm=S.rgE;
   /* l'état du chef : arrivée, fusion, combat ou chute */
-  let P,fx={},lash=null,shake=0,hurt=0,gr=null;
+  let P,lash=null,shake=0,hurt=0,gr=null;
   if(intro){P=ENT2.chef(ci,Bt);shake=ENT2.secousse(ci)}
   else if(ko){P=FIN2.chef(ku,Bt);shake=ku<H0?Math.max(...BIG.bind.map(b=>bmp(ku-b,.02,.2)*2.5)):FIN2.secousse(ku)}
-  else{const o=playPose(t);P=o.P;fx=o.fx;lash=o.lash;shake=o.shake;hurt=o.hurt;gr=o.g;P=DY3.chef(P,t);P.rg=Math.max(rgm,.25)}
+  else{const o=playPose(t);P=o.P;lash=o.lash;shake=o.shake;hurt=o.hurt;gr=o.g;P=DY3.chef(P,t);P.rg=Math.max(rgm,.25)}
   const play=!intro&&!ko;
   P.brk=ramureN(t,ko);const uB=P.brk?t-ramureT(P.brk,ko):-1;if(play)P=RAM.CB.pose(P,t,P.brk,uB>4?-1:uB,!!gr||!!S.roar);else if(ko&&ku<.6&&P.brk)P=lp(RAM.CB.pose(P,t,P.brk,-1,true),P,EIO(win(ku,0,.6)));
   if(play)P=LB.lie(LI2,P,S.roar||S.cnt||(gr?gr.st:0),t,LI2R);   /* d'un geste au suivant, sans saut */
   if(hurt>0){P=lp(P,PO.stagger,.35*hurt);P.eyes=Math.min(P.eyes==null?1:P.eyes,1-.6*hurt)}
   const Pl=ko?FIN2.place(ku):null,lift=gather*(ko?FIN2.pris(ku):1),feetY=Pl?Pl.y:lerp(GY,372,lift),sc=Pl?Pl.s:lerp(.88,.82,lift),cxh=Pl?Pl.x:intro?ENT2.place(ci):CXc;
-  const CN=ctrNow(t),Bs=CN&&CN.K.B?CN.K.B(CN.u):null,ms=(CN&&CN.K.ms?CN.K.ms(CN.u,CN.cf):0)+CTN.ms(t);   /* contre d'un sort simple : ronces (liens), masse qui tressaille */
+  const CN=ctrNow(t),ms=(CN&&CN.K.ms?CN.K.ms(CN.u,CN.cf):0)+CTN.ms(t);   /* contre d'un sort simple : masse qui tressaille */
   if(CN)shake+=CN.K.hits().reduce((a,[h,,k])=>a+LB.impact.shake(CN.u-h,k),0);   /* coup porté (LB.impact) */
   const land=branchAt(t,ko);
   X.save();if(shake&&LB.access.get('shake'))X.translate(Math.sin(t*71)*shake,Math.cos(t*53)*shake*.6);
@@ -333,18 +320,16 @@ function draw(t){
     o.heap=lift;o.clipY=(lerp(GY+40,feetY-92,lift)-feetY)/sc;   /* heap : 0 debout, 1 pris dans la souche (jambes cachées sous clipY) */
     const R=CH.draw(X,o);
     if(ko)FIN2.baton(ku,t);
-    if(fx.thud!=null){const p=[CH.toG(o,o.hN)[0]-20,0];groundRings(X,p,fx.thud/.6,2,140);eclats(X,p[0],0,fx.thud,10,EARTH,180,33,4,600)}
     X.restore();
     const sc2=p=>[cxh+p[0]*sc,feetY+p[1]*sc],cc=sc2(CH.toG(o,[-14,-90]));if(FILM)FILM.toW=p=>sc2(CH.toG(o,p));CR={ch:cc,top:sc2(R.top||[-120,-300]),hand:sc2(CH.toG(o,o.hN)),head:sc2(CH.toG(o,[-40,-170]))};return cc};
   const collar=()=>{if(lift>.2)RAM.collar(clp((lift-.2)/.6,0,1),t,rgm)};
-  const AC=play?actors(t):[];for(const a of AC)if(a.der)a.fn();   /* encore derrière le flanc : peints avant la masse */
   let ch;
   if(ko){const corps=()=>{FIN2.masse(ku,t,rgm,0);ch=drawChef();FIN2.masse(ku,t,rgm,1);FIN2.eclat(ku,t)};const F=CF3.f();if(FILM&&FILM.seul&&FILM.seul())FILM.corps(corps);else if(ku<CF3_T.ult.chef){if(!GC3.chef.faite)GC3.chef.lune(X,ku,t);F.fond(X,ku);CF3.ens(F,corps)}else{F.sol(X,ku);GC3.chef.corps(corps,ku,t)}}
-  else{const corps=()=>{X.save();if(ms)X.translate(Math.sin(t*63)*ms,Math.cos(t*47)*ms*.5);
-    const vk=TRZ.volK(gather),calme=play&&!Bs&&!ms&&!RAM.EGT.some((E,i)=>raiseOf(i,t)>0);RAM.tasImage(t);
+  else{const corps=()=>{X.save();if(ms)X.translate(Math.sin(t*63)*ms,Math.cos(t*47)*ms*.5);BRU.gonfle(t);
+    const vk=TRZ.volK(gather),calme=play&&!ms&&!BRU.actif(t)&&!RAM.EGT.some((E,i)=>raiseOf(i,t)>0);RAM.tasImage(t);
     RAM.tas(0,calme,arr||f,()=>{mound(gather,t,rgm);EGS.forEach(i=>{if(i<7)drawEg(i)});front(gather,t,rgm);RAM.volShade(X,GY,vk)});
     ch=drawChef();
-    RAM.tas(1,calme,arr||f,()=>{collar();EGS.forEach(i=>{if(i>6)drawEg(i)});SORTIE.masse=[bind,rgm,vk];TRZ.bindSh(X,bindPts,bind,vk);binds(bind,t,rgm,Bs);RAM.volShade(X,GY,vk)});X.restore()};FILM&&FILM.corps?FILM.corps(corps):F3?CF3.ens(F3,corps):corps()}
+    RAM.tas(1,calme,arr||f,()=>{collar();EGS.forEach(i=>{if(i>6)drawEg(i)});SORTIE.masse=[bind,rgm,vk];TRZ.bindSh(X,bindPts,bind,vk);binds(bind,t,rgm);RAM.volShade(X,GY,vk)});X.restore()};FILM&&FILM.corps?FILM.corps(corps):F3?CF3.ens(F3,corps):corps()}
   /* poussière pendant la fusion */
   if(f&&fu>2.2&&fu<5)for(let i=0;i<3;i++)eclats(X,560+i*150,GY,((fu*1.3+i*.27)%.8),8,['#2a1f13','#3a2c1a','#46513c'],150,(fu*1.3|0)+i*5,GY+4,600);
   /* la branche tombée : devant la masse ; à l'atterrissage, éclats d'écorce et de terre */
@@ -375,12 +360,12 @@ function draw(t){
       if(h>=0)impactV(X,[VX+8,VY-70],h,[VE[3],'#c33',BK[2]],85);
       B=orb(B,u);if(B.r>1){const sag=(1-B.tether)*90,m2=[(CR.top[0]+B.p[0])/2,Math.max(CR.top[1],B.p[1]-B.r)+sag-20],Q=[];for(let j=0;j<=16;j++)Q.push(bz2(CR.top,m2,[B.p[0],B.p[1]-B.r],j/16));chain(X,B.p[0]<VX+40&&TB.survol(CR.top,[B.p[0],B.p[1]-B.r])||Q,.3+.4*B.tether,u*6)}
       ballDraw(B.p[0],B.air?B.p[1]+B.r*.3:B.p[1],B.r,-B.p[0]/BR,t);}
-    for(const a of AC)if(!a.der)a.fn()}
+}
   /* le Veilleur, puis l'aide de geste, puis le contre */
-  const L=drawHero(t);
+  if(play)BRU.peint(t,1,CR);const L=drawHero(t);if(play)BRU.peint(t,0,CR);
   if(play&&TB.la(gr))TB.dessine(gr,t,CR.top,0);if(play){drawGesture(t)}
   if(ko)ctrDraw({kind:'ult',u:ku,top:CR.top},L,ch,feet,t);
-  else if(S.cfx&&S.mode==='play'&&!CTR2[S.cfx.kind]&&S.cfx.kind!=='boule'){const u=t-S.cfx.t0;if(u>=0&&(S.cfx.kind==='rage'||u<=S.cfx.len))ctrDraw({kind:S.cfx.kind,u,top:CR.top,rg:S.cfx.ser.rage,head:CR.head},L,ch,feet,t)}
+  else if(S.cfx&&S.mode==='play'&&!CTR2[S.cfx.kind]&&S.cfx.kind!=='boule'&&S.cfx.kind!=='brume'){const u=t-S.cfx.t0;if(u>=0&&(S.cfx.kind==='rage'||u<=S.cfx.len))ctrDraw({kind:S.cfx.kind,u,top:CR.top,rg:S.cfx.ser.rage,head:CR.head},L,ch,feet,t)}
   if(S.renvoi&&S.mode==='play'){const u=t-S.renvoi.t0;if(u>=0&&u<=P2.fx.len.boule)ctrDraw({kind:'boule',u,top:CR.top,head:CR.head},L,ch,feet,t)}
   if(CN){const H_=CN.K.hits();CN.K.over(X,CN.u,L,CN.cf);H_.forEach(([h,p,k],j)=>LB.impact.draw(X,CN.u-h,p,k,j));
     }

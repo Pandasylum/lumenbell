@@ -121,3 +121,4 @@ Référence : `docs/decisions/2026-11-25-ch3-sorts-rages-difficile.md`. Recettes
 - 29 déc. 2026 · Défauts de l'œil neuf : `EG.seve` (25) = sève dans de vraies fentes (racines, bras, ronces, écorce lancée) ; `fentes` (29-contres-rages) = bois fendu, charbon, braise ; écorce lancée = une seule plaque décollée de l'avant-bras, tenue jusqu'au lâcher, arc plus haut pour les égarés de derrière (mêmes instants) ; pièce `taille` du chef (35) sous la ceinture.
 
 - 1er janvier 2027 : fouet invisible et boule renvoyée corrigés ; combos un sort à la fois (FINI, plan) ; même décision.
+- 1er janvier 2027 : sorts refaits (`29-flammes.js`, `29-brume.js`, sève dans `48-p3-fx.js`) ; anneau `CER.anneau`, boule `RVT` ; flammèches cuites (`D3.VFEU`) ; docs/decisions/2027-01-01-c3-refonte-sorts.md.
